@@ -9381,45 +9381,110 @@ var LinImageView_module_update = injectStylesIntoStyleTag_default()(LinImageView
        /* harmony default export */ const LinImageView_LinImageView_module = (LinImageView_module/* default */.A && LinImageView_module/* default */.A.locals ? LinImageView_module/* default */.A.locals : undefined);
 
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinImageView/LinImageView.js
-/* unused harmony import specifier */ var LinImageView_useRef;
 /* unused harmony import specifier */ var LinImageView_useState;
+/* unused harmony import specifier */ var LinImageView_useRef;
 /* unused harmony import specifier */ var LinImageView_useEffect;
+/* unused harmony import specifier */ var LinImageView_useLayoutEffect;
 /* unused harmony import specifier */ var LinImageView_React;
+/* unused harmony import specifier */ var LinImageView_createPortal;
 /* unused harmony import specifier */ var LinImageView_styles;
+/* unused harmony import specifier */ var swappedAxes;
+/* unused harmony import specifier */ var clampPan;
+/* unused harmony import specifier */ var fitMax;
+/* unused harmony import specifier */ var nextQuarter;
+/* unused harmony import specifier */ var frameTransform;
+/* unused harmony import specifier */ var fractionBox;
+/* unused harmony import specifier */ var pinPosition;
+
+
 
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
-function clampPan(x, y, scale, img, stage) {
-    if (!img || !stage || scale <= 1)
+function clampView(x, y, scale, quarter, img, stage) {
+    if (!img || !stage)
         return { x: 0, y: 0 };
-    const maxX = Math.max(0, (img.clientWidth * scale - stage.clientWidth) / 2);
-    const maxY = Math.max(0, (img.clientHeight * scale - stage.clientHeight) / 2);
-    return {
-        x: Math.min(maxX, Math.max(-maxX, x)),
-        y: Math.min(maxY, Math.max(-maxY, y)),
-    };
+    const visual = swappedAxes(img.clientWidth, img.clientHeight, quarter);
+    return clampPan(x, y, scale, visual.width, visual.height, stage.clientWidth, stage.clientHeight);
 }
 /** Full-screen photo. Each screen passes only the tools it needs. */
-const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOutLabel, mark, boxes, boxToggle, pin, geo, map, }) => {
+const LinImageView = ({ src, alt = '', mode = 'mobile', shots, initialIndex = 0, onShotChange, onClose, closeLabel, zoomInLabel, zoomOutLabel, mark, boxes, boxToggle, pin, geo, map, rotateLabel, }) => {
+    const frames = shots && shots.length > 0 ? shots : null;
+    const frameKey = frames?.map((shot) => shot.src).join('|') ?? '';
+    const [index, setIndex] = LinImageView_useState(() => frames ? Math.min(Math.max(initialIndex, 0), frames.length - 1) : 0);
+    const active = frames ? frames[Math.min(index, frames.length - 1)] : undefined;
+    const viewSrc = active?.src ?? src;
+    const viewAlt = active?.alt ?? alt;
+    const viewPin = active?.pin ?? pin;
+    const viewGeo = active?.geo ?? geo;
     const stageRef = LinImageView_useRef(null);
     const imgRef = LinImageView_useRef(null);
     const zoomRef = LinImageView_useRef(1);
     const panRef = LinImageView_useRef({ x: 0, y: 0 });
+    const quarterRef = LinImageView_useRef(0);
     const [zoom, setZoom] = LinImageView_useState(1);
     const [pan, setPan] = LinImageView_useState({ x: 0, y: 0 });
+    const [quarter, setQuarter] = LinImageView_useState(0);
     const [marksOn, setMarksOn] = LinImageView_useState(true);
     const [pinOn, setPinOn] = LinImageView_useState(true);
     const [mapOn, setMapOn] = LinImageView_useState(false);
+    const [imageMax, setImageMax] = LinImageView_useState(null);
+    const [layoutTick, setLayoutTick] = LinImageView_useState(0);
     zoomRef.current = zoom;
     panRef.current = pan;
+    quarterRef.current = quarter;
     LinImageView_useEffect(() => {
         setZoom(1);
         setPan({ x: 0, y: 0 });
+        setQuarter(0);
         setMarksOn(true);
         setPinOn(true);
         setMapOn(false);
-    }, [src]);
+    }, [viewSrc]);
+    LinImageView_useLayoutEffect(() => {
+        const stage = stageRef.current;
+        if (!stage) {
+            setImageMax(null);
+            return undefined;
+        }
+        const measure = () => {
+            const box = stageRef.current;
+            if (!box) {
+                setImageMax(null);
+                return;
+            }
+            const style = getComputedStyle(box);
+            const pad = (value) => {
+                const n = parseFloat(value);
+                return Number.isFinite(n) ? n : 0;
+            };
+            const contentW = box.clientWidth - pad(style.paddingLeft) - pad(style.paddingRight);
+            const contentH = box.clientHeight - pad(style.paddingTop) - pad(style.paddingBottom);
+            setImageMax(Number.isFinite(contentW) && Number.isFinite(contentH) ? fitMax(contentW, contentH, quarter) : null);
+        };
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [quarter, viewSrc, layoutTick]);
+    LinImageView_useLayoutEffect(() => {
+        setPan((current) => {
+            const next = clampView(current.x, current.y, zoomRef.current, quarter, imgRef.current, stageRef.current);
+            if (next.x === current.x && next.y === current.y)
+                return current;
+            return next;
+        });
+    }, [imageMax, quarter]);
+    LinImageView_useEffect(() => {
+        const onKey = (event) => {
+            if (event.key !== 'Escape')
+                return;
+            event.preventDefault();
+            event.stopPropagation();
+            onClose();
+        };
+        window.addEventListener('keydown', onKey, true);
+        return () => window.removeEventListener('keydown', onKey, true);
+    }, [onClose]);
     LinImageView_useEffect(() => {
         const node = stageRef.current;
         if (!node)
@@ -9458,8 +9523,7 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
                     pinch = dist;
                     setZoom((current) => {
                         const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, current * ratio));
-                        if (next <= 1)
-                            setPan({ x: 0, y: 0 });
+                        setPan(clampView(panRef.current.x, panRef.current.y, next, quarterRef.current, imgRef.current, node));
                         return next;
                     });
                 }
@@ -9468,7 +9532,7 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
             if (!origin || zoomRef.current <= 1)
                 return;
             event.preventDefault();
-            setPan(clampPan(origin.panX + event.clientX - origin.x, origin.panY + event.clientY - origin.y, zoomRef.current, imgRef.current, node));
+            setPan(clampView(origin.panX + event.clientX - origin.x, origin.panY + event.clientY - origin.y, zoomRef.current, quarterRef.current, imgRef.current, node));
         };
         const up = (event) => {
             points.delete(event.pointerId);
@@ -9495,37 +9559,50 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
             node.removeEventListener('pointerup', up);
             node.removeEventListener('pointercancel', up);
         };
-    }, [src]);
+    }, [viewSrc]);
     const nudge = (delta) => {
         const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom + delta));
         setZoom(next);
-        setPan(clampPan(pan.x, pan.y, next, imgRef.current, stageRef.current));
+        setPan(clampView(pan.x, pan.y, next, quarter, imgRef.current, stageRef.current));
     };
-    const shown = mark && !marksOn ? mark.plainSrc : src;
+    const turn = () => {
+        const next = nextQuarter(quarter);
+        setQuarter(next);
+        setPan(clampView(pan.x, pan.y, zoom, next, imgRef.current, stageRef.current));
+    };
+    const shown = mark && !marksOn ? mark.plainSrc : viewSrc;
     const showBoxes = Boolean(boxes && boxes.length > 0 && marksOn);
     const showMarkButton = Boolean(mark || (boxes && boxes.length > 0));
-    const latText = geo ? geo.latitude.toFixed(6) : '';
-    const lngText = geo ? geo.longitude.toFixed(6) : '';
-    return (LinImageView_React.createElement("div", { className: LinImageView_styles.backdrop, role: "dialog", "aria-modal": "true" },
+    const latText = viewGeo ? viewGeo.latitude.toFixed(6) : '';
+    const lngText = viewGeo ? viewGeo.longitude.toFixed(6) : '';
+    const desktop = mode === 'desktop';
+    const choose = (next) => {
+        setIndex(next);
+        onShotChange?.(next);
+    };
+    LinImageView_useEffect(() => {
+        if (!frameKey)
+            return;
+        const count = frameKey.split('|').length;
+        const start = Math.min(Math.max(initialIndex, 0), count - 1);
+        setIndex(start);
+    }, [frameKey, initialIndex]);
+    const dialog = (LinImageView_React.createElement("div", { className: desktop ? LinImageView_styles.backdropDesktop : LinImageView_styles.backdrop, role: "dialog", "aria-modal": "true", onClick: (event) => event.stopPropagation(), onPointerDown: (event) => event.stopPropagation() },
         LinImageView_React.createElement("button", { type: "button", className: LinImageView_styles.close, "aria-label": closeLabel, onClick: onClose },
             LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                 LinImageView_React.createElement("path", { d: "M4.5 4.5 13.5 13.5M13.5 4.5 4.5 13.5", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" }))),
         LinImageView_React.createElement("div", { className: LinImageView_styles.stage, ref: stageRef },
             LinImageView_React.createElement("div", { className: LinImageView_styles.frame, style: {
-                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                    transform: frameTransform(pan.x, pan.y, quarter, zoom),
                     cursor: zoom > 1 ? 'grab' : 'default',
+                    ...(imageMax ? { maxWidth: imageMax.maxWidth, maxHeight: imageMax.maxHeight } : {}),
                 } },
-                LinImageView_React.createElement("img", { ref: imgRef, className: LinImageView_styles.image, src: shown, alt: alt, draggable: false }),
+                LinImageView_React.createElement("img", { ref: imgRef, className: LinImageView_styles.image, src: shown, alt: viewAlt, draggable: false, style: imageMax ? { maxWidth: imageMax.maxWidth, maxHeight: imageMax.maxHeight } : undefined, onLoad: () => setLayoutTick((tick) => tick + 1) }),
                 showBoxes
-                    ? boxes.map((box, index) => (LinImageView_React.createElement("span", { key: `${box.x}-${box.y}-${box.w}-${box.h}-${index}`, className: LinImageView_styles.box, style: {
-                            left: `${box.x * 100}%`,
-                            top: `${box.y * 100}%`,
-                            width: `${box.w * 100}%`,
-                            height: `${box.h * 100}%`,
-                        } }, box.label ? LinImageView_React.createElement("span", { className: LinImageView_styles.boxLabel }, box.label) : null)))
+                    ? boxes.map((box, index) => (LinImageView_React.createElement("span", { key: `${box.x}-${box.y}-${box.w}-${box.h}-${index}`, className: LinImageView_styles.box, style: fractionBox(box.x, box.y, box.w, box.h) }, box.label ? LinImageView_React.createElement("span", { className: LinImageView_styles.boxLabel }, box.label) : null)))
                     : null,
-                pin && pinOn ? (LinImageView_React.createElement("span", { className: LinImageView_styles.pin, style: { left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }, "aria-hidden": "true" })) : null),
-            geo ? (LinImageView_React.createElement("div", { className: LinImageView_styles.geo },
+                viewPin && pinOn ? (LinImageView_React.createElement("span", { className: LinImageView_styles.pin, style: pinPosition(viewPin.x, viewPin.y), "aria-hidden": "true" })) : null),
+            viewGeo ? (LinImageView_React.createElement("div", { className: LinImageView_styles.geo },
                 LinImageView_React.createElement("span", null,
                     "Lat: ",
                     latText),
@@ -9540,13 +9617,20 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
             LinImageView_React.createElement("button", { type: "button", "aria-label": zoomInLabel, onClick: () => nudge(0.25) },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("path", { d: "M9 4v10M4 9h10", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" }))),
+            LinImageView_React.createElement("button", { type: "button", "aria-label": rotateLabel ?? 'Rotate', onClick: turn },
+                LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 24 24", "aria-hidden": "true" },
+                    LinImageView_React.createElement("path", { d: "M5.37 7.18A8.2 8.2 0 0 1 19.31 15.72", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" }),
+                    LinImageView_React.createElement("path", { d: "M19.15 12.83 19.31 15.72 21.74 14.15", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }),
+                    LinImageView_React.createElement("path", { d: "M15.72 19.31A8.2 8.2 0 0 1 4.08 14.12", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" }),
+                    LinImageView_React.createElement("path", { d: "M6.13 16.16 4.08 14.12 3.33 16.91", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }),
+                    LinImageView_React.createElement("path", { fill: "currentColor", fillRule: "evenodd", d: "M9.15 8.7h5.7a1.2 1.2 0 0 1 1.2 1.2v4.9a1.2 1.2 0 0 1-1.2 1.2h-5.7a1.2 1.2 0 0 1-1.2-1.2V9.9a1.2 1.2 0 0 1 1.2-1.2zm1.05 1.7a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0zM9.4 14.6l1.9-2.1 1 1 1.6-1.65 1.15 2.75H9.4z" }))),
             showMarkButton ? (LinImageView_React.createElement("button", { type: "button", "aria-pressed": !marksOn, "aria-label": marksOn
                     ? mark?.hideLabel ?? boxToggle?.hideLabel ?? ''
                     : mark?.showLabel ?? boxToggle?.showLabel ?? '', onClick: () => setMarksOn((on) => !on) },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("rect", { x: "3", y: "4", width: "12", height: "10", rx: "1.5", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
                     marksOn ? LinImageView_React.createElement("path", { d: "M4 14 14 4", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" }) : null))) : null,
-            pin ? (LinImageView_React.createElement("button", { type: "button", "aria-pressed": !pinOn, "aria-label": pinOn ? pin.hideLabel : pin.showLabel, onClick: () => setPinOn((on) => !on) },
+            viewPin ? (LinImageView_React.createElement("button", { type: "button", "aria-pressed": !pinOn, "aria-label": pinOn ? viewPin.hideLabel : viewPin.showLabel, onClick: () => setPinOn((on) => !on) },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("path", { d: "M9 2.5a4 4 0 0 0-4 4c0 3 4 8.5 4 8.5s4-5.5 4-8.5a4 4 0 0 0-4-4z", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
                     LinImageView_React.createElement("circle", { cx: "9", cy: "6.5", r: "1.4", fill: "currentColor" }),
@@ -9557,7 +9641,12 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
                 } },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("path", { d: "M9 2.5a4 4 0 0 0-4 4c0 3 4 8.5 4 8.5s4-5.5 4-8.5a4 4 0 0 0-4-4z", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
-                    LinImageView_React.createElement("circle", { cx: "9", cy: "6.5", r: "1.4", fill: "currentColor" })))) : null)));
+                    LinImageView_React.createElement("circle", { cx: "9", cy: "6.5", r: "1.4", fill: "currentColor" })))) : null),
+        frames && frames.length > 1 ? (LinImageView_React.createElement("div", { className: LinImageView_styles.strip }, frames.map((shot, shotIndex) => (LinImageView_React.createElement("button", { key: shot.src, type: "button", "aria-current": shotIndex === index, "aria-label": shot.alt || String(shotIndex + 1), onClick: () => choose(shotIndex) },
+            LinImageView_React.createElement("img", { src: shot.src, alt: "" })))))) : null));
+    if (desktop && typeof document !== 'undefined')
+        return LinImageView_createPortal(dialog, document.body);
+    return dialog;
 };
 /* harmony default export */ const LinImageView_LinImageView = ((/* unused pure expression or super */ null && (LinImageView)));
 //# sourceMappingURL=LinImageView.js.map
@@ -14187,7 +14276,7 @@ const mapAuthUser = (authUser) => {
         fullName: authUser.fullName,
         role,
         departmentId: (authUser.departmentId ?? ''),
-        departmentName: '',
+        departmentName: authUser.departmentName?.trim() ?? '',
         skills: [],
         avatar: undefined,
         isActive: authUser.isActive,
@@ -15567,7 +15656,8 @@ const NavSectionBlock = ({ section, activePath, bestMatchPath, showContent, onNa
                 } }, "T\u1EA3i th\u00EAm\u2026"))))));
 };
 // ─── Sidebar ─────────────────────────────────────────────────────────────────
-const Sidebar = ({ sections, activePath, userName, userRole, userInitials, onNavigate, onLogout, logoutLoading = false, isCollapsed = false, onToggleCollapse, isMobile = false, isSmallDesktop = false, isOpen = false, onRequestOpen, onRequestClose, logoLabel = 'QLCV & SC Y Khoa', logoHomePath = '/', appSwitcher, menuLoading = false, menuSkeleton = false, sectionLoadingTitles, onSectionExpand, onSectionLoadMore, sectionHasMore, isSectionLazy, iconOnly = false, }) => {
+const Sidebar = ({ sections, activePath, userName, userRole, userInitials, userDepartment, onNavigate, onLogout, logoutLoading = false, isCollapsed = false, onToggleCollapse, isMobile = false, isSmallDesktop = false, isOpen = false, onRequestOpen, onRequestClose, logoLabel = 'QLCV & SC Y Khoa', logoHomePath = '/', appSwitcher, menuLoading = false, menuSkeleton = false, sectionLoadingTitles, onSectionExpand, onSectionLoadMore, sectionHasMore, isSectionLazy, iconOnly = false, }) => {
+    const departmentLabel = userDepartment?.trim() ?? '';
     const systemLogoSrc = useSystemLogoSrc();
     // Hover / touch peek when sidebar is collapsed (tablet + desktop)
     const [isHoverExpanded, setIsHoverExpanded] = (0,external_react_.useState)(false);
@@ -15704,6 +15794,7 @@ const Sidebar = ({ sections, activePath, userName, userRole, userInitials, onNav
                     external_react_["default"].createElement(Avatar, { initials: userInitials, size: "md" }),
                     external_react_["default"].createElement("div", { className: Sidebar_Sidebar_module.userInfo },
                         external_react_["default"].createElement("div", { className: Sidebar_Sidebar_module.userName }, userName),
+                        departmentLabel ? (external_react_["default"].createElement("div", { className: Sidebar_Sidebar_module.userDepartment, title: departmentLabel }, departmentLabel)) : null,
                         external_react_["default"].createElement("div", { className: Sidebar_Sidebar_module.userRole }, userRole)),
                     external_react_["default"].createElement("button", { className: Sidebar_Sidebar_module.logoutButton, onClick: (e) => {
                             e.stopPropagation();
@@ -19246,9 +19337,9 @@ const appSettings = {
      */
     build: {
         /** Semantic version from package.json, auto-bumped on each merge to main. e.g. "1.0.42" */
-        version: "1.14.0" || 0,
+        version: "1.16.0" || 0,
         /** GitHub Actions run number — monotonically increasing. e.g. "137" */
-        number: "122" || 0,
+        number: "124" || 0,
         /** Short git commit SHA. e.g. "a1b2c3d" */
         sha: undefined || 'dev',
         /** ISO 8601 build timestamp. e.g. "2026-04-12T08:00:00Z" */
@@ -27490,7 +27581,39 @@ function resolveRequestUrl(input) {
         return input.href;
     return input.url;
 }
-/** Device id stays on our API. A custom header on a third-party font host forces OPTIONS and that host returns 405. */
+function hostOf(raw) {
+    if (typeof raw !== 'string' || !raw.trim())
+        return '';
+    try {
+        return new URL(raw.trim(), window.location.href).hostname.toLowerCase();
+    }
+    catch {
+        return '';
+    }
+}
+/** Hosts from the manifest / BFF base for this deployment. No product domain list. */
+function configuredApiHosts() {
+    const hosts = new Set();
+    const add = (raw) => {
+        const host = hostOf(raw);
+        if (host)
+            hosts.add(host);
+    };
+    const w = window;
+    add(w.__LINM_AUTH_BFF_BASE__);
+    add(w.__LINM_AUTH_BFF_BUILD__);
+    add(w.__LINM_RUNTIME_ENV__?.VITE_API_URL);
+    add(w.__LINM_MF_MANIFEST__?.env?.VITE_API_URL);
+    const apps = w.__LINM_MF_MANIFEST__?.microfrontends;
+    if (apps) {
+        for (const entry of Object.values(apps)) {
+            add(entry?.env?.VITE_API_URL);
+            add(entry?.env?.VITE_MOBILE_API_URL);
+        }
+    }
+    return hosts;
+}
+/** Device id stays on this site's API. A custom header on another host forces OPTIONS. */
 function shouldAttachDeviceHeader(url) {
     if (!url || url.startsWith('data:') || url.startsWith('blob:'))
         return false;
@@ -27508,8 +27631,7 @@ function shouldAttachDeviceHeader(url) {
     const host = parsed.hostname.toLowerCase();
     if (host === 'localhost' || host === '127.0.0.1')
         return true;
-    return host === 'rmms.vn' || host.endsWith('.rmms.vn')
-        || host === 'linm-soft.com' || host.endsWith('.linm-soft.com');
+    return configuredApiHosts().has(host);
 }
 /**
  * Patch window.fetch once to silently refresh JWT on 401 and retry.
@@ -44934,8 +45056,8 @@ ___CSS_LOADER_EXPORT___.locals = {
 
 var ___CSS_LOADER_EXPORT___ = _css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
-  position: absolute;
+___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4,
+.backdropDesktop___U8VSt {
   inset: 0;
   z-index: 30;
   background: rgba(0, 0, 0, 0.88);
@@ -44943,14 +45065,27 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   flex-direction: column;
 }
 
+.backdrop___nT6C4 {
+  position: absolute;
+}
+
+.backdropDesktop___U8VSt {
+  position: fixed;
+  /* Above shell topbar (1020), sidebar (1030–1050) and grid menus (1300). Under toasts. */
+  z-index: 1400;
+}
+
 .stage___cB6Do {
   position: relative;
+  z-index: 0;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 64px 16px 132px;
   touch-action: none;
 }
 
@@ -44958,12 +45093,15 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: relative;
   max-width: 100%;
   max-height: 100%;
+  flex-shrink: 0;
   transform-origin: center center;
   touch-action: none;
 }
 
 .image___Qvpip {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
   touch-action: none;
@@ -44998,7 +45136,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 2;
+  z-index: 3;
   width: 40px;
   height: 40px;
   margin: 0;
@@ -45030,7 +45168,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: absolute;
   top: 12px;
   left: 12px;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -45049,7 +45187,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   left: 12px;
   right: 12px;
   bottom: 64px;
-  z-index: 2;
+  z-index: 3;
   height: 42%;
   min-height: 140px;
   border-radius: 12px;
@@ -45061,7 +45199,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: absolute;
   left: 12px;
   bottom: 12px;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -45094,10 +45232,47 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   background: var(--primary-color, #2563eb);
   color: #fff;
 }
-`, "",{"version":3,"sources":["webpack://./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinImageView/LinImageView.module.css"],"names":[],"mappings":"AAAA;EACE,kBAAkB;EAClB,QAAQ;EACR,WAAW;EACX,+BAA+B;EAC/B,aAAa;EACb,sBAAsB;AACxB;;AAEA;EACE,kBAAkB;EAClB,cAAc;EACd,aAAa;EACb,gBAAgB;EAChB,aAAa;EACb,mBAAmB;EACnB,uBAAuB;EACvB,kBAAkB;AACpB;;AAEA;EACE,kBAAkB;EAClB,eAAe;EACf,gBAAgB;EAChB,+BAA+B;EAC/B,kBAAkB;AACpB;;AAEA;EACE,cAAc;EACd,eAAe;EACf,gBAAgB;EAChB,kBAAkB;EAClB,iBAAiB;AACnB;;AAEA;EACE,kBAAkB;EAClB,sBAAsB;EACtB,yBAAyB;EACzB,mCAAmC;EACnC,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,OAAO;EACP,YAAY;EACZ,eAAe;EACf,gBAAgB;EAChB,mBAAmB;EACnB,WAAW;EACX,eAAe;EACf,gBAAgB;EAChB,gBAAgB;EAChB,mBAAmB;EACnB,gBAAgB;EAChB,uBAAuB;AACzB;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,WAAW;EACX,UAAU;EACV,WAAW;EACX,YAAY;EACZ,SAAS;EACT,UAAU;EACV,sBAAsB;EACtB,SAAS;EACT,oBAAoB;EACpB,+BAA+B;EAC/B,WAAW;EACX,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;EACE,kBAAkB;EAClB,WAAW;EACX,YAAY;EACZ,qBAAqB;EACrB,oBAAoB;EACpB,mBAAmB;EACnB,sBAAsB;EACtB,oBAAoB;EACpB,UAAU;AACZ;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,UAAU;EACV,UAAU;EACV,aAAa;EACb,sBAAsB;EACtB,QAAQ;EACR,4BAA4B;EAC5B,iBAAiB;EACjB,mBAAmB;EACnB,+BAA+B;EAC/B,WAAW;EACX,eAAe;EACf,iBAAiB;EACjB,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,YAAY;EACZ,UAAU;EACV,WAAW;EACX,iBAAiB;EACjB,mBAAmB;EACnB,gBAAgB;EAChB,gBAAgB;AAClB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,YAAY;EACZ,UAAU;EACV,aAAa;EACb,mBAAmB;EACnB,QAAQ;EACR,YAAY;EACZ,2CAA2C;EAC3C,oBAAoB;EACpB,+BAA+B;AACjC;;AAEA;;EAEE,SAAS;EACT,sBAAsB;EACtB,WAAW;EACX,YAAY;EACZ,UAAU;EACV,SAAS;EACT,oBAAoB;EACpB,gBAAgB;EAChB,cAAc;EACd,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;;;EAGE,yCAAyC;EACzC,WAAW;AACb","sourcesContent":[".backdrop {\n  position: absolute;\n  inset: 0;\n  z-index: 30;\n  background: rgba(0, 0, 0, 0.88);\n  display: flex;\n  flex-direction: column;\n}\n\n.stage {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  touch-action: none;\n}\n\n.frame {\n  position: relative;\n  max-width: 100%;\n  max-height: 100%;\n  transform-origin: center center;\n  touch-action: none;\n}\n\n.image {\n  display: block;\n  max-width: 100%;\n  max-height: 100%;\n  touch-action: none;\n  user-select: none;\n}\n\n.box {\n  position: absolute;\n  box-sizing: border-box;\n  border: 2px solid #f03c30;\n  background: rgba(240, 60, 48, 0.22);\n  pointer-events: none;\n}\n\n.boxLabel {\n  position: absolute;\n  left: 0;\n  bottom: 100%;\n  max-width: 100%;\n  padding: 1px 6px;\n  background: #f03c30;\n  color: #fff;\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.3;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.close {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  z-index: 2;\n  width: 40px;\n  height: 40px;\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  border: 0;\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.pin {\n  position: absolute;\n  width: 14px;\n  height: 14px;\n  margin: -7px 0 0 -7px;\n  border-radius: 999px;\n  background: #f03c30;\n  border: 2px solid #fff;\n  pointer-events: none;\n  z-index: 1;\n}\n\n.geo {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 2;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  max-width: calc(100% - 72px);\n  padding: 8px 10px;\n  border-radius: 10px;\n  background: rgba(0, 0, 0, 0.62);\n  color: #fff;\n  font-size: 13px;\n  line-height: 1.35;\n  pointer-events: none;\n}\n\n.map {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 64px;\n  z-index: 2;\n  height: 42%;\n  min-height: 140px;\n  border-radius: 12px;\n  overflow: hidden;\n  background: #111;\n}\n\n.bar {\n  position: absolute;\n  left: 12px;\n  bottom: 12px;\n  z-index: 2;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px;\n  border: 1px dashed rgba(255, 255, 255, 0.7);\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n}\n\n.bar > button,\n.bar > button + button {\n  margin: 0;\n  box-sizing: border-box;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: #fff;\n  color: #1c1c1e;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.bar > button.toolOn,\n.bar > button.toolOn + button,\n.bar > button + button.toolOn {\n  background: var(--primary-color, #2563eb);\n  color: #fff;\n}\n"],"sourceRoot":""}]);
+
+.strip___bS4Lx {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 72px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.strip___bS4Lx > button {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  cursor: pointer;
+}
+
+.strip___bS4Lx > button[aria-current='true'] {
+  border-color: #fff;
+}
+
+.strip___bS4Lx img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+`, "",{"version":3,"sources":["webpack://./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinImageView/LinImageView.module.css"],"names":[],"mappings":"AAAA;;EAEE,QAAQ;EACR,WAAW;EACX,+BAA+B;EAC/B,aAAa;EACb,sBAAsB;AACxB;;AAEA;EACE,kBAAkB;AACpB;;AAEA;EACE,eAAe;EACf,wFAAwF;EACxF,aAAa;AACf;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,cAAc;EACd,aAAa;EACb,gBAAgB;EAChB,sBAAsB;EACtB,aAAa;EACb,mBAAmB;EACnB,uBAAuB;EACvB,wBAAwB;EACxB,kBAAkB;AACpB;;AAEA;EACE,kBAAkB;EAClB,eAAe;EACf,gBAAgB;EAChB,cAAc;EACd,+BAA+B;EAC/B,kBAAkB;AACpB;;AAEA;EACE,cAAc;EACd,WAAW;EACX,YAAY;EACZ,eAAe;EACf,gBAAgB;EAChB,kBAAkB;EAClB,iBAAiB;AACnB;;AAEA;EACE,kBAAkB;EAClB,sBAAsB;EACtB,yBAAyB;EACzB,mCAAmC;EACnC,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,OAAO;EACP,YAAY;EACZ,eAAe;EACf,gBAAgB;EAChB,mBAAmB;EACnB,WAAW;EACX,eAAe;EACf,gBAAgB;EAChB,gBAAgB;EAChB,mBAAmB;EACnB,gBAAgB;EAChB,uBAAuB;AACzB;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,WAAW;EACX,UAAU;EACV,WAAW;EACX,YAAY;EACZ,SAAS;EACT,UAAU;EACV,sBAAsB;EACtB,SAAS;EACT,oBAAoB;EACpB,+BAA+B;EAC/B,WAAW;EACX,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;EACE,kBAAkB;EAClB,WAAW;EACX,YAAY;EACZ,qBAAqB;EACrB,oBAAoB;EACpB,mBAAmB;EACnB,sBAAsB;EACtB,oBAAoB;EACpB,UAAU;AACZ;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,UAAU;EACV,UAAU;EACV,aAAa;EACb,sBAAsB;EACtB,QAAQ;EACR,4BAA4B;EAC5B,iBAAiB;EACjB,mBAAmB;EACnB,+BAA+B;EAC/B,WAAW;EACX,eAAe;EACf,iBAAiB;EACjB,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,YAAY;EACZ,UAAU;EACV,WAAW;EACX,iBAAiB;EACjB,mBAAmB;EACnB,gBAAgB;EAChB,gBAAgB;AAClB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,YAAY;EACZ,UAAU;EACV,aAAa;EACb,mBAAmB;EACnB,QAAQ;EACR,YAAY;EACZ,2CAA2C;EAC3C,oBAAoB;EACpB,+BAA+B;AACjC;;AAEA;;EAEE,SAAS;EACT,sBAAsB;EACtB,WAAW;EACX,YAAY;EACZ,UAAU;EACV,SAAS;EACT,oBAAoB;EACpB,gBAAgB;EAChB,cAAc;EACd,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;;;EAGE,yCAAyC;EACzC,WAAW;AACb;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,YAAY;EACZ,UAAU;EACV,aAAa;EACb,QAAQ;EACR,uBAAuB;EACvB,gBAAgB;AAClB;;AAEA;EACE,cAAc;EACd,WAAW;EACX,YAAY;EACZ,SAAS;EACT,UAAU;EACV,6BAA6B;EAC7B,kBAAkB;EAClB,gBAAgB;EAChB,gBAAgB;EAChB,eAAe;AACjB;;AAEA;EACE,kBAAkB;AACpB;;AAEA;EACE,cAAc;EACd,WAAW;EACX,YAAY;EACZ,iBAAiB;AACnB","sourcesContent":[".backdrop,\n.backdropDesktop {\n  inset: 0;\n  z-index: 30;\n  background: rgba(0, 0, 0, 0.88);\n  display: flex;\n  flex-direction: column;\n}\n\n.backdrop {\n  position: absolute;\n}\n\n.backdropDesktop {\n  position: fixed;\n  /* Above shell topbar (1020), sidebar (1030–1050) and grid menus (1300). Under toasts. */\n  z-index: 1400;\n}\n\n.stage {\n  position: relative;\n  z-index: 0;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 64px 16px 132px;\n  touch-action: none;\n}\n\n.frame {\n  position: relative;\n  max-width: 100%;\n  max-height: 100%;\n  flex-shrink: 0;\n  transform-origin: center center;\n  touch-action: none;\n}\n\n.image {\n  display: block;\n  width: auto;\n  height: auto;\n  max-width: 100%;\n  max-height: 100%;\n  touch-action: none;\n  user-select: none;\n}\n\n.box {\n  position: absolute;\n  box-sizing: border-box;\n  border: 2px solid #f03c30;\n  background: rgba(240, 60, 48, 0.22);\n  pointer-events: none;\n}\n\n.boxLabel {\n  position: absolute;\n  left: 0;\n  bottom: 100%;\n  max-width: 100%;\n  padding: 1px 6px;\n  background: #f03c30;\n  color: #fff;\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.3;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.close {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  z-index: 3;\n  width: 40px;\n  height: 40px;\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  border: 0;\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.pin {\n  position: absolute;\n  width: 14px;\n  height: 14px;\n  margin: -7px 0 0 -7px;\n  border-radius: 999px;\n  background: #f03c30;\n  border: 2px solid #fff;\n  pointer-events: none;\n  z-index: 1;\n}\n\n.geo {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 3;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  max-width: calc(100% - 72px);\n  padding: 8px 10px;\n  border-radius: 10px;\n  background: rgba(0, 0, 0, 0.62);\n  color: #fff;\n  font-size: 13px;\n  line-height: 1.35;\n  pointer-events: none;\n}\n\n.map {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 64px;\n  z-index: 3;\n  height: 42%;\n  min-height: 140px;\n  border-radius: 12px;\n  overflow: hidden;\n  background: #111;\n}\n\n.bar {\n  position: absolute;\n  left: 12px;\n  bottom: 12px;\n  z-index: 3;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px;\n  border: 1px dashed rgba(255, 255, 255, 0.7);\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n}\n\n.bar > button,\n.bar > button + button {\n  margin: 0;\n  box-sizing: border-box;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: #fff;\n  color: #1c1c1e;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.bar > button.toolOn,\n.bar > button.toolOn + button,\n.bar > button + button.toolOn {\n  background: var(--primary-color, #2563eb);\n  color: #fff;\n}\n\n.strip {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 72px;\n  z-index: 3;\n  display: flex;\n  gap: 8px;\n  justify-content: center;\n  overflow-x: auto;\n}\n\n.strip > button {\n  flex: 0 0 auto;\n  width: 56px;\n  height: 42px;\n  margin: 0;\n  padding: 0;\n  border: 2px solid transparent;\n  border-radius: 4px;\n  overflow: hidden;\n  background: #111;\n  cursor: pointer;\n}\n\n.strip > button[aria-current='true'] {\n  border-color: #fff;\n}\n\n.strip img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n"],"sourceRoot":""}]);
 // Exports
 ___CSS_LOADER_EXPORT___.locals = {
 	"backdrop": `backdrop___nT6C4`,
+	"backdropDesktop": `backdropDesktop___U8VSt`,
 	"stage": `stage___cB6Do`,
 	"frame": `frame___vz48_`,
 	"image": `image___Qvpip`,
@@ -45108,7 +45283,8 @@ ___CSS_LOADER_EXPORT___.locals = {
 	"geo": `geo___zrqSq`,
 	"map": `map____j77t`,
 	"bar": `bar___bPE0D`,
-	"toolOn": `toolOn___PnENY`
+	"toolOn": `toolOn___PnENY`,
+	"strip": `strip___bS4Lx`
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -51506,6 +51682,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.sidebar___WmA3x {
   text-overflow: ellipsis;
 }
 
+.userDepartment___ujc8e {
+  font-size: var(--ds-font-size-small, 12px);
+  color: var(--ds-color-text-secondary, #4A4A4A);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .userRole___Okuby {
   font-size: var(--ds-font-size-small, 12px);
   color: var(--ds-color-text-tertiary, #6D6D6D);
@@ -51556,7 +51740,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.sidebar___WmA3x {
   border-radius: 50%;
   border: 2px solid var(--ds-color-bg-white, #FFFFFF);
 }
-`, "",{"version":3,"sources":["webpack://./node_modules/@linm-soft-org/linm-web-common-components/dist/components/layout/Sidebar/Sidebar.module.css"],"names":[],"mappings":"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","sourcesContent":[".sidebar {\n  width: 280px;\n  height: var(--app-height, 100vh);\n  background: var(--ds-color-bg-white, #FFFFFF);\n  border-right: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  display: flex;\n  flex-direction: column;\n  position: fixed;\n  left: 0;\n  top: 0;\n  z-index: var(--z-fixed);\n  overflow: hidden;\n  transition: width 0.3s ease;\n}\n\n/* Collapsed state — icon rail */\n.sidebar.collapsed {\n  width: 64px;\n}\n\n.sidebar.collapsedRail {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-right: 1px solid var(--ds-color-border, #BABCBE);\n  overflow: visible;\n}\n\n.sidebar.collapsedRail .header {\n  border-bottom-color: var(--ds-color-border, #BABCBE);\n}\n\n.sidebar.collapsedRail .footer {\n  border-top-color: var(--ds-color-border, #BABCBE);\n}\n\n/* Collapsed rail — hide labels (L0/L1/L2 text only) */\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .logoText,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL0Title,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL1Text,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL2Text,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL1Chevron,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL0Chevron,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navItemBadge,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .userInfo {\n  display: none;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL0Master {\n  display: none;\n}\n\n.sidebar.collapsed .badgeDot {\n  display: block;\n}\n\n/* Collapsed rail — L1/L2 icon-only */\n.sidebar.collapsed .navL1,\n.sidebar.collapsed .navL2 {\n  justify-content: center;\n  gap: unset;\n  padding: 10px 0;\n  min-height: 40px;\n}\n\n.sidebar.collapsed .navL1Icon,\n.sidebar.collapsed .navL2Icon {\n  width: 20px;\n  font-size: 16px;\n  margin: 0;\n}\n\n.sidebar.collapsedRail .navL1Active,\n.sidebar.collapsedRail .navL1GroupActive {\n  background: var(--ds-color-primary-bg, rgba(37, 99, 235, 0.14));\n}\n\n.sidebar.collapsedRail .navL1Active::before,\n.sidebar.collapsedRail .navL1GroupActive::before,\n.sidebar.collapsedRail .navL2Active::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 6px;\n  bottom: 6px;\n  width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: var(--ds-color-primary, #2563eb);\n}\n\n.sidebar.collapsedRail .navL0 + .navL0 {\n  border-top: 1px solid var(--ds-color-border, #BABCBE);\n  padding-top: 8px;\n  margin-top: 4px;\n}\n\n/* Collapsed peek expansion */\n.sidebar.collapsed.hoverExpanded,\n.sidebar.collapsed.tempExpanded {\n  width: 280px;\n  z-index: calc(var(--z-fixed) + 2);\n  box-shadow: var(--ds-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));\n  background: var(--ds-color-bg-white, #FFFFFF);\n  border-right-color: var(--ds-color-bg-muted, #EEEEEE);\n}\n\n.sidebar.collapsed.hoverExpanded .navL1Active::before,\n.sidebar.collapsed.hoverExpanded .navL1GroupActive::before,\n.sidebar.collapsed.hoverExpanded .navL2Active::before,\n.sidebar.collapsed.tempExpanded .navL1Active::before,\n.sidebar.collapsed.tempExpanded .navL1GroupActive::before,\n.sidebar.collapsed.tempExpanded .navL2Active::before {\n  display: none;\n}\n\n.sidebar.collapsed.hoverExpanded .logoText,\n.sidebar.collapsed.tempExpanded .logoText,\n.sidebar.collapsed.hoverExpanded .navL0Title,\n.sidebar.collapsed.tempExpanded .navL0Title,\n.sidebar.collapsed.hoverExpanded .navL1Text,\n.sidebar.collapsed.tempExpanded .navL1Text,\n.sidebar.collapsed.hoverExpanded .navL2Text,\n.sidebar.collapsed.tempExpanded .navL2Text,\n.sidebar.collapsed.hoverExpanded .navL1Chevron,\n.sidebar.collapsed.tempExpanded .navL1Chevron,\n.sidebar.collapsed.hoverExpanded .navL0Chevron,\n.sidebar.collapsed.tempExpanded .navL0Chevron,\n.sidebar.collapsed.hoverExpanded .navItemBadge,\n.sidebar.collapsed.tempExpanded .navItemBadge,\n.sidebar.collapsed.hoverExpanded .userInfo,\n.sidebar.collapsed.tempExpanded .userInfo {\n  display: flex;\n}\n\n.sidebar.collapsed.hoverExpanded .logoText,\n.sidebar.collapsed.tempExpanded .logoText {\n  display: inline;\n}\n\n.sidebar.collapsed.hoverExpanded .navL0Master,\n.sidebar.collapsed.tempExpanded .navL0Master {\n  display: flex;\n  width: 100%;\n  height: auto;\n  min-height: 36px;\n  padding: 0 12px;\n}\n\n.sidebar.collapsed.hoverExpanded .badgeDot,\n.sidebar.collapsed.tempExpanded .badgeDot {\n  display: none;\n}\n\n.sidebar.collapsed.hoverExpanded .navL1,\n.sidebar.collapsed.tempExpanded .navL1,\n.sidebar.collapsed.hoverExpanded .navL2,\n.sidebar.collapsed.tempExpanded .navL2 {\n  justify-content: flex-start;\n  gap: 8px;\n  padding: 8px 16px;\n}\n\n.sidebar.collapsed.hoverExpanded .navL1Icon,\n.sidebar.collapsed.tempExpanded .navL1Icon,\n.sidebar.collapsed.hoverExpanded .navL2Icon,\n.sidebar.collapsed.tempExpanded .navL2Icon {\n  width: 20px;\n  margin-right: 0;\n}\n\n.mobileHoverZone {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 12px;\n  height: var(--app-height, 100vh);\n  z-index: calc(var(--z-fixed) + 1);\n}\n\n.mobileBackdrop {\n  position: fixed;\n  inset: 0;\n  z-index: calc(var(--z-fixed) - 1);\n  border: none;\n  padding: 0;\n  margin: 0;\n  background: rgba(0, 0, 0, 0.45);\n  cursor: pointer;\n  animation: fadeInBackdrop 0.2s ease;\n}\n\n@keyframes fadeInBackdrop {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n@media (hover: none) {\n  .mobileHoverZone {\n    display: none;\n  }\n}\n\n@media (max-width: 640px) {\n  .sidebar {\n    width: 280px;\n    transform: translateX(-100%);\n    transition: transform 0.3s ease, width 0.3s ease;\n    box-shadow: var(--ds-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));\n  }\n\n  .sidebar.open {\n    transform: translateX(0);\n    z-index: calc(var(--z-fixed, 1030) + 15);\n    overflow: visible;\n  }\n\n  /* Drawer open — parity desktop expanded: icon + label + << */\n  .sidebar.open .headerRow {\n    padding: 0 16px;\n    justify-content: space-between;\n    height: var(--topbar-height, 64px);\n    min-height: var(--topbar-height, 64px);\n  }\n\n  .sidebar.open .logo {\n    justify-content: flex-start;\n    flex: 1;\n    min-width: 0;\n  }\n\n  .sidebar.open .logoText {\n    display: inline;\n    opacity: 1;\n    max-width: 200px;\n  }\n\n  .sidebar.open .logoIcon {\n    width: 32px;\n    height: 32px;\n    border-radius: 6px;\n    box-shadow: none;\n  }\n\n  .sidebar.open .logoIconImg {\n    object-fit: cover;\n  }\n}\n\n.header {\n  border-bottom: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  flex-shrink: 0;\n}\n\n.headerRow {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  height: 64px;\n  padding: 0 16px;\n  overflow: hidden;\n}\n\n.logo {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: var(--ds-font-size-label-mobile, 18px);\n  font-weight: 700;\n  color: var(--ds-color-primary, #2563eb);\n  min-width: 0;\n  flex: 1;\n}\n\n.logoButton {\n  border: none;\n  background: transparent;\n  margin: 0;\n  padding: 0;\n  cursor: pointer;\n  text-align: inherit;\n  font: inherit;\n}\n\n.logoButton:focus-visible {\n  outline: 2px solid var(--ds-color-primary, #2563eb);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n\n.logoIcon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  background: var(--ds-color-bg-white, #FFFFFF);\n}\n\n.logoIcon i {\n  font-size: 22px;\n  line-height: 1;\n}\n\n.logoIconImg {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  display: block;\n}\n\n.logoText {\n  flex: 1 1 auto;\n  min-width: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  font-weight: 700;\n  line-height: 32px;\n  align-self: center;\n  transition: opacity 0.25s ease, max-width 0.3s ease;\n  max-width: 200px;\n}\n\n.toggleButtonWrap {\n  flex-shrink: 0;\n  display: flex;\n}\n\n/* Collapsed rail — >> tab overlaps slideout 1px; border top/right/bottom only */\n.railExpandButtonWrap {\n  --rail-expand-width: 24px;\n  --rail-expand-tip: 9px;\n  position: fixed;\n  left: calc(var(--sidebar-width, 64px) - 1px);\n  top: calc(var(--topbar-height, 72px) / 2);\n  transform: translateY(-50%);\n  z-index: calc(var(--z-fixed, 1030) + 20);\n  width: var(--rail-expand-width);\n  height: 32px;\n  box-sizing: border-box;\n  padding: 0;\n  background: transparent;\n  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06));\n  pointer-events: none;\n}\n\n.railExpandButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  padding: 0 6px 0 3px;\n  margin: 0;\n  box-sizing: border-box;\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  border-left: none;\n  background: var(--ds-color-bg-white, #FFFFFF);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  clip-path: polygon(\n    0 0,\n    calc(100% - var(--rail-expand-tip)) 0,\n    100% 50%,\n    calc(100% - var(--rail-expand-tip)) 100%,\n    0 100%\n  );\n  cursor: pointer;\n  pointer-events: auto;\n}\n\n.railExpandButton:hover {\n  background: var(--ds-color-bg-white, #FFFFFF);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.railExpandButton:focus {\n  outline: 2px solid var(--ds-color-primary, #2563eb);\n  outline-offset: 2px;\n}\n\n.railExpandIcon {\n  display: block;\n  flex-shrink: 0;\n  font-size: 14px;\n  line-height: 1;\n  transform: translateX(-2px);\n}\n\n.toggleButton {\n  box-shadow: var(--ds-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));\n}\n\n.toggleButton:focus {\n  outline: 2px solid var(--ds-color-primary, #2563eb);\n  outline-offset: 2px;\n}\n\n/* Collapsed rail — logo icon left; expand control floats outside rail */\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .header {\n  overflow: visible;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .header {\n  position: relative;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .headerRow {\n  flex-direction: row;\n  align-items: center;\n  justify-content: center;\n  gap: 0;\n  padding: 0;\n  height: var(--topbar-height, 72px);\n  min-height: var(--topbar-height, 72px);\n  overflow: visible;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .logo {\n  justify-content: center;\n  flex: 0 0 auto;\n  width: 100%;\n  min-width: 0;\n}\n\n/* Linm logo tile — collapsed rail, PNG fills tile */\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .logoIcon {\n  width: 44px;\n  height: 44px;\n  border-radius: 10px;\n  overflow: hidden;\n  background: var(--ds-color-bg-white, #FFFFFF);\n  box-shadow: 0 4px 12px rgba(0, 119, 204, 0.25);\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .logoIconImg {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.sidebar:not(.collapsedRail) .logoIcon,\n.sidebar.collapsed.hoverExpanded .logoIcon,\n.sidebar.collapsed.tempExpanded .logoIcon {\n  height: var(--linm-sidebar-logo-size, 32px);\n  width: auto;\n  min-width: var(--linm-sidebar-logo-size, 32px);\n  max-width: 180px;\n  border-radius: 6px;\n  overflow: hidden;\n  background: var(--ds-color-bg-white, #FFFFFF);\n}\n\n.sidebar:not(.collapsedRail) .logoIconImg,\n.sidebar.collapsed.hoverExpanded .logoIconImg,\n.sidebar.collapsed.tempExpanded .logoIconImg {\n  width: auto;\n  height: 100%;\n  object-fit: contain;\n}\n\n.sidebar.collapsedRail .logoText {\n  opacity: 0;\n  max-width: 0;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .appSwitcherSlot {\n  display: none;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .headerRow {\n  padding: 0 8px;\n  justify-content: space-between;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .logoText {\n  opacity: 0;\n  max-width: 0;\n}\n\n.appSwitcherSlot {\n  padding: 0 16px 12px;\n}\n\n.nav {\n  flex: 1;\n  overflow-y: auto;\n  padding: 16px;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .nav {\n  padding: 8px 0;\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .nav::-webkit-scrollbar {\n  display: none;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .navL1,\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .navL2 {\n  width: 100%;\n  margin-left: 0;\n  margin-right: 0;\n}\n\n/* Peek overlay — restore full layout while keeping .collapsed (rail mode) */\n.sidebar.collapsed.hoverExpanded .headerRow,\n.sidebar.collapsed.tempExpanded .headerRow {\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  height: 64px;\n  min-height: 64px;\n  padding: 0 16px;\n}\n\n.sidebar.collapsed.hoverExpanded .logo,\n.sidebar.collapsed.tempExpanded .logo {\n  justify-content: flex-start;\n  flex: 1;\n}\n\n.sidebar.collapsed.hoverExpanded .logoText,\n.sidebar.collapsed.tempExpanded .logoText {\n  opacity: 1;\n  max-width: 200px;\n}\n\n.sidebar.collapsed.hoverExpanded .nav,\n.sidebar.collapsed.tempExpanded .nav {\n  padding: 16px;\n}\n\n.sidebar.collapsed.hoverExpanded .footer,\n.sidebar.collapsed.tempExpanded .footer {\n  padding: 16px;\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   L0 — Master module (AppRegistry sectionTitle)\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navL0 {\n  margin-bottom: 16px;\n  padding-bottom: 0;\n}\n\n.navL0:last-child {\n  margin-bottom: 0;\n}\n\n.sidebar.collapsed .navL0 {\n  margin-bottom: 16px;\n  padding-bottom: 0;\n  border-bottom: none;\n}\n\n.navL0Body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ds-gap-element, 8px);\n  margin-top: 8px;\n}\n\n.navSectionLoading {\n  display: flex;\n  justify-content: center;\n  padding: 8px 0;\n  color: var(--ds-color-text-muted, #6B7280);\n}\n\n@keyframes navSkeletonPulse {\n  0% { opacity: 0.45; }\n  50% { opacity: 0.9; }\n  100% { opacity: 0.45; }\n}\n\n.navSkeletonMaster {\n  height: 14px;\n  width: 72%;\n  margin: 10px 16px 8px;\n  border-radius: 6px;\n  background: var(--ds-color-bg-subtle, #e8e8e8);\n  animation: navSkeletonPulse 1.2s ease-in-out infinite;\n}\n\n.navSkeletonBlock {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0 12px 12px 28px;\n}\n\n.navSkeletonRow {\n  height: 32px;\n  border-radius: 8px;\n  background: linear-gradient(\n    90deg,\n    var(--ds-color-bg-subtle, #ececec) 0%,\n    var(--ds-color-bg-white, #f8f8f8) 50%,\n    var(--ds-color-bg-subtle, #ececec) 100%\n  );\n  background-size: 200% 100%;\n  animation: navSkeletonPulse 1.2s ease-in-out infinite;\n}\n\n.navSkeletonRow:nth-child(2) { animation-delay: 0.15s; }\n.navSkeletonRow:nth-child(3) { animation-delay: 0.3s; }\n.navSkeletonRow:nth-child(4) { animation-delay: 0.45s; }\n\n.navSectionLoadMore {\n  margin: 4px 12px 8px;\n  padding: 6px 10px;\n  font-size: 12px;\n  color: var(--ds-color-primary, #2563EB);\n  background: transparent;\n  border: 1px dashed var(--ds-color-border, #BABCBE);\n  border-radius: 6px;\n  cursor: pointer;\n}\n\n.navSectionLoadMore:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.navL0Master {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  width: 100%;\n  min-height: 36px;\n  margin: 0;\n  padding: 0 12px;\n  border: none;\n  border-left: 3px solid transparent;\n  background: transparent;\n  border-radius: 6px;\n  cursor: pointer;\n  text-align: left;\n  box-sizing: border-box;\n  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;\n}\n\n.navL0Master:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.navL0MasterActive {\n  border-left-color: var(--ds-color-primary, #2563eb);\n  background: var(--ds-color-primary-bg, rgba(37, 99, 235, 0.08));\n}\n\n.navL0MasterActive:hover {\n  background: var(--ds-color-primary-bg, rgba(37, 99, 235, 0.12));\n}\n\n.navL0Title {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  margin: 0;\n  font-family: inherit;\n  font-size: var(--ds-font-size-label-desktop, 16px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  line-height: 1.25;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.navL0MasterActive .navL0Title {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL0Chevron {\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 16px;\n  font-size: 10px;\n  line-height: 1;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.navL0MasterActive .navL0Chevron {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .navL0Master {\n  height: 0;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  border: none;\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   L1 — Group header / orphan leaf (Chứng từ, Danh mục, …)\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navL1Group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ds-gap-element, 8px);\n}\n\n.navL1 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 16px;\n  margin: 0;\n  border: none;\n  background: transparent;\n  border-radius: 8px;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  font-size: var(--ds-font-size-label-desktop, 16px);\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.2s ease, color 0.2s ease;\n  text-align: left;\n  position: relative;\n}\n\n.navL1Icon {\n  width: 20px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  line-height: 1;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  flex-shrink: 0;\n}\n\n.navL1Text {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  font-size: var(--ds-font-size-nav-l2, 14px);\n  line-height: 1.25;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.navL1Chevron {\n  margin-left: auto;\n  font-size: 10px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  flex-shrink: 0;\n  transition: transform 0.2s ease;\n}\n\n.navL1:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1:hover .navL1Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1Active {\n  background: transparent;\n  color: var(--ds-color-primary, #2563eb);\n  font-weight: 600;\n}\n\n.navL1Active .navL1Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1Active:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.navL1GroupActive {\n  background: transparent;\n  color: var(--ds-color-primary, #2563eb);\n  font-weight: 600;\n}\n\n.navL1GroupActive .navL1Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1GroupActive:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   L2 — Sub-items under L1 group\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navL2List {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ds-gap-icon, 4px);\n  padding-left: 8px;\n  margin: 0 0 0 12px;\n  border-left: 2px solid var(--ds-color-bg-muted, #EEEEEE);\n  overflow: hidden;\n}\n\n.navL2ListAnimate {\n  animation: navL2SlideDown 0.18s ease;\n}\n\n@keyframes navL2SlideDown {\n  from { opacity: 0; transform: translateY(-6px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n.navL2 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 6px 12px 6px 16px;\n  margin: 0;\n  border: none;\n  background: transparent;\n  border-radius: 8px;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  font-size: 13px;\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.2s ease, color 0.2s ease;\n  text-align: left;\n  position: relative;\n}\n\n.navL2Icon {\n  width: 20px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  line-height: 1;\n  font-size: 11px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  flex-shrink: 0;\n}\n\n.navL2Text {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  font-size: var(--ds-font-size-nav-l2, 14px);\n  line-height: 1.25;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.navL2:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL2:hover .navL2Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL2Active {\n  background: transparent;\n  color: var(--ds-color-primary, #2563eb);\n  font-weight: 600;\n}\n\n.navL2Active .navL2Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL2Active:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   Footer / misc\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navItemBadge {\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.footer {\n  padding: 16px;\n  border-top: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .footer {\n  padding: 8px 4px;\n}\n\n.userProfile {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\n\n.sidebar.collapsedRail .userProfile {\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n}\n\n.sidebar.collapsedRail .userInfo {\n  display: none;\n}\n\n.sidebar.collapsedRail .logoutButton {\n  width: 36px;\n  height: 36px;\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  background: var(--ds-color-bg-white, #FFFFFF);\n}\n\n.sidebar.smallDesktop.collapsed:not(.hoverExpanded):not(.tempExpanded) .userInfo {\n  display: none;\n}\n\n.userInfo {\n  flex: 1;\n  min-width: 0;\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.userName {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.userRole {\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.logoutButton {\n  background: transparent;\n  border: none;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  cursor: pointer;\n  padding: 4px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 8px;\n  transition: all 0.2s ease;\n}\n\n.logoutButton:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-error, #C33A00);\n}\n\n.menuLoading {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  padding: 32px 16px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  font-size: 13px;\n  text-align: center;\n}\n\n.menuLoading i {\n  font-size: 18px;\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.badgeDot {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  width: 8px;\n  height: 8px;\n  background: var(--ds-color-error, #C33A00);\n  border-radius: 50%;\n  border: 2px solid var(--ds-color-bg-white, #FFFFFF);\n}\n"],"sourceRoot":""}]);
+`, "",{"version":3,"sources":["webpack://./node_modules/@linm-soft-org/linm-web-common-components/dist/components/layout/Sidebar/Sidebar.module.css"],"names":[],"mappings":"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","sourcesContent":[".sidebar {\n  width: 280px;\n  height: var(--app-height, 100vh);\n  background: var(--ds-color-bg-white, #FFFFFF);\n  border-right: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  display: flex;\n  flex-direction: column;\n  position: fixed;\n  left: 0;\n  top: 0;\n  z-index: var(--z-fixed);\n  overflow: hidden;\n  transition: width 0.3s ease;\n}\n\n/* Collapsed state — icon rail */\n.sidebar.collapsed {\n  width: 64px;\n}\n\n.sidebar.collapsedRail {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-right: 1px solid var(--ds-color-border, #BABCBE);\n  overflow: visible;\n}\n\n.sidebar.collapsedRail .header {\n  border-bottom-color: var(--ds-color-border, #BABCBE);\n}\n\n.sidebar.collapsedRail .footer {\n  border-top-color: var(--ds-color-border, #BABCBE);\n}\n\n/* Collapsed rail — hide labels (L0/L1/L2 text only) */\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .logoText,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL0Title,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL1Text,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL2Text,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL1Chevron,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL0Chevron,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navItemBadge,\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .userInfo {\n  display: none;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .navL0Master {\n  display: none;\n}\n\n.sidebar.collapsed .badgeDot {\n  display: block;\n}\n\n/* Collapsed rail — L1/L2 icon-only */\n.sidebar.collapsed .navL1,\n.sidebar.collapsed .navL2 {\n  justify-content: center;\n  gap: unset;\n  padding: 10px 0;\n  min-height: 40px;\n}\n\n.sidebar.collapsed .navL1Icon,\n.sidebar.collapsed .navL2Icon {\n  width: 20px;\n  font-size: 16px;\n  margin: 0;\n}\n\n.sidebar.collapsedRail .navL1Active,\n.sidebar.collapsedRail .navL1GroupActive {\n  background: var(--ds-color-primary-bg, rgba(37, 99, 235, 0.14));\n}\n\n.sidebar.collapsedRail .navL1Active::before,\n.sidebar.collapsedRail .navL1GroupActive::before,\n.sidebar.collapsedRail .navL2Active::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 6px;\n  bottom: 6px;\n  width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: var(--ds-color-primary, #2563eb);\n}\n\n.sidebar.collapsedRail .navL0 + .navL0 {\n  border-top: 1px solid var(--ds-color-border, #BABCBE);\n  padding-top: 8px;\n  margin-top: 4px;\n}\n\n/* Collapsed peek expansion */\n.sidebar.collapsed.hoverExpanded,\n.sidebar.collapsed.tempExpanded {\n  width: 280px;\n  z-index: calc(var(--z-fixed) + 2);\n  box-shadow: var(--ds-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));\n  background: var(--ds-color-bg-white, #FFFFFF);\n  border-right-color: var(--ds-color-bg-muted, #EEEEEE);\n}\n\n.sidebar.collapsed.hoverExpanded .navL1Active::before,\n.sidebar.collapsed.hoverExpanded .navL1GroupActive::before,\n.sidebar.collapsed.hoverExpanded .navL2Active::before,\n.sidebar.collapsed.tempExpanded .navL1Active::before,\n.sidebar.collapsed.tempExpanded .navL1GroupActive::before,\n.sidebar.collapsed.tempExpanded .navL2Active::before {\n  display: none;\n}\n\n.sidebar.collapsed.hoverExpanded .logoText,\n.sidebar.collapsed.tempExpanded .logoText,\n.sidebar.collapsed.hoverExpanded .navL0Title,\n.sidebar.collapsed.tempExpanded .navL0Title,\n.sidebar.collapsed.hoverExpanded .navL1Text,\n.sidebar.collapsed.tempExpanded .navL1Text,\n.sidebar.collapsed.hoverExpanded .navL2Text,\n.sidebar.collapsed.tempExpanded .navL2Text,\n.sidebar.collapsed.hoverExpanded .navL1Chevron,\n.sidebar.collapsed.tempExpanded .navL1Chevron,\n.sidebar.collapsed.hoverExpanded .navL0Chevron,\n.sidebar.collapsed.tempExpanded .navL0Chevron,\n.sidebar.collapsed.hoverExpanded .navItemBadge,\n.sidebar.collapsed.tempExpanded .navItemBadge,\n.sidebar.collapsed.hoverExpanded .userInfo,\n.sidebar.collapsed.tempExpanded .userInfo {\n  display: flex;\n}\n\n.sidebar.collapsed.hoverExpanded .logoText,\n.sidebar.collapsed.tempExpanded .logoText {\n  display: inline;\n}\n\n.sidebar.collapsed.hoverExpanded .navL0Master,\n.sidebar.collapsed.tempExpanded .navL0Master {\n  display: flex;\n  width: 100%;\n  height: auto;\n  min-height: 36px;\n  padding: 0 12px;\n}\n\n.sidebar.collapsed.hoverExpanded .badgeDot,\n.sidebar.collapsed.tempExpanded .badgeDot {\n  display: none;\n}\n\n.sidebar.collapsed.hoverExpanded .navL1,\n.sidebar.collapsed.tempExpanded .navL1,\n.sidebar.collapsed.hoverExpanded .navL2,\n.sidebar.collapsed.tempExpanded .navL2 {\n  justify-content: flex-start;\n  gap: 8px;\n  padding: 8px 16px;\n}\n\n.sidebar.collapsed.hoverExpanded .navL1Icon,\n.sidebar.collapsed.tempExpanded .navL1Icon,\n.sidebar.collapsed.hoverExpanded .navL2Icon,\n.sidebar.collapsed.tempExpanded .navL2Icon {\n  width: 20px;\n  margin-right: 0;\n}\n\n.mobileHoverZone {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 12px;\n  height: var(--app-height, 100vh);\n  z-index: calc(var(--z-fixed) + 1);\n}\n\n.mobileBackdrop {\n  position: fixed;\n  inset: 0;\n  z-index: calc(var(--z-fixed) - 1);\n  border: none;\n  padding: 0;\n  margin: 0;\n  background: rgba(0, 0, 0, 0.45);\n  cursor: pointer;\n  animation: fadeInBackdrop 0.2s ease;\n}\n\n@keyframes fadeInBackdrop {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n@media (hover: none) {\n  .mobileHoverZone {\n    display: none;\n  }\n}\n\n@media (max-width: 640px) {\n  .sidebar {\n    width: 280px;\n    transform: translateX(-100%);\n    transition: transform 0.3s ease, width 0.3s ease;\n    box-shadow: var(--ds-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));\n  }\n\n  .sidebar.open {\n    transform: translateX(0);\n    z-index: calc(var(--z-fixed, 1030) + 15);\n    overflow: visible;\n  }\n\n  /* Drawer open — parity desktop expanded: icon + label + << */\n  .sidebar.open .headerRow {\n    padding: 0 16px;\n    justify-content: space-between;\n    height: var(--topbar-height, 64px);\n    min-height: var(--topbar-height, 64px);\n  }\n\n  .sidebar.open .logo {\n    justify-content: flex-start;\n    flex: 1;\n    min-width: 0;\n  }\n\n  .sidebar.open .logoText {\n    display: inline;\n    opacity: 1;\n    max-width: 200px;\n  }\n\n  .sidebar.open .logoIcon {\n    width: 32px;\n    height: 32px;\n    border-radius: 6px;\n    box-shadow: none;\n  }\n\n  .sidebar.open .logoIconImg {\n    object-fit: cover;\n  }\n}\n\n.header {\n  border-bottom: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  flex-shrink: 0;\n}\n\n.headerRow {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  height: 64px;\n  padding: 0 16px;\n  overflow: hidden;\n}\n\n.logo {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: var(--ds-font-size-label-mobile, 18px);\n  font-weight: 700;\n  color: var(--ds-color-primary, #2563eb);\n  min-width: 0;\n  flex: 1;\n}\n\n.logoButton {\n  border: none;\n  background: transparent;\n  margin: 0;\n  padding: 0;\n  cursor: pointer;\n  text-align: inherit;\n  font: inherit;\n}\n\n.logoButton:focus-visible {\n  outline: 2px solid var(--ds-color-primary, #2563eb);\n  outline-offset: 2px;\n  border-radius: 4px;\n}\n\n.logoIcon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  background: var(--ds-color-bg-white, #FFFFFF);\n}\n\n.logoIcon i {\n  font-size: 22px;\n  line-height: 1;\n}\n\n.logoIconImg {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  display: block;\n}\n\n.logoText {\n  flex: 1 1 auto;\n  min-width: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  font-weight: 700;\n  line-height: 32px;\n  align-self: center;\n  transition: opacity 0.25s ease, max-width 0.3s ease;\n  max-width: 200px;\n}\n\n.toggleButtonWrap {\n  flex-shrink: 0;\n  display: flex;\n}\n\n/* Collapsed rail — >> tab overlaps slideout 1px; border top/right/bottom only */\n.railExpandButtonWrap {\n  --rail-expand-width: 24px;\n  --rail-expand-tip: 9px;\n  position: fixed;\n  left: calc(var(--sidebar-width, 64px) - 1px);\n  top: calc(var(--topbar-height, 72px) / 2);\n  transform: translateY(-50%);\n  z-index: calc(var(--z-fixed, 1030) + 20);\n  width: var(--rail-expand-width);\n  height: 32px;\n  box-sizing: border-box;\n  padding: 0;\n  background: transparent;\n  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06));\n  pointer-events: none;\n}\n\n.railExpandButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  padding: 0 6px 0 3px;\n  margin: 0;\n  box-sizing: border-box;\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  border-left: none;\n  background: var(--ds-color-bg-white, #FFFFFF);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  clip-path: polygon(\n    0 0,\n    calc(100% - var(--rail-expand-tip)) 0,\n    100% 50%,\n    calc(100% - var(--rail-expand-tip)) 100%,\n    0 100%\n  );\n  cursor: pointer;\n  pointer-events: auto;\n}\n\n.railExpandButton:hover {\n  background: var(--ds-color-bg-white, #FFFFFF);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.railExpandButton:focus {\n  outline: 2px solid var(--ds-color-primary, #2563eb);\n  outline-offset: 2px;\n}\n\n.railExpandIcon {\n  display: block;\n  flex-shrink: 0;\n  font-size: 14px;\n  line-height: 1;\n  transform: translateX(-2px);\n}\n\n.toggleButton {\n  box-shadow: var(--ds-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));\n}\n\n.toggleButton:focus {\n  outline: 2px solid var(--ds-color-primary, #2563eb);\n  outline-offset: 2px;\n}\n\n/* Collapsed rail — logo icon left; expand control floats outside rail */\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .header {\n  overflow: visible;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .header {\n  position: relative;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .headerRow {\n  flex-direction: row;\n  align-items: center;\n  justify-content: center;\n  gap: 0;\n  padding: 0;\n  height: var(--topbar-height, 72px);\n  min-height: var(--topbar-height, 72px);\n  overflow: visible;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .logo {\n  justify-content: center;\n  flex: 0 0 auto;\n  width: 100%;\n  min-width: 0;\n}\n\n/* Linm logo tile — collapsed rail, PNG fills tile */\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .logoIcon {\n  width: 44px;\n  height: 44px;\n  border-radius: 10px;\n  overflow: hidden;\n  background: var(--ds-color-bg-white, #FFFFFF);\n  box-shadow: 0 4px 12px rgba(0, 119, 204, 0.25);\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .logoIconImg {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.sidebar:not(.collapsedRail) .logoIcon,\n.sidebar.collapsed.hoverExpanded .logoIcon,\n.sidebar.collapsed.tempExpanded .logoIcon {\n  height: var(--linm-sidebar-logo-size, 32px);\n  width: auto;\n  min-width: var(--linm-sidebar-logo-size, 32px);\n  max-width: 180px;\n  border-radius: 6px;\n  overflow: hidden;\n  background: var(--ds-color-bg-white, #FFFFFF);\n}\n\n.sidebar:not(.collapsedRail) .logoIconImg,\n.sidebar.collapsed.hoverExpanded .logoIconImg,\n.sidebar.collapsed.tempExpanded .logoIconImg {\n  width: auto;\n  height: 100%;\n  object-fit: contain;\n}\n\n.sidebar.collapsedRail .logoText {\n  opacity: 0;\n  max-width: 0;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .appSwitcherSlot {\n  display: none;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .headerRow {\n  padding: 0 8px;\n  justify-content: space-between;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .logoText {\n  opacity: 0;\n  max-width: 0;\n}\n\n.appSwitcherSlot {\n  padding: 0 16px 12px;\n}\n\n.nav {\n  flex: 1;\n  overflow-y: auto;\n  padding: 16px;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .nav {\n  padding: 8px 0;\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .nav::-webkit-scrollbar {\n  display: none;\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .navL1,\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .navL2 {\n  width: 100%;\n  margin-left: 0;\n  margin-right: 0;\n}\n\n/* Peek overlay — restore full layout while keeping .collapsed (rail mode) */\n.sidebar.collapsed.hoverExpanded .headerRow,\n.sidebar.collapsed.tempExpanded .headerRow {\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  height: 64px;\n  min-height: 64px;\n  padding: 0 16px;\n}\n\n.sidebar.collapsed.hoverExpanded .logo,\n.sidebar.collapsed.tempExpanded .logo {\n  justify-content: flex-start;\n  flex: 1;\n}\n\n.sidebar.collapsed.hoverExpanded .logoText,\n.sidebar.collapsed.tempExpanded .logoText {\n  opacity: 1;\n  max-width: 200px;\n}\n\n.sidebar.collapsed.hoverExpanded .nav,\n.sidebar.collapsed.tempExpanded .nav {\n  padding: 16px;\n}\n\n.sidebar.collapsed.hoverExpanded .footer,\n.sidebar.collapsed.tempExpanded .footer {\n  padding: 16px;\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   L0 — Master module (AppRegistry sectionTitle)\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navL0 {\n  margin-bottom: 16px;\n  padding-bottom: 0;\n}\n\n.navL0:last-child {\n  margin-bottom: 0;\n}\n\n.sidebar.collapsed .navL0 {\n  margin-bottom: 16px;\n  padding-bottom: 0;\n  border-bottom: none;\n}\n\n.navL0Body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ds-gap-element, 8px);\n  margin-top: 8px;\n}\n\n.navSectionLoading {\n  display: flex;\n  justify-content: center;\n  padding: 8px 0;\n  color: var(--ds-color-text-muted, #6B7280);\n}\n\n@keyframes navSkeletonPulse {\n  0% { opacity: 0.45; }\n  50% { opacity: 0.9; }\n  100% { opacity: 0.45; }\n}\n\n.navSkeletonMaster {\n  height: 14px;\n  width: 72%;\n  margin: 10px 16px 8px;\n  border-radius: 6px;\n  background: var(--ds-color-bg-subtle, #e8e8e8);\n  animation: navSkeletonPulse 1.2s ease-in-out infinite;\n}\n\n.navSkeletonBlock {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0 12px 12px 28px;\n}\n\n.navSkeletonRow {\n  height: 32px;\n  border-radius: 8px;\n  background: linear-gradient(\n    90deg,\n    var(--ds-color-bg-subtle, #ececec) 0%,\n    var(--ds-color-bg-white, #f8f8f8) 50%,\n    var(--ds-color-bg-subtle, #ececec) 100%\n  );\n  background-size: 200% 100%;\n  animation: navSkeletonPulse 1.2s ease-in-out infinite;\n}\n\n.navSkeletonRow:nth-child(2) { animation-delay: 0.15s; }\n.navSkeletonRow:nth-child(3) { animation-delay: 0.3s; }\n.navSkeletonRow:nth-child(4) { animation-delay: 0.45s; }\n\n.navSectionLoadMore {\n  margin: 4px 12px 8px;\n  padding: 6px 10px;\n  font-size: 12px;\n  color: var(--ds-color-primary, #2563EB);\n  background: transparent;\n  border: 1px dashed var(--ds-color-border, #BABCBE);\n  border-radius: 6px;\n  cursor: pointer;\n}\n\n.navSectionLoadMore:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.navL0Master {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  width: 100%;\n  min-height: 36px;\n  margin: 0;\n  padding: 0 12px;\n  border: none;\n  border-left: 3px solid transparent;\n  background: transparent;\n  border-radius: 6px;\n  cursor: pointer;\n  text-align: left;\n  box-sizing: border-box;\n  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;\n}\n\n.navL0Master:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.navL0MasterActive {\n  border-left-color: var(--ds-color-primary, #2563eb);\n  background: var(--ds-color-primary-bg, rgba(37, 99, 235, 0.08));\n}\n\n.navL0MasterActive:hover {\n  background: var(--ds-color-primary-bg, rgba(37, 99, 235, 0.12));\n}\n\n.navL0Title {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  margin: 0;\n  font-family: inherit;\n  font-size: var(--ds-font-size-label-desktop, 16px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  line-height: 1.25;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.navL0MasterActive .navL0Title {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL0Chevron {\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 16px;\n  font-size: 10px;\n  line-height: 1;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.navL0MasterActive .navL0Chevron {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.sidebar.collapsedRail:not(.hoverExpanded):not(.tempExpanded) .navL0Master {\n  height: 0;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  border: none;\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   L1 — Group header / orphan leaf (Chứng từ, Danh mục, …)\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navL1Group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ds-gap-element, 8px);\n}\n\n.navL1 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 16px;\n  margin: 0;\n  border: none;\n  background: transparent;\n  border-radius: 8px;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  font-size: var(--ds-font-size-label-desktop, 16px);\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.2s ease, color 0.2s ease;\n  text-align: left;\n  position: relative;\n}\n\n.navL1Icon {\n  width: 20px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  line-height: 1;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  flex-shrink: 0;\n}\n\n.navL1Text {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  font-size: var(--ds-font-size-nav-l2, 14px);\n  line-height: 1.25;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.navL1Chevron {\n  margin-left: auto;\n  font-size: 10px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  flex-shrink: 0;\n  transition: transform 0.2s ease;\n}\n\n.navL1:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1:hover .navL1Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1Active {\n  background: transparent;\n  color: var(--ds-color-primary, #2563eb);\n  font-weight: 600;\n}\n\n.navL1Active .navL1Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1Active:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.navL1GroupActive {\n  background: transparent;\n  color: var(--ds-color-primary, #2563eb);\n  font-weight: 600;\n}\n\n.navL1GroupActive .navL1Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL1GroupActive:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   L2 — Sub-items under L1 group\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navL2List {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ds-gap-icon, 4px);\n  padding-left: 8px;\n  margin: 0 0 0 12px;\n  border-left: 2px solid var(--ds-color-bg-muted, #EEEEEE);\n  overflow: hidden;\n}\n\n.navL2ListAnimate {\n  animation: navL2SlideDown 0.18s ease;\n}\n\n@keyframes navL2SlideDown {\n  from { opacity: 0; transform: translateY(-6px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n.navL2 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 6px 12px 6px 16px;\n  margin: 0;\n  border: none;\n  background: transparent;\n  border-radius: 8px;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  font-size: 13px;\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.2s ease, color 0.2s ease;\n  text-align: left;\n  position: relative;\n}\n\n.navL2Icon {\n  width: 20px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  line-height: 1;\n  font-size: 11px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  flex-shrink: 0;\n}\n\n.navL2Text {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  font-size: var(--ds-font-size-nav-l2, 14px);\n  line-height: 1.25;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.navL2:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL2:hover .navL2Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL2Active {\n  background: transparent;\n  color: var(--ds-color-primary, #2563eb);\n  font-weight: 600;\n}\n\n.navL2Active .navL2Icon {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.navL2Active:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n/* ═══════════════════════════════════════════════════════════════════════════\n   Footer / misc\n   ═══════════════════════════════════════════════════════════════════════════ */\n\n.navItemBadge {\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.footer {\n  padding: 16px;\n  border-top: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n}\n\n.sidebar.collapsed:not(.hoverExpanded):not(.tempExpanded) .footer {\n  padding: 8px 4px;\n}\n\n.userProfile {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\n\n.sidebar.collapsedRail .userProfile {\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n}\n\n.sidebar.collapsedRail .userInfo {\n  display: none;\n}\n\n.sidebar.collapsedRail .logoutButton {\n  width: 36px;\n  height: 36px;\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  background: var(--ds-color-bg-white, #FFFFFF);\n}\n\n.sidebar.smallDesktop.collapsed:not(.hoverExpanded):not(.tempExpanded) .userInfo {\n  display: none;\n}\n\n.userInfo {\n  flex: 1;\n  min-width: 0;\n  transition: opacity 0.2s ease, width 0.2s ease;\n}\n\n.userName {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.userDepartment {\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.userRole {\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.logoutButton {\n  background: transparent;\n  border: none;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  cursor: pointer;\n  padding: 4px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 8px;\n  transition: all 0.2s ease;\n}\n\n.logoutButton:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-error, #C33A00);\n}\n\n.menuLoading {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  padding: 32px 16px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  font-size: 13px;\n  text-align: center;\n}\n\n.menuLoading i {\n  font-size: 18px;\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.badgeDot {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  width: 8px;\n  height: 8px;\n  background: var(--ds-color-error, #C33A00);\n  border-radius: 50%;\n  border: 2px solid var(--ds-color-bg-white, #FFFFFF);\n}\n"],"sourceRoot":""}]);
 // Exports
 ___CSS_LOADER_EXPORT___.locals = {
 	"sidebar": `sidebar___WmA3x`,
@@ -51616,6 +51800,7 @@ ___CSS_LOADER_EXPORT___.locals = {
 	"logoutButton": `logoutButton___da6cI`,
 	"smallDesktop": `smallDesktop___CI_Qt`,
 	"userName": `userName___VNERd`,
+	"userDepartment": `userDepartment___ujc8e`,
 	"userRole": `userRole___Okuby`,
 	"menuLoading": `menuLoading___HPtb9`
 };
@@ -75508,6 +75693,7 @@ var adminEndpoint = {
             if (params.role) qs.set('role', params.role);
             if (params.companyCode) qs.set('companyCode', params.companyCode);
             if (params.showDeleted) qs.set('showDeleted', 'true');
+            if (params.showPlatformAdmin) qs.set('showPlatformAdmin', 'true');
             if (params.page !== undefined) qs.set('page', String(params.page));
             if (params.pageSize !== undefined) qs.set('pageSize', String(params.pageSize));
             query = qs.toString() ? "?".concat(qs) : '';
@@ -77215,7 +77401,9 @@ var AccountsFilters = function AccountsFilters(_ref) {
     _onChange = _ref.onChange,
     onClearAll = _ref.onClearAll,
     _ref$companies = _ref.companies,
-    companies = _ref$companies === void 0 ? [] : _ref$companies;
+    companies = _ref$companies === void 0 ? [] : _ref$companies,
+    _ref$canViewPlatformA = _ref.canViewPlatformAdmin,
+    canViewPlatformAdmin = _ref$canViewPlatformA === void 0 ? false : _ref$canViewPlatformA;
   var _useResponsive = (0,dist/* useResponsive */.QsY)(),
     isMobile = _useResponsive.isMobile;
   var _useFormOptions = (0,dist/* useFormOptions */.OAx)('accounts-list'),
@@ -77262,6 +77450,7 @@ var AccountsFilters = function AccountsFilters(_ref) {
     if (filters.statusFilter !== 'all') count++;
     if (filters.companyCode) count++;
     if (filters.showDeleted) count++;
+    if (filters.showPlatformAdmin) count++;
     return count;
   }, [filters, appliedSearch]);
   var hasActiveFilters = activeFilterCount > 0;
@@ -77386,7 +77575,18 @@ var AccountsFilters = function AccountsFilters(_ref) {
           showDeleted: e.target.checked
         }));
       }
-    }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB t\xE0i kho\u1EA3n \u0111\xE3 x\xF3a")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
+    }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB t\xE0i kho\u1EA3n \u0111\xE3 x\xF3a")), canViewPlatformAdmin && /*#__PURE__*/external_react_["default"].createElement("label", {
+      className: AccountsFilters_AccountsFilters_module.checkboxLabel
+    }, /*#__PURE__*/external_react_["default"].createElement("input", {
+      type: "checkbox",
+      checked: filters.showPlatformAdmin,
+      onChange: function onChange(e) {
+        return _onChange(AccountsFilters_objectSpread(AccountsFilters_objectSpread({}, filters), {}, {
+          showPlatformAdmin: e.target.checked
+        }));
+      },
+      "data-testid": "admin-accounts-filter-show-platform-admin"
+    }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB t\xE0i kho\u1EA3n admin")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
       className: AccountsFilters_AccountsFilters_module.clearFiltersButton,
       onClick: handleClear,
       type: "button"
@@ -77441,7 +77641,18 @@ var AccountsFilters = function AccountsFilters(_ref) {
         showDeleted: e.target.checked
       }));
     }
-  }), /*#__PURE__*/external_react_["default"].createElement("span", null, "\u0110\xE3 x\xF3a")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
+  }), /*#__PURE__*/external_react_["default"].createElement("span", null, "\u0110\xE3 x\xF3a")), canViewPlatformAdmin && /*#__PURE__*/external_react_["default"].createElement("label", {
+    className: AccountsFilters_AccountsFilters_module.checkboxLabel
+  }, /*#__PURE__*/external_react_["default"].createElement("input", {
+    type: "checkbox",
+    checked: filters.showPlatformAdmin,
+    onChange: function onChange(e) {
+      return _onChange(AccountsFilters_objectSpread(AccountsFilters_objectSpread({}, filters), {}, {
+        showPlatformAdmin: e.target.checked
+      }));
+    },
+    "data-testid": "admin-accounts-filter-show-platform-admin"
+  }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB admin")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
     className: AccountsFilters_AccountsFilters_module.clearFiltersButtonDesktop,
     onClick: handleClear,
     type: "button"
@@ -77865,7 +78076,8 @@ var AccountsManagementPage = function AccountsManagementPage() {
       role: '',
       statusFilter: 'all',
       companyCode: '',
-      showDeleted: false
+      showDeleted: false,
+      showPlatformAdmin: false
     }),
     _useState2 = _slicedToArray(_useState, 2),
     filters = _useState2[0],
@@ -77915,147 +78127,152 @@ var AccountsManagementPage = function AccountsManagementPage() {
     _useState16 = _slicedToArray(_useState15, 2),
     statsLoading = _useState16[0],
     setStatsLoading = _useState16[1];
+  /** From GET /admin/accounts/stats — caller is platform admin (linm-soft) */
+  var _useState17 = (0,external_react_.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    canViewPlatformAdmin = _useState18[0],
+    setCanViewPlatformAdmin = _useState18[1];
 
   // ── Detail slideout state ──────────────────────────────────────────────────
-  var _useState17 = (0,external_react_.useState)(null),
-    _useState18 = _slicedToArray(_useState17, 2),
-    selectedAccount = _useState18[0],
-    setSelectedAccount = _useState18[1];
-  var _useState19 = (0,external_react_.useState)(false),
+  var _useState19 = (0,external_react_.useState)(null),
     _useState20 = _slicedToArray(_useState19, 2),
-    detailOpen = _useState20[0],
-    setDetailOpen = _useState20[1];
+    selectedAccount = _useState20[0],
+    setSelectedAccount = _useState20[1];
   var _useState21 = (0,external_react_.useState)(false),
     _useState22 = _slicedToArray(_useState21, 2),
-    detailLoading = _useState22[0],
-    setDetailLoading = _useState22[1];
+    detailOpen = _useState22[0],
+    setDetailOpen = _useState22[1];
+  var _useState23 = (0,external_react_.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    detailLoading = _useState24[0],
+    setDetailLoading = _useState24[1];
 
   // ── Package assignment state ───────────────────────────────────────────────
-  var _useState23 = (0,external_react_.useState)([]),
-    _useState24 = _slicedToArray(_useState23, 2),
-    allPackages = _useState24[0],
-    setAllPackages = _useState24[1];
-  var _useState25 = (0,external_react_.useState)(false),
+  var _useState25 = (0,external_react_.useState)([]),
     _useState26 = _slicedToArray(_useState25, 2),
-    assignOpen = _useState26[0],
-    setAssignOpen = _useState26[1];
-  var _useState27 = (0,external_react_.useState)(''),
+    allPackages = _useState26[0],
+    setAllPackages = _useState26[1];
+  var _useState27 = (0,external_react_.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    assignPackageId = _useState28[0],
-    setAssignPackageId = _useState28[1];
-  var _useState29 = (0,external_react_.useState)(function () {
+    assignOpen = _useState28[0],
+    setAssignOpen = _useState28[1];
+  var _useState29 = (0,external_react_.useState)(''),
+    _useState30 = _slicedToArray(_useState29, 2),
+    assignPackageId = _useState30[0],
+    setAssignPackageId = _useState30[1];
+  var _useState31 = (0,external_react_.useState)(function () {
       return new Date().toISOString().slice(0, 10);
     }),
-    _useState30 = _slicedToArray(_useState29, 2),
-    assignStartDate = _useState30[0],
-    setAssignStartDate = _useState30[1];
-  var _useState31 = (0,external_react_.useState)(''),
     _useState32 = _slicedToArray(_useState31, 2),
-    assignExpiresAt = _useState32[0],
-    setAssignExpiresAt = _useState32[1];
+    assignStartDate = _useState32[0],
+    setAssignStartDate = _useState32[1];
   var _useState33 = (0,external_react_.useState)(''),
     _useState34 = _slicedToArray(_useState33, 2),
-    assignNotes = _useState34[0],
-    setAssignNotes = _useState34[1];
-  var _useState35 = (0,external_react_.useState)(false),
+    assignExpiresAt = _useState34[0],
+    setAssignExpiresAt = _useState34[1];
+  var _useState35 = (0,external_react_.useState)(''),
     _useState36 = _slicedToArray(_useState35, 2),
-    assigning = _useState36[0],
-    setAssigning = _useState36[1];
+    assignNotes = _useState36[0],
+    setAssignNotes = _useState36[1];
+  var _useState37 = (0,external_react_.useState)(false),
+    _useState38 = _slicedToArray(_useState37, 2),
+    assigning = _useState38[0],
+    setAssigning = _useState38[1];
 
   // ── Status toggle state ────────────────────────────────────────────────────
-  var _useState37 = (0,external_react_.useState)(null),
-    _useState38 = _slicedToArray(_useState37, 2),
-    statusTargetId = _useState38[0],
-    setStatusTargetId = _useState38[1];
-  var _useState39 = (0,external_react_.useState)(false),
+  var _useState39 = (0,external_react_.useState)(null),
     _useState40 = _slicedToArray(_useState39, 2),
-    statusTargetActive = _useState40[0],
-    setStatusTargetActive = _useState40[1];
+    statusTargetId = _useState40[0],
+    setStatusTargetId = _useState40[1];
   var _useState41 = (0,external_react_.useState)(false),
     _useState42 = _slicedToArray(_useState41, 2),
-    statusChanging = _useState42[0],
-    setStatusChanging = _useState42[1];
+    statusTargetActive = _useState42[0],
+    setStatusTargetActive = _useState42[1];
+  var _useState43 = (0,external_react_.useState)(false),
+    _useState44 = _slicedToArray(_useState43, 2),
+    statusChanging = _useState44[0],
+    setStatusChanging = _useState44[1];
 
   // ── Delete state ──────────────────────────────────────────────────────────
-  var _useState43 = (0,external_react_.useState)(null),
-    _useState44 = _slicedToArray(_useState43, 2),
-    deleteTarget = _useState44[0],
-    setDeleteTarget = _useState44[1];
-  var _useState45 = (0,external_react_.useState)(false),
+  var _useState45 = (0,external_react_.useState)(null),
     _useState46 = _slicedToArray(_useState45, 2),
-    deleting = _useState46[0],
-    setDeleting = _useState46[1];
+    deleteTarget = _useState46[0],
+    setDeleteTarget = _useState46[1];
+  var _useState47 = (0,external_react_.useState)(false),
+    _useState48 = _slicedToArray(_useState47, 2),
+    deleting = _useState48[0],
+    setDeleting = _useState48[1];
 
   // ── Reset password state ───────────────────────────────────────────────────
-  var _useState47 = (0,external_react_.useState)(null),
-    _useState48 = _slicedToArray(_useState47, 2),
-    resetTargetAccount = _useState48[0],
-    setResetTargetAccount = _useState48[1];
-  var _useState49 = (0,external_react_.useState)(false),
+  var _useState49 = (0,external_react_.useState)(null),
     _useState50 = _slicedToArray(_useState49, 2),
-    resetting = _useState50[0],
-    setResetting = _useState50[1];
-  var _useState51 = (0,external_react_.useState)(null),
+    resetTargetAccount = _useState50[0],
+    setResetTargetAccount = _useState50[1];
+  var _useState51 = (0,external_react_.useState)(false),
     _useState52 = _slicedToArray(_useState51, 2),
-    tempPassword = _useState52[0],
-    setTempPassword = _useState52[1];
-  var _useState53 = (0,external_react_.useState)(false),
+    resetting = _useState52[0],
+    setResetting = _useState52[1];
+  var _useState53 = (0,external_react_.useState)(null),
     _useState54 = _slicedToArray(_useState53, 2),
-    copiedPassword = _useState54[0],
-    setCopiedPassword = _useState54[1];
+    tempPassword = _useState54[0],
+    setTempPassword = _useState54[1];
   var _useState55 = (0,external_react_.useState)(false),
     _useState56 = _slicedToArray(_useState55, 2),
-    copiedCreatePassword = _useState56[0],
-    setCopiedCreatePassword = _useState56[1];
-  var _useState57 = (0,external_react_.useState)(''),
+    copiedPassword = _useState56[0],
+    setCopiedPassword = _useState56[1];
+  var _useState57 = (0,external_react_.useState)(false),
     _useState58 = _slicedToArray(_useState57, 2),
-    resetNewPassword = _useState58[0],
-    setResetNewPassword = _useState58[1];
-  var _useState59 = (0,external_react_.useState)(true),
+    copiedCreatePassword = _useState58[0],
+    setCopiedCreatePassword = _useState58[1];
+  var _useState59 = (0,external_react_.useState)(''),
     _useState60 = _slicedToArray(_useState59, 2),
-    resetRequireChange = _useState60[0],
-    setResetRequireChange = _useState60[1];
-  var _useState61 = (0,external_react_.useState)(''),
+    resetNewPassword = _useState60[0],
+    setResetNewPassword = _useState60[1];
+  var _useState61 = (0,external_react_.useState)(true),
     _useState62 = _slicedToArray(_useState61, 2),
-    resetPasswordError = _useState62[0],
-    setResetPasswordError = _useState62[1];
+    resetRequireChange = _useState62[0],
+    setResetRequireChange = _useState62[1];
+  var _useState63 = (0,external_react_.useState)(''),
+    _useState64 = _slicedToArray(_useState63, 2),
+    resetPasswordError = _useState64[0],
+    setResetPasswordError = _useState64[1];
 
   // ── Edit user state ────────────────────────────────────────────────────────
-  var _useState63 = (0,external_react_.useState)(null),
-    _useState64 = _slicedToArray(_useState63, 2),
-    editTarget = _useState64[0],
-    setEditTarget = _useState64[1];
-  var _useState65 = (0,external_react_.useState)({}),
+  var _useState65 = (0,external_react_.useState)(null),
     _useState66 = _slicedToArray(_useState65, 2),
-    editForm = _useState66[0],
-    setEditForm = _useState66[1];
-  var _useState67 = (0,external_react_.useState)([]),
+    editTarget = _useState66[0],
+    setEditTarget = _useState66[1];
+  var _useState67 = (0,external_react_.useState)({}),
     _useState68 = _slicedToArray(_useState67, 2),
-    editAllowedCompanyCodes = _useState68[0],
-    setEditAllowedCompanyCodes = _useState68[1];
-  var _useState69 = (0,external_react_.useState)(false),
+    editForm = _useState68[0],
+    setEditForm = _useState68[1];
+  var _useState69 = (0,external_react_.useState)([]),
     _useState70 = _slicedToArray(_useState69, 2),
-    saving = _useState70[0],
-    setSaving = _useState70[1];
-
-  // ── Create account state (admin only) ─────────────────────────────────────
+    editAllowedCompanyCodes = _useState70[0],
+    setEditAllowedCompanyCodes = _useState70[1];
   var _useState71 = (0,external_react_.useState)(false),
     _useState72 = _slicedToArray(_useState71, 2),
-    createOpen = _useState72[0],
-    setCreateOpen = _useState72[1];
+    saving = _useState72[0],
+    setSaving = _useState72[1];
+
+  // ── Create account state (admin only) ─────────────────────────────────────
   var _useState73 = (0,external_react_.useState)(false),
     _useState74 = _slicedToArray(_useState73, 2),
-    creating = _useState74[0],
-    setCreating = _useState74[1];
-  var _useState75 = (0,external_react_.useState)({}),
+    createOpen = _useState74[0],
+    setCreateOpen = _useState74[1];
+  var _useState75 = (0,external_react_.useState)(false),
     _useState76 = _slicedToArray(_useState75, 2),
-    createFieldErrors = _useState76[0],
-    setCreateFieldErrors = _useState76[1];
-  var _useState77 = (0,external_react_.useState)([]),
+    creating = _useState76[0],
+    setCreating = _useState76[1];
+  var _useState77 = (0,external_react_.useState)({}),
     _useState78 = _slicedToArray(_useState77, 2),
-    companyOptions = _useState78[0],
-    setCompanyOptions = _useState78[1];
-  var _useState79 = (0,external_react_.useState)({
+    createFieldErrors = _useState78[0],
+    setCreateFieldErrors = _useState78[1];
+  var _useState79 = (0,external_react_.useState)([]),
+    _useState80 = _slicedToArray(_useState79, 2),
+    companyOptions = _useState80[0],
+    setCompanyOptions = _useState80[1];
+  var _useState81 = (0,external_react_.useState)({
       fullName: '',
       username: '',
       email: '',
@@ -78068,9 +78285,9 @@ var AccountsManagementPage = function AccountsManagementPage() {
       departmentName: '',
       requirePasswordChange: true
     }),
-    _useState80 = _slicedToArray(_useState79, 2),
-    createForm = _useState80[0],
-    setCreateForm = _useState80[1];
+    _useState82 = _slicedToArray(_useState81, 2),
+    createForm = _useState82[0],
+    setCreateForm = _useState82[1];
 
   // ── Load stats ───────────────────────────────────────────────────────────
   // Inline effect with cancelled flag so React StrictMode's double-invoke
@@ -78081,13 +78298,15 @@ var AccountsManagementPage = function AccountsManagementPage() {
     var timer = setTimeout(function () {
       if (cancelled) return;
       adminService.getAccountStats().then(function (s) {
-        if (!cancelled) setStats({
+        if (cancelled) return;
+        setStats({
           total: s.total,
           active: s.active,
           inactive: s.inactive,
           admin: 0,
           manager: 0
         });
+        setCanViewPlatformAdmin(s.canViewPlatformAdmin === true);
       }).catch(function () {/* stats are non-critical */}).finally(function () {
         if (!cancelled) setStatsLoading(false);
       });
@@ -78117,6 +78336,7 @@ var AccountsManagementPage = function AccountsManagementPage() {
             status: status,
             companyCode: filters.companyCode || undefined,
             showDeleted: filters.showDeleted || undefined,
+            showPlatformAdmin: filters.showPlatformAdmin || undefined,
             page: page,
             pageSize: PAGE_SIZE
           });
@@ -78145,7 +78365,7 @@ var AccountsManagementPage = function AccountsManagementPage() {
           return _context.stop();
       }
     }, _callee, null, [[1, 4, 5, 6]]);
-  })), [appliedSearch, filters.role, filters.statusFilter, filters.companyCode, filters.showDeleted, page, toast]);
+  })), [appliedSearch, filters.role, filters.statusFilter, filters.companyCode, filters.showDeleted, filters.showPlatformAdmin, page, toast]);
   var commitSearch = (0,external_react_.useCallback)(function () {
     setAppliedSearch(searchQuery.trim());
     setPage(1);
@@ -78631,7 +78851,8 @@ var AccountsManagementPage = function AccountsManagementPage() {
       role: '',
       statusFilter: 'all',
       companyCode: '',
-      showDeleted: false
+      showDeleted: false,
+      showPlatformAdmin: false
     });
     setPage(1);
   };
@@ -78929,7 +79150,8 @@ var AccountsManagementPage = function AccountsManagementPage() {
       onSearchCommit: commitSearch,
       onChange: handleFilterChange,
       onClearAll: handleClearAllFilters,
-      companies: companyOptions
+      companies: companyOptions,
+      canViewPlatformAdmin: canViewPlatformAdmin
     }),
     footer: !showLoading && accounts.length > 0 ? /*#__PURE__*/external_react_["default"].createElement(dist/* Pagination */.dKS, {
       currentPage: page,
@@ -87546,13 +87768,10 @@ function mapRoleToRmms(role) {
 
 
 
-var DEFAULT_MEDICAL_API = 'http://localhost:5100/web-bff/api/v1';
+
+/** Org catalog base. Public/UBNA build: `VITE_API_URL` = `vars.VITE_BV_API_URL`. */
 function medicalApiBase() {
-  if (isRmmsOrgCatalog()) {
-    return resolveRuntimeApiUrl("https://bff.linm-soft.com/web-bff/api/v1");
-  }
-  var raw = "http://localhost:5100/web-bff/api/v1" || 0;
-  return raw.replace(/\/$/, '');
+  return resolveRuntimeApiUrl("https://bff.linm-soft.com/web-bff/api/v1").replace(/\/$/, '');
 }
 function parseError(_x) {
   return _parseError.apply(this, arguments);
@@ -94048,9 +94267,9 @@ var appSettings = {
    */
   build: {
     /** Semantic version from package.json, auto-bumped on each merge to main. e.g. "1.0.42" */
-    version: "1.14.0" || 0,
+    version: "1.16.0" || 0,
     /** GitHub Actions run number — monotonically increasing. e.g. "137" */
-    number: "122" || 0,
+    number: "124" || 0,
     /** Short git commit SHA. e.g. "a1b2c3d" */
     sha: undefined || 'dev',
     /** ISO 8601 build timestamp. e.g. "2026-04-12T08:00:00Z" */
@@ -111409,4 +111628,4 @@ var bootstrap = lifecycles.bootstrap,
 		}
 	};
 });
-//# sourceMappingURL=linm-admin.ec446ad8.js.map
+//# sourceMappingURL=linm-admin.d62a729c.js.map
