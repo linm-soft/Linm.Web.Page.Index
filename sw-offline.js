@@ -1,4 +1,4 @@
-const SW_OFFLINE_VERSION = '1.17.0';
+const SW_OFFLINE_VERSION = '1.18.0';
 const OFFLINE_SCOPES = [];
 const OFFLINE_MF_NAMES = {};
 // OFFLINE_MF_NAMES is informational only (rewritten at build time; the build

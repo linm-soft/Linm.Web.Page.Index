@@ -37,16 +37,16 @@ DirectoryIndex disabled
 
   # Domain privacy/support landing (webpack copies public/privacy/{domain} → /privacy)
   RewriteRule ^privacy/?$ privacy/index.html [L]
+  # HDSD — static public guide pages (no login). /hdsd and every folder under /hdsd/*:
+  #   folder without trailing slash → 301 add slash (relative img/ links need it)
+  #   folder with slash → its index.html
+  #   anything else under /hdsd/ → the real file, or a real 404 — never the SPA.
   RewriteRule ^hdsd$ /hdsd/ [R=301,L]
-  RewriteRule ^hdsd/$ hdsd/index.html [L]
-  RewriteRule ^hdsd/nguoi-dung$ /hdsd/nguoi-dung/ [R=301,L]
-  RewriteRule ^hdsd/nguoi-dung/$ hdsd/nguoi-dung/index.html [L]
-  RewriteRule ^hdsd/tuan-duong$ /hdsd/tuan-duong/ [R=301,L]
-  RewriteRule ^hdsd/tuan-duong/$ hdsd/tuan-duong/index.html [L]
-  RewriteRule ^hdsd/tuan-kiem$ /hdsd/tuan-kiem/ [R=301,L]
-  RewriteRule ^hdsd/tuan-kiem/$ hdsd/tuan-kiem/index.html [L]
-  RewriteRule ^hdsd/nghiem-thu$ /hdsd/nghiem-thu/ [R=301,L]
-  RewriteRule ^hdsd/nghiem-thu/$ hdsd/nghiem-thu/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(hdsd/.*[^/])$ /$1/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(hdsd/(?:.*/)?)$ $1index.html [L]
+  RewriteRule ^hdsd/ - [L]
 
   # Existing files (hashed MFE JS under /admin/<ver>/…) — serve as-is
   RewriteCond %{REQUEST_FILENAME} -f
