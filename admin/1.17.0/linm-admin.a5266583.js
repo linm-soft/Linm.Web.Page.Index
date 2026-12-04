@@ -41,9 +41,11 @@ __webpack_require__.d(__webpack_exports__, {
   TXv: () => (/* reexport */ DevCompanyPicker),
   ZfR: () => (/* reexport */ ErpAppLayout_ErpAppLayout),
   A8: () => (/* reexport */ ErpDataListGrid),
+  uP6: () => (/* reexport */ ExportConfirmModal),
   Zum: () => (/* reexport */ ForbiddenPage),
   pde: () => (/* reexport */ Input),
   N24: () => (/* reexport */ LeaveConfirmModal),
+  s6Z: () => (/* reexport */ LinCatalogHistoryModal),
   yEc: () => (/* reexport */ LinErpListFilterBar),
   PCM: () => (/* reexport */ LinExpandableDateRangeField),
   tpp: () => (/* reexport */ LinReportPeriodSelectorFields),
@@ -86,9 +88,10 @@ __webpack_require__.d(__webpack_exports__, {
   LDG: () => (/* reexport */ setActiveCompanyCode),
   qBZ: () => (/* reexport */ setSidebarCollapsed),
   DNo: () => (/* reexport */ store_uiSlice),
-  oAg: () => (/* reexport */ bffEnvelope_unwrap),
+  oAg: () => (/* reexport */ unwrap),
   DF2: () => (/* reexport */ useActiveCompany),
   Sf6: () => (/* reexport */ useAppToast),
+  Sfw: () => (/* reexport */ useCatalogHistoryModal),
   N8C: () => (/* reexport */ useDirtyTracking),
   tk: () => (/* reexport */ useErpListSelection),
   OAx: () => (/* reexport */ useFormOptions),
@@ -97,7 +100,7 @@ __webpack_require__.d(__webpack_exports__, {
   Nhz: () => (/* reexport */ yearOptionsFromStartYear)
 });
 
-// UNUSED EXPORTS: ACTIVE_COMPANY_STORAGE_KEY, ANCHORED_DROPDOWN_BODY_ATTR, API_CONNECTION_OPS_MESSAGES, API_CONNECTION_USER_MESSAGES, AUTH_ACCESS_TOKEN_KEY, AUTH_REFRESH_TOKEN_KEY, AUTH_USER_STORAGE_KEY, AccountSearchInput, ActivityTab, ActivityType, AnchoredDropdown, ApiConnectionError, AppLayout, AppSwitcher, AttachmentsTab, Avatar, BP_MOBILE_MAX_PX, BP_TABLET_MAX_PX, BREAKPOINT_CSS_VAR, Badge, ButtonList, CATALOG_PAGE_SIZES, CATALOG_PAGE_SIZE_OPTIONS, COMPANY_BRANDING_KEY, CONTENT_SIZE_LARGE_MIN, CONTENT_SIZE_SMALL_MAX, Card, CatalogListShell, CatalogListSummary, CatalogTableSkeleton, ChatPanel, ChatTab, Checkbox, CommentsTab, DEFAULT_ACCEPT, DEFAULT_CATALOG_LIST_TABLE_CONFIG, DEFAULT_CATALOG_PAGE_SIZE, DEFAULT_ERP_LIST_FILTER_MAX_WIDTH_PX, DEFAULT_ERP_LIST_TABLE_CONFIG, DEFAULT_ERP_REPORT_CHART_CONFIG, DEFAULT_ERP_REPORT_DISPLAY_CONFIG, DEFAULT_LIST_PRESETS, DEFAULT_MONEY_FORMAT, DEFAULT_PAGE_SIZE, DEFAULT_PARCEL_DEV_SHARED_IMPORTS, DEFAULT_QUANTITY_FORMAT, DEFAULT_REPORT_PRINT_FETCH_BATCH_SIZE, DEFAULT_RUNTIME_API_URL, DEFAULT_TOAST_DURATION_MS, DISPLAY_NAME_MAX, DOCUMENT_TYPE, DOCUMENT_TYPE_LABEL, DS_TEXT_END_CLASS, DateRangeFilter, DocumentHistoryModal, EMPTY_COLUMN_FILTER, ERP_HEADER_ROW4_MEDIUM_MAX_PX, ERP_HEADER_ROW4_SMALL_MAX_PX, ERP_LINES_TABLE_MIN_WIDTH, ERP_LIST_ROW_EDIT_HINT_DISMISS_STORAGE_KEY, ERP_LIST_ROW_MENU_HELP_DESKTOP, ERP_LIST_ROW_MENU_HELP_TOUCH, ERP_LIST_ROW_MENU_HINT_DESKTOP, ERP_LIST_ROW_MENU_HINT_TOUCH, ERP_LIST_TOOLBAR_ACTIONS, ERP_MASTER_CATALOG_WRITE_FALLBACK, ERR_SESSION_KEY, ErpListColumnHeader, ErpListHeaderFilters, ErpListRowEditHintLayer, ErpListToolbarButton, ErrorBoundary, ExportConfirmModal, FORM_ROW_COL_DEFAULT_ROWS, FieldMessage, FileUploadArea, FormActions, FormRowCol, FormRowColItem, FormSkeleton, GlobalToastHost, HubEvent, HubMethod, IconButton, IncidentLocationSearchInput, IncidentPrintModal, InfoHint, InstallButton, IntegerInput, KNOWN_SYSTEM_CODES, LINM_LAST_USERNAME_KEY, LIN_ERP_LIST_FILTER_LAYOUT, LIN_FILTER_FORM_ROW_2, LIN_FILTER_FORM_ROW_3, LIN_FILTER_FORM_ROW_4, LIN_TREE_GRID_TABLE_CARD_CLASS, LIN_TREE_INDENT_PX, LIST_PAGE_SIZES, LIST_PAGE_SIZE_OPTIONS, LOGOUT_SIGNAL_KEY, LabelMoney, LinCatalogDataGrid, LinCatalogHistoryModal, LinCatalogListPagination, LinCatalogPagerNav, LinCatalogRowActionMenu, LinCatalogUiSchemaEditorModal, LinControlCluster, LinFilterFormRow, LinImageUpload, LinImageView, LinListChartConfigRow, LinListFilterDateRangeField, LinListFilterField, LinListGridConfigRow, LinListPageLayout, LinListTableConfigModal, LinListToolbar, LinModalFormShell, LinPageHeader, LinPageLayout, LinReportPrintScopeModal, LinReportPrintSummary, LinReportTableConfigModal, LinTreeGridLayout, LinTreeNav, ListGridBusyWrap, LocaleNumberField, MEDIA_QUERY, MESSAGES_INBOX_PARCEL, MentionInput, MentionText, MessageCenter, MobileNavRailTrigger, MoneyInput, MonthYearPill, NAV_OPEN_SWITCH_COMPANY, NAV_TOGGLE_MOBILE, NOTIFICATION_SILENT_MODE_KEY, NotFoundPage, NotificationCenter, NotificationPriority, NotificationType, NumberInput, PATH_SEGMENT_TO_DOCUMENT_TYPE, PENDING_COMPANY_KEY, PERMISSIONS_CACHE_KEY, PERMISSION_LOADING, PWA_INSTALLED_KEY, ParcelComponent, ParcelCreateFooter, PermissionsBootstrapLoading, PrintableIncidentDocs, ProtectedRoute, PublicRoute, QUARTER_OPTIONS, REPORT_PRESETS, REPORT_PRINT_FETCH_BATCH_SIZE_MAX, REPORT_PRINT_FETCH_BATCH_SIZE_MIN, RadioGroup, ReactionPicker, SEARCH_INPUT_DROPDOWN_ATTR, SIDEBAR_COLLAPSED_KEY, SLABadge, SUPPRESS_403_NAV_KEY, SYSTEM_ERROR_MESSAGE, SilentModeButton, SimpleForbiddenPage, StatusBadge, SwitchCompanyModal, SystemLogo, TASK_SCOPE_FILTERS, TOAST_ADD, TOPBAR_MESSAGE_PARCEL, TOPBAR_NOTIFICATION_PARCEL, TOPBAR_VALIDATION_PAUSE_MAX_MS, TOUCH_LINES_STACK_NARROW_MAX_PX, TabSlideout, TextArea, Tooltip, TopbarParcelSlot, TwoLineTable, UserRole, UserSearchInput, VALID_STATUS_TRANSITIONS, VIEW_MOBILE_MEDIA_QUERY, WEB_APP_DESKTOP_SITE_CLASS, WorkspaceTabBar, WorkspaceTabProvider, X_COMPANY_ID_HEADER, addToast, allocateProportionalVnd, applyLinCatalogColumnFilterSort, applyLinCatalogColumnFilters, applyLinCatalogColumnSort, applyWebAppDesktopSite, authService, beginTopbarValidationPause, bindWebAppDesktopSite, broadcastTokenRefresh, buildAllowedCompanySet, buildCatalogListToolbarActions, buildCatalogRowMenuItems, buildCommentTree, buildDefaultFormFooterActions, buildLinTreeNavNodes, buildReportChartQueryParams, buildReportListToolbarActions, buildTenantRequestHeaders, buildVoucherListToolbarActions, canDirectEditMasterCatalogRow, caretAfterSignificant, catalogListTableConfigFromSchema, clampInteger, clampReportPrintFetchBatchSize, classifyApiConnectionFailure, clearAccountSearchCache, clearActiveCompanyCode, clearAuthTokens, clearAuthUser, clearCompanyBranding, clearError, clearFieldErrors, clearLastUsername, clearLogoutSignal, clearMessagesInbox, clearNotificationSilentMode, clearNotifications, clearPendingCompanyCode, clearPermissionsCache, clearPwaInstalled, clearRequirePasswordChange, clearSelectedConversation, clearSidebarCollapsed, clearToasts, clearUnreadMessages, closeAllSlideouts, closeSlideout, collectLinTreeAncestorIds, compareErpListCellValues, computeSecureStorageHash, computeSuggestedAllocationVariance, conversationEndpoint, createAccountSearchConfig, createDefaultLinImageUploadApi, createDocumentHistoryClient, createIncidentLocationSearchConfig, createLookupEligibilityConfig, createLookupWarningColumn, createParcelCreateFooterRenderer, createUserSearchConfig, defaultCatalogHistoryModalLabels, defaultDetailRoute, defaultDocumentHistoryModalLabels, defaultMonthOptions, deleteNotification, deptGroup, deriveHealthUrlFromApiBase, detectDateRangePreset, dispatchAppToast, dispatchPermissionLoading, dispatchPermissionReady, documentIdFromPath, documentTabId, endSessionAfterPasswordChange, ensureParcelDevRuntime, erpReportTableConfigFromDisplay, fetchConversations, fetchMoreConversations, fetchMoreNotifications, fetchNotifications, fetchReportPagesInBatches, fetchUnreadCount, fetchUnreadMessageCount, filterActiveCompaniesForUser, filterVisibleToolbarActions, findActiveCompanyById, flattenLinTreeNavNodes, formatAccountDisplay, formatDate, formatLinTreeNavCount, formatLocaleNumber, formatLocaleNumberWhileTyping, formatMoney, formatMoneyVnd, formatMoneyWhileTyping, formatQuantity, formatQuantityWhileTyping, formatSLATime, formatUTCToLocalDisplay, getActiveApp, getApiConnectionFailureMessage, getApiConnectionOpsMessage, getApiConnectionUserMessage, getApiErrorMessage, getApiNavigationHandler, getApiOrigin, getAuthRefreshToken, getAuthUser, getClientTimezone, getCompanyBranding, getCrossTabTokenVersion, getCurrentUser, getDeviceContentSize, getErpListRowMenuHelp, getErpListRowMenuHint, getErpListToolbarActionIcon, getErpListToolbarActionLabel, getGridItem, getHomePath, getLastDayOfMonth, getLastUsername, getLockedTopbarLayoutInset, getLogoutSignal, getLookupDisabledReason, getLookupWarningReason, getNotificationSilentMode, getOrCreateBrowserDeviceId, getPageOrigin, getPendingCompanyCode, getSLAStatus, getSecureItem, getStatusClassName, getStatusLabel, hasMasterCatalogWritePermission, hasPermissionCode, hasSharedCatalogApprovePermission, hasSharedCatalogRequestPermission, hasValidAuthUser, incrementUnreadMessages, initializeCrossTabTokenSync, installAuthFetchInterceptor, isAcceptedImage, isAdminUser, isAllowPathForAllUser, isApiConnectionError, isAuthSelfRequestUrl, isDistinctLocalDateRange, isErpListRowMenuClickTrigger, isErpListRowMenuContextMenuTrigger, isErpListRowMenuModifierHeld, isFormShellActionVisible, isGlobalToastHostActive, isGuidTenantKey, isLinToolbarActionVisible, isLinTreeNavSelectionEqual, isLinmBrandChangeAllowed, isLookupRowSelectable, isMasterCatalogRowReadOnly, isMasterCatalogSharedRow, isMasterCatalogSharedScope, isParcelRuntimeAvailable, isPathAllowed, isPermissionsReady, isPublicIconUrl, isPwaInstalled, isRowEditHintDismissed, isSecureEnvelopeRaw, isTaskScopeFilter, isTenantSwitchAllowed, isTenantSwitchAllowedForUser, isValidAuthBffBase, isValidStatusTransition, isWorkspaceReportAnchorPath, itemDisplayName, linTreeRowIndent, linmLogo128, loadErpListTableConfig, loadErpReportDisplayConfig, login, logout, mapToChat, mapToComment, markAllNotificationsRead, markConversationReadLocal, markEntityNotificationsRead, markNotificationRead, markPwaInstalled, markSuppressForbiddenNav, masterCatalogWritePermissionCode, matchesViewMobileLayout, measureContentWidth, measureLinListTableCardShellHeightPx, messageEndpoint, messageService, messagesInboxReducer, migrateLegacyActiveCompanyCode, mountParcel, navigateShellBack, navigateShellPath, nextErpListSortState, normCompanyCode, normalizeCatalogPageSize, normalizeFormRowColPattern, normalizeListPageSize, normalizeTabPath, normalizeTenantKey, normalizeUserTenantKeys, notificationEndpoint, notificationReducer, notificationService, notifyValidationScrollSettled, nowAsISOWithOffset, nowAsLocalInputValue, onSystemLogoError, openSlideout, openSwitchCompanyModal, parseCatalogColumnWidthPx, parseErpColumnWidthPx, parseIntegerString, parseLocaleNumber, parseMoneyInput, parseQuantityInput, pickFallbackTab, preloadAccountCatalogLookup, publishAppToast, pushNotification, readAuthTokenState, readCachedPermissionCodes, readShellPath, redirectToLoginAfterAuthFailure, registerApiNavigationHandler, registerGlobalToastHost, registerLeaveGuardNavigate, registerParcelDevSharedModules, registerRefreshSuccessCallback, removeGridItem, removeSecureItem, removeToast, renderToolbarAction, reportTabId, resetCreateTaskForm, resetCreateTicketForm, resetEditTaskForm, resetEditTicketForm, resolveAuthRefreshUrl, resolveCatalogRowMenuItemVisual, resolveControlPlaceholder, resolveDetailRoute, resolveDeviceContentSize, resolveErrorPageHomePath, resolveFormRowColRows, resolveInitialActiveCompanyCode, resolveLinCatalogColumnDisplayValue, resolveLinPageFooter, resolveLinPageToolbar, resolveLogoLoadingConfig, resolveMessagePrefix, resolveMoneyFormat, resolveOpenWorkspaceTab, resolveQuantityFormat, resolveReportCharts, resolveSystemLogoSrc, resolveTenantKey, resolveUserCompanyScope, runValidation, runWithLeaveGuard, sameConversationKey, sanitizeDisplayName, saveErpListTableConfig, saveErpReportDisplayConfig, scrollElementIntoView, scrollToFirstErrorSection, scrollToFirstFieldError, scrollToFirstFieldErrorByTestIdPrefix, scrollToValidationTarget, selectConversation, setAuthToken, setAuthTokens, setAuthUser, setCompanyBranding, setGridItem, setLastUsername, setLogoutSignal, setNavTitle, setNotificationSilentMode, setPendingCompanyCode, setPermissionsCacheEntry, setRowEditHintDismissed, setSecureItem, setUnreadCount, setUser, sharedCatalogApprovePermissionCode, sharedCatalogRequestPermissionCode, shouldShowLookupWarning, shouldSuppressForbiddenNav, signalRService, significantCharsBefore, subscriptionEndpoint, subscriptionService, suppressTopbarAutohide, switchActiveCompany, switchCompany, taskGroup, ticketGroup, titleFromPath, toggleMobileNav, toggleSilentMode, tryRefreshToken, unbindWebAppDesktopSite, unmountParcel, unregisterApiNavigationHandler, updateConversationFromMessage, updateConversationPreview, updateCreateTaskForm, updateCreateTicketForm, updateEditTaskForm, updateEditTicketForm, updateUserFromRefresh, useAlert, useAuthToken, useBrowserNotification, useCatalogHistoryModal, useCatalogPermissions, useCatalogTableBusy, useConversations, useDeviceContentSize, useDeviceType, useEntitySubscription, useErpListRowLongPress, useFormDepartments, useFormLeaveGuard, useInstallPrompt, useLeaveConfirm, useLinCatalogColumnFilterSort, useLinListTableCardShellHeight, useLinListTableCardShellHeightGate, useMarkConversationRead, useMasterCatalogPermissions, useMessages, useMinLoadingTime, usePermissionsReady, useServerPagedListLoading, useSignalREvent, useSystemLogoSrc, useTaskPermissions, useTasks, useTicketPermissions, useTickets, useToast, useTopbarAutoHideOnScroll, useViewMobileLayout, useWorkspaceTabs, useWorkspaceTabsOptional, userSearchConfig, utcToLocalInputValue, validateImageFile, validateIntegerString, voucherNetTotalWithVariance, writePermissionsSnapshot
+// UNUSED EXPORTS: ACTIVE_COMPANY_STORAGE_KEY, ANCHORED_DROPDOWN_BODY_ATTR, API_CONNECTION_OPS_MESSAGES, API_CONNECTION_USER_MESSAGES, AUTH_ACCESS_TOKEN_KEY, AUTH_REFRESH_TOKEN_KEY, AUTH_USER_STORAGE_KEY, AccountSearchInput, ActivityTab, ActivityType, AnchoredDropdown, ApiConnectionError, AppLayout, AppSwitcher, AttachmentsTab, Avatar, BP_MOBILE_MAX_PX, BP_TABLET_MAX_PX, BREAKPOINT_CSS_VAR, Badge, ButtonList, CATALOG_PAGE_SIZES, CATALOG_PAGE_SIZE_OPTIONS, COMPANY_BRANDING_KEY, CONTENT_SIZE_LARGE_MIN, CONTENT_SIZE_SMALL_MAX, Card, CatalogListShell, CatalogListSummary, CatalogTableSkeleton, ChatPanel, ChatTab, Checkbox, CommentsTab, DEFAULT_ACCEPT, DEFAULT_CATALOG_LIST_TABLE_CONFIG, DEFAULT_CATALOG_PAGE_SIZE, DEFAULT_ERP_LIST_FILTER_MAX_WIDTH_PX, DEFAULT_ERP_LIST_TABLE_CONFIG, DEFAULT_ERP_REPORT_CHART_CONFIG, DEFAULT_ERP_REPORT_DISPLAY_CONFIG, DEFAULT_LIST_PRESETS, DEFAULT_MONEY_FORMAT, DEFAULT_PAGE_SIZE, DEFAULT_PARCEL_DEV_SHARED_IMPORTS, DEFAULT_QUANTITY_FORMAT, DEFAULT_REPORT_PRINT_FETCH_BATCH_SIZE, DEFAULT_RUNTIME_API_URL, DEFAULT_TOAST_DURATION_MS, DISPLAY_NAME_MAX, DOCUMENT_TYPE, DOCUMENT_TYPE_LABEL, DS_TEXT_END_CLASS, DateRangeFilter, DocumentHistoryModal, EMPTY_COLUMN_FILTER, ERP_HEADER_ROW4_MEDIUM_MAX_PX, ERP_HEADER_ROW4_SMALL_MAX_PX, ERP_LINES_TABLE_MIN_WIDTH, ERP_LIST_ROW_EDIT_HINT_DISMISS_STORAGE_KEY, ERP_LIST_ROW_MENU_HELP_DESKTOP, ERP_LIST_ROW_MENU_HELP_TOUCH, ERP_LIST_ROW_MENU_HINT_DESKTOP, ERP_LIST_ROW_MENU_HINT_TOUCH, ERP_LIST_TOOLBAR_ACTIONS, ERP_MASTER_CATALOG_WRITE_FALLBACK, ERR_SESSION_KEY, ErpListColumnHeader, ErpListHeaderFilters, ErpListRowEditHintLayer, ErpListToolbarButton, ErrorBoundary, FORM_ROW_COL_DEFAULT_ROWS, FieldMessage, FileUploadArea, FormActions, FormRowCol, FormRowColItem, FormSkeleton, GlobalToastHost, HubEvent, HubMethod, IconButton, IncidentLocationSearchInput, IncidentPrintModal, InfoHint, InstallButton, IntegerInput, KNOWN_SYSTEM_CODES, LINM_LAST_USERNAME_KEY, LIN_ERP_LIST_FILTER_LAYOUT, LIN_FILTER_FORM_ROW_2, LIN_FILTER_FORM_ROW_3, LIN_FILTER_FORM_ROW_4, LIN_TREE_GRID_TABLE_CARD_CLASS, LIN_TREE_INDENT_PX, LIST_PAGE_SIZES, LIST_PAGE_SIZE_OPTIONS, LOGOUT_SIGNAL_KEY, LabelMoney, LinCatalogDataGrid, LinCatalogListPagination, LinCatalogPagerNav, LinCatalogRowActionMenu, LinCatalogUiSchemaEditorModal, LinControlCluster, LinFilterFormRow, LinImageUpload, LinImageView, LinListChartConfigRow, LinListFilterDateRangeField, LinListFilterField, LinListGridConfigRow, LinListPageLayout, LinListTableConfigModal, LinListToolbar, LinModalFormShell, LinPageHeader, LinPageLayout, LinReportPrintScopeModal, LinReportPrintSummary, LinReportTableConfigModal, LinTreeGridLayout, LinTreeNav, ListGridBusyWrap, LocaleNumberField, MEDIA_QUERY, MESSAGES_INBOX_PARCEL, MentionInput, MentionText, MessageCenter, MobileNavRailTrigger, MoneyInput, MonthYearPill, NAV_OPEN_SWITCH_COMPANY, NAV_TOGGLE_MOBILE, NOTIFICATION_SILENT_MODE_KEY, NotFoundPage, NotificationCenter, NotificationPriority, NotificationType, NumberInput, PATH_SEGMENT_TO_DOCUMENT_TYPE, PENDING_COMPANY_KEY, PERMISSIONS_CACHE_KEY, PERMISSION_LOADING, PWA_INSTALLED_KEY, ParcelComponent, ParcelCreateFooter, PermissionsBootstrapLoading, PrintableIncidentDocs, ProtectedRoute, PublicRoute, QUARTER_OPTIONS, REPORT_PRESETS, REPORT_PRINT_FETCH_BATCH_SIZE_MAX, REPORT_PRINT_FETCH_BATCH_SIZE_MIN, RadioGroup, ReactionPicker, SEARCH_INPUT_DROPDOWN_ATTR, SIDEBAR_COLLAPSED_KEY, SLABadge, SUPPRESS_403_NAV_KEY, SYSTEM_ERROR_MESSAGE, SilentModeButton, SimpleForbiddenPage, StatusBadge, SwitchCompanyModal, SystemLogo, TASK_SCOPE_FILTERS, TOAST_ADD, TOPBAR_MESSAGE_PARCEL, TOPBAR_NOTIFICATION_PARCEL, TOPBAR_VALIDATION_PAUSE_MAX_MS, TOUCH_LINES_STACK_NARROW_MAX_PX, TabSlideout, TextArea, Tooltip, TopbarParcelSlot, TwoLineTable, UserRole, UserSearchInput, VALID_STATUS_TRANSITIONS, VIEW_MOBILE_MEDIA_QUERY, WEB_APP_DESKTOP_SITE_CLASS, WorkspaceTabBar, WorkspaceTabProvider, X_COMPANY_ID_HEADER, addToast, allocateProportionalVnd, applyLinCatalogColumnFilterSort, applyLinCatalogColumnFilters, applyLinCatalogColumnSort, applyWebAppDesktopSite, authService, beginTopbarValidationPause, bindWebAppDesktopSite, broadcastTokenRefresh, buildAllowedCompanySet, buildCatalogListToolbarActions, buildCatalogRowMenuItems, buildCommentTree, buildDefaultFormFooterActions, buildLinTreeNavNodes, buildReportChartQueryParams, buildReportListToolbarActions, buildTenantRequestHeaders, buildVoucherListToolbarActions, canDirectEditMasterCatalogRow, caretAfterSignificant, catalogListTableConfigFromSchema, clampInteger, clampReportPrintFetchBatchSize, classifyApiConnectionFailure, clearAccountSearchCache, clearActiveCompanyCode, clearAuthTokens, clearAuthUser, clearCompanyBranding, clearError, clearFieldErrors, clearLastUsername, clearLogoutSignal, clearMessagesInbox, clearNotificationSilentMode, clearNotifications, clearPendingCompanyCode, clearPermissionsCache, clearPwaInstalled, clearRequirePasswordChange, clearSelectedConversation, clearSidebarCollapsed, clearToasts, clearUnreadMessages, closeAllSlideouts, closeSlideout, collectLinTreeAncestorIds, compareErpListCellValues, computeSecureStorageHash, computeSuggestedAllocationVariance, conversationEndpoint, createAccountSearchConfig, createDefaultLinImageUploadApi, createDocumentHistoryClient, createIncidentLocationSearchConfig, createLookupEligibilityConfig, createLookupWarningColumn, createParcelCreateFooterRenderer, createUserSearchConfig, defaultCatalogHistoryModalLabels, defaultDetailRoute, defaultDocumentHistoryModalLabels, defaultMonthOptions, deleteNotification, deptGroup, deriveHealthUrlFromApiBase, detectDateRangePreset, dispatchAppToast, dispatchPermissionLoading, dispatchPermissionReady, documentIdFromPath, documentTabId, endSessionAfterPasswordChange, ensureParcelDevRuntime, erpReportTableConfigFromDisplay, fetchConversations, fetchMoreConversations, fetchMoreNotifications, fetchNotifications, fetchReportPagesInBatches, fetchUnreadCount, fetchUnreadMessageCount, filterActiveCompaniesForUser, filterVisibleToolbarActions, findActiveCompanyById, flattenLinTreeNavNodes, formatAccountDisplay, formatDate, formatLinTreeNavCount, formatLocaleNumber, formatLocaleNumberWhileTyping, formatMoney, formatMoneyVnd, formatMoneyWhileTyping, formatQuantity, formatQuantityWhileTyping, formatSLATime, formatUTCToLocalDisplay, getActiveApp, getApiConnectionFailureMessage, getApiConnectionOpsMessage, getApiConnectionUserMessage, getApiErrorMessage, getApiNavigationHandler, getApiOrigin, getAuthRefreshToken, getAuthUser, getClientTimezone, getCompanyBranding, getCrossTabTokenVersion, getCurrentUser, getDeviceContentSize, getErpListRowMenuHelp, getErpListRowMenuHint, getErpListToolbarActionIcon, getErpListToolbarActionLabel, getGridItem, getHomePath, getLastDayOfMonth, getLastUsername, getLockedTopbarLayoutInset, getLogoutSignal, getLookupDisabledReason, getLookupWarningReason, getNotificationSilentMode, getOrCreateBrowserDeviceId, getPageOrigin, getPendingCompanyCode, getSLAStatus, getSecureItem, getStatusClassName, getStatusLabel, hasMasterCatalogWritePermission, hasPermissionCode, hasSharedCatalogApprovePermission, hasSharedCatalogRequestPermission, hasValidAuthUser, incrementUnreadMessages, initializeCrossTabTokenSync, installAuthFetchInterceptor, isAcceptedImage, isAdminUser, isAllowPathForAllUser, isApiConnectionError, isAuthSelfRequestUrl, isDistinctLocalDateRange, isErpListRowMenuClickTrigger, isErpListRowMenuContextMenuTrigger, isErpListRowMenuModifierHeld, isFormShellActionVisible, isGlobalToastHostActive, isGuidTenantKey, isLinToolbarActionVisible, isLinTreeNavSelectionEqual, isLinmBrandChangeAllowed, isLookupRowSelectable, isMasterCatalogRowReadOnly, isMasterCatalogSharedRow, isMasterCatalogSharedScope, isParcelRuntimeAvailable, isPathAllowed, isPermissionsReady, isPublicIconUrl, isPwaInstalled, isRowEditHintDismissed, isSecureEnvelopeRaw, isTaskScopeFilter, isTenantSwitchAllowed, isTenantSwitchAllowedForUser, isValidAuthBffBase, isValidStatusTransition, isWorkspaceReportAnchorPath, itemDisplayName, linTreeRowIndent, linmLogo128, loadErpListTableConfig, loadErpReportDisplayConfig, login, logout, mapToChat, mapToComment, markAllNotificationsRead, markConversationReadLocal, markEntityNotificationsRead, markNotificationRead, markPwaInstalled, markSuppressForbiddenNav, masterCatalogWritePermissionCode, matchesViewMobileLayout, measureContentWidth, measureLinListTableCardShellHeightPx, messageEndpoint, messageService, messagesInboxReducer, migrateLegacyActiveCompanyCode, mountParcel, navigateShellBack, navigateShellPath, nextErpListSortState, normCompanyCode, normalizeCatalogPageSize, normalizeFormRowColPattern, normalizeListPageSize, normalizeTabPath, normalizeTenantKey, normalizeUserTenantKeys, notificationEndpoint, notificationReducer, notificationService, notifyValidationScrollSettled, nowAsISOWithOffset, nowAsLocalInputValue, onSystemLogoError, openSlideout, openSwitchCompanyModal, parseCatalogColumnWidthPx, parseErpColumnWidthPx, parseIntegerString, parseLocaleNumber, parseMoneyInput, parseQuantityInput, pickFallbackTab, preloadAccountCatalogLookup, publishAppToast, pushNotification, readAuthTokenState, readCachedPermissionCodes, readShellPath, redirectToLoginAfterAuthFailure, registerApiNavigationHandler, registerGlobalToastHost, registerLeaveGuardNavigate, registerParcelDevSharedModules, registerRefreshSuccessCallback, removeGridItem, removeSecureItem, removeToast, renderToolbarAction, reportTabId, resetCreateTaskForm, resetCreateTicketForm, resetEditTaskForm, resetEditTicketForm, resolveAuthRefreshUrl, resolveCatalogRowMenuItemVisual, resolveControlPlaceholder, resolveDetailRoute, resolveDeviceContentSize, resolveErrorPageHomePath, resolveFormRowColRows, resolveInitialActiveCompanyCode, resolveLinCatalogColumnDisplayValue, resolveLinPageFooter, resolveLinPageToolbar, resolveLogoLoadingConfig, resolveMessagePrefix, resolveMoneyFormat, resolveOpenWorkspaceTab, resolveQuantityFormat, resolveReportCharts, resolveSystemLogoSrc, resolveTenantKey, resolveUserCompanyScope, runValidation, runWithLeaveGuard, sameConversationKey, sanitizeDisplayName, saveErpListTableConfig, saveErpReportDisplayConfig, scrollElementIntoView, scrollToFirstErrorSection, scrollToFirstFieldError, scrollToFirstFieldErrorByTestIdPrefix, scrollToValidationTarget, selectConversation, setAuthToken, setAuthTokens, setAuthUser, setCompanyBranding, setGridItem, setLastUsername, setLogoutSignal, setNavTitle, setNotificationSilentMode, setPendingCompanyCode, setPermissionsCacheEntry, setRowEditHintDismissed, setSecureItem, setUnreadCount, setUser, sharedCatalogApprovePermissionCode, sharedCatalogRequestPermissionCode, shouldShowLookupWarning, shouldSuppressForbiddenNav, signalRService, significantCharsBefore, subscriptionEndpoint, subscriptionService, suppressTopbarAutohide, switchActiveCompany, switchCompany, taskGroup, ticketGroup, titleFromPath, toggleMobileNav, toggleSilentMode, tryRefreshToken, unbindWebAppDesktopSite, unmountParcel, unregisterApiNavigationHandler, updateConversationFromMessage, updateConversationPreview, updateCreateTaskForm, updateCreateTicketForm, updateEditTaskForm, updateEditTicketForm, updateUserFromRefresh, useAlert, useAuthToken, useBrowserNotification, useCatalogPermissions, useCatalogTableBusy, useConversations, useDeviceContentSize, useDeviceType, useEntitySubscription, useErpListRowLongPress, useFormDepartments, useFormLeaveGuard, useInstallPrompt, useLeaveConfirm, useLinCatalogColumnFilterSort, useLinListTableCardShellHeight, useLinListTableCardShellHeightGate, useMarkConversationRead, useMasterCatalogPermissions, useMessages, useMinLoadingTime, usePermissionsReady, useServerPagedListLoading, useSignalREvent, useSystemLogoSrc, useTaskPermissions, useTasks, useTicketPermissions, useTickets, useToast, useTopbarAutoHideOnScroll, useViewMobileLayout, useWorkspaceTabs, useWorkspaceTabsOptional, userSearchConfig, utcToLocalInputValue, validateImageFile, validateIntegerString, voucherNetTotalWithVariance, writePermissionsSnapshot
 
 // EXTERNAL MODULE: external "react"
 var external_react_ = __webpack_require__(4726);
@@ -2812,16 +2815,6 @@ var DocumentHistoryModal_module_update = injectStylesIntoStyleTag_default()(Docu
        /* harmony default export */ const DocumentHistoryModal_DocumentHistoryModal_module = (DocumentHistoryModal_module/* default */.A && DocumentHistoryModal_module/* default */.A.locals ? DocumentHistoryModal_module/* default */.A.locals : undefined);
 
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/shared/DocumentHistoryModal/DocumentHistoryModal.js
-/* unused harmony import specifier */ var DocumentHistoryModal_React;
-/* unused harmony import specifier */ var DocumentHistoryModal_useMemo;
-/* unused harmony import specifier */ var DocumentHistoryModal_useState;
-/* unused harmony import specifier */ var useRef;
-/* unused harmony import specifier */ var DocumentHistoryModal_useCallback;
-/* unused harmony import specifier */ var DocumentHistoryModal_useEffect;
-/* unused harmony import specifier */ var DocumentHistoryModal_Modal;
-/* unused harmony import specifier */ var DocumentHistoryModal_getAuthUser;
-/* unused harmony import specifier */ var DocumentHistoryModal_defaultDocumentHistoryModalLabels;
-/* unused harmony import specifier */ var DocumentHistoryModal_styles;
 
 
 
@@ -2846,48 +2839,48 @@ function formatHistoryDateTime(iso) {
 }
 function renderChangeValue(item) {
     if (item.changeKind === 'Added')
-        return DocumentHistoryModal_React.createElement(DocumentHistoryModal_React.Fragment, null,
+        return external_react_["default"].createElement(external_react_["default"].Fragment, null,
             "Th\u00EAm: ",
-            DocumentHistoryModal_React.createElement("strong", null, item.newValue));
+            external_react_["default"].createElement("strong", null, item.newValue));
     if (item.changeKind === 'Removed')
-        return DocumentHistoryModal_React.createElement(DocumentHistoryModal_React.Fragment, null,
+        return external_react_["default"].createElement(external_react_["default"].Fragment, null,
             "X\u00F3a: ",
-            DocumentHistoryModal_React.createElement("del", null, item.oldValue));
-    return DocumentHistoryModal_React.createElement(DocumentHistoryModal_React.Fragment, null,
+            external_react_["default"].createElement("del", null, item.oldValue));
+    return external_react_["default"].createElement(external_react_["default"].Fragment, null,
         item.oldValue ?? '—',
         " \u2192 ",
-        DocumentHistoryModal_React.createElement("strong", null, item.newValue ?? '—'));
+        external_react_["default"].createElement("strong", null, item.newValue ?? '—'));
 }
 function AuditSectionTree({ sections }) {
-    return (DocumentHistoryModal_React.createElement(DocumentHistoryModal_React.Fragment, null, sections.map(section => (DocumentHistoryModal_React.createElement("div", { key: section.sectionKey, className: DocumentHistoryModal_styles.sectionBlock },
-        section.sectionLabel && (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.sectionTitle }, section.sectionLabel)),
-        section.changes?.map(c => (DocumentHistoryModal_React.createElement("div", { key: `${section.sectionKey}-${c.fieldKey}`, className: DocumentHistoryModal_styles.changeRow },
+    return (external_react_["default"].createElement(external_react_["default"].Fragment, null, sections.map(section => (external_react_["default"].createElement("div", { key: section.sectionKey, className: DocumentHistoryModal_DocumentHistoryModal_module.sectionBlock },
+        section.sectionLabel && (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.sectionTitle }, section.sectionLabel)),
+        section.changes?.map(c => (external_react_["default"].createElement("div", { key: `${section.sectionKey}-${c.fieldKey}`, className: DocumentHistoryModal_DocumentHistoryModal_module.changeRow },
             c.fieldLabel,
             ": ",
             renderChangeValue(c)))),
-        section.lineGroups?.map(lg => (DocumentHistoryModal_React.createElement("div", { key: lg.lineKey ?? lg.lineLabel },
-            lg.lineLabel && DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.lineTitle }, lg.lineLabel),
-            lg.changes.map(c => (DocumentHistoryModal_React.createElement("div", { key: `${lg.lineKey}-${c.fieldKey}`, className: DocumentHistoryModal_styles.changeRow },
+        section.lineGroups?.map(lg => (external_react_["default"].createElement("div", { key: lg.lineKey ?? lg.lineLabel },
+            lg.lineLabel && external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.lineTitle }, lg.lineLabel),
+            lg.changes.map(c => (external_react_["default"].createElement("div", { key: `${lg.lineKey}-${c.fieldKey}`, className: DocumentHistoryModal_DocumentHistoryModal_module.changeRow },
                 c.fieldLabel,
                 ": ",
                 renderChangeValue(c))))))))))));
 }
 const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentId, documentCode, testIdPrefix, onError, labels: labelsOverride, stacked = false, }) => {
-    const labels = DocumentHistoryModal_useMemo(() => ({ ...DocumentHistoryModal_defaultDocumentHistoryModalLabels, ...labelsOverride }), [labelsOverride]);
+    const labels = (0,external_react_.useMemo)(() => ({ ...defaultDocumentHistoryModalLabels, ...labelsOverride }), [labelsOverride]);
     const tid = (s) => `${testIdPrefix}-history-${s}`;
-    const currentUserId = isOpen ? DocumentHistoryModal_getAuthUser()?.id : undefined;
+    const currentUserId = isOpen ? getAuthUser()?.id : undefined;
     const pageSize = client.pageSize;
-    const [activities, setActivities] = DocumentHistoryModal_useState([]);
-    const [offset, setOffset] = DocumentHistoryModal_useState(0);
-    const [hasMore, setHasMore] = DocumentHistoryModal_useState(true);
-    const [loading, setLoading] = DocumentHistoryModal_useState(false);
-    const [loadingMore, setLoadingMore] = DocumentHistoryModal_useState(false);
-    const [expandedId, setExpandedId] = DocumentHistoryModal_useState(null);
-    const [loadingDetailId, setLoadingDetailId] = DocumentHistoryModal_useState(null);
-    const detailCacheRef = useRef(new Map());
-    const scrollRef = useRef(null);
-    const sentinelRef = useRef(null);
-    const actionLabel = DocumentHistoryModal_useCallback((action) => {
+    const [activities, setActivities] = (0,external_react_.useState)([]);
+    const [offset, setOffset] = (0,external_react_.useState)(0);
+    const [hasMore, setHasMore] = (0,external_react_.useState)(true);
+    const [loading, setLoading] = (0,external_react_.useState)(false);
+    const [loadingMore, setLoadingMore] = (0,external_react_.useState)(false);
+    const [expandedId, setExpandedId] = (0,external_react_.useState)(null);
+    const [loadingDetailId, setLoadingDetailId] = (0,external_react_.useState)(null);
+    const detailCacheRef = (0,external_react_.useRef)(new Map());
+    const scrollRef = (0,external_react_.useRef)(null);
+    const sentinelRef = (0,external_react_.useRef)(null);
+    const actionLabel = (0,external_react_.useCallback)((action) => {
         switch (action) {
             case 'Created': return labels.actionCreated;
             case 'Updated': return labels.actionUpdated;
@@ -2895,11 +2888,11 @@ const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentI
             default: return action;
         }
     }, [labels]);
-    const reportError = DocumentHistoryModal_useCallback((message, err) => {
+    const reportError = (0,external_react_.useCallback)((message, err) => {
         const text = err instanceof Error && err.message.trim() ? err.message : message;
         onError?.(text);
     }, [onError]);
-    const fetchPage = DocumentHistoryModal_useCallback(async (nextOffset, append) => {
+    const fetchPage = (0,external_react_.useCallback)(async (nextOffset, append) => {
         const result = await client.getActivities(documentType, documentId, {
             limit: pageSize,
             offset: nextOffset,
@@ -2908,7 +2901,7 @@ const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentI
         setOffset(nextOffset + result.items.length);
         setHasMore(result.hasMore);
     }, [client, documentType, documentId, pageSize]);
-    DocumentHistoryModal_useEffect(() => {
+    (0,external_react_.useEffect)(() => {
         if (!isOpen)
             return;
         detailCacheRef.current.clear();
@@ -2925,7 +2918,7 @@ const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentI
         }, 0);
         return () => clearTimeout(t);
     }, [isOpen, documentType, documentId, fetchPage, reportError, labels.errorLoad]);
-    const loadMore = DocumentHistoryModal_useCallback(() => {
+    const loadMore = (0,external_react_.useCallback)(() => {
         if (!hasMore || loadingMore || loading)
             return;
         setLoadingMore(true);
@@ -2933,7 +2926,7 @@ const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentI
             .catch(err => reportError(labels.errorLoadMore, err))
             .finally(() => setLoadingMore(false));
     }, [hasMore, loadingMore, loading, offset, fetchPage, reportError, labels.errorLoadMore]);
-    DocumentHistoryModal_useEffect(() => {
+    (0,external_react_.useEffect)(() => {
         if (!isOpen || !sentinelRef.current)
             return;
         const root = scrollRef.current;
@@ -2943,7 +2936,7 @@ const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentI
         observer.observe(el);
         return () => observer.disconnect();
     }, [isOpen, loadMore, activities.length]);
-    const toggleExpand = DocumentHistoryModal_useCallback(async (item) => {
+    const toggleExpand = (0,external_react_.useCallback)(async (item) => {
         if (!item.isExpandable)
             return;
         if (expandedId === item.id) {
@@ -2970,35 +2963,33 @@ const DocumentHistoryModal = ({ isOpen, onClose, client, documentType, documentI
     const title = documentCode
         ? labels.titleWithCode(documentCode)
         : labels.titleDefault;
-    return (DocumentHistoryModal_React.createElement(DocumentHistoryModal_Modal, { isOpen: isOpen, onClose: onClose, title: title, stacked: stacked, "data-testid": tid('modal') }, loading && activities.length === 0 ? (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.initialLoading }, labels.loading)) : activities.length === 0 ? (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.emptyState, "data-testid": tid('empty') }, labels.empty)) : (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.scrollBody, ref: scrollRef, "data-testid": tid('scroll') },
-        DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.timeline }, activities.map(item => {
+    return (external_react_["default"].createElement(Modal, { isOpen: isOpen, onClose: onClose, title: title, stacked: stacked, "data-testid": tid('modal') }, loading && activities.length === 0 ? (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.initialLoading }, labels.loading)) : activities.length === 0 ? (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.emptyState, "data-testid": tid('empty') }, labels.empty)) : (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.scrollBody, ref: scrollRef, "data-testid": tid('scroll') },
+        external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.timeline }, activities.map(item => {
             const own = !!currentUserId && item.userId === currentUserId;
             const authorLabel = own ? labels.ownUserLabel : (item.userDisplayName ?? labels.otherUserFallback);
             const detail = detailCacheRef.current.get(item.id);
-            return (DocumentHistoryModal_React.createElement("div", { key: item.id, className: own ? DocumentHistoryModal_styles.bubbleRowOwn : DocumentHistoryModal_styles.bubbleRowOther, "data-testid": tid(`activity-${item.id}`) },
-                DocumentHistoryModal_React.createElement("article", { className: own ? DocumentHistoryModal_styles.bubbleOwn : DocumentHistoryModal_styles.bubbleOther, "aria-label": `${authorLabel} · ${actionLabel(item.action)} · ${formatHistoryDateTime(item.occurredAt)}` },
-                    DocumentHistoryModal_React.createElement("header", { className: DocumentHistoryModal_styles.bubbleMeta },
-                        DocumentHistoryModal_React.createElement("span", { className: DocumentHistoryModal_styles.bubbleAuthor }, authorLabel),
-                        DocumentHistoryModal_React.createElement("time", { className: DocumentHistoryModal_styles.bubbleTime, dateTime: item.occurredAt }, formatHistoryDateTime(item.occurredAt))),
-                    DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.bubbleBody },
+            return (external_react_["default"].createElement("div", { key: item.id, className: own ? DocumentHistoryModal_DocumentHistoryModal_module.bubbleRowOwn : DocumentHistoryModal_DocumentHistoryModal_module.bubbleRowOther, "data-testid": tid(`activity-${item.id}`) },
+                external_react_["default"].createElement("article", { className: own ? DocumentHistoryModal_DocumentHistoryModal_module.bubbleOwn : DocumentHistoryModal_DocumentHistoryModal_module.bubbleOther, "aria-label": `${authorLabel} · ${actionLabel(item.action)} · ${formatHistoryDateTime(item.occurredAt)}` },
+                    external_react_["default"].createElement("header", { className: DocumentHistoryModal_DocumentHistoryModal_module.bubbleMeta },
+                        external_react_["default"].createElement("span", { className: DocumentHistoryModal_DocumentHistoryModal_module.bubbleAuthor }, authorLabel),
+                        external_react_["default"].createElement("time", { className: DocumentHistoryModal_DocumentHistoryModal_module.bubbleTime, dateTime: item.occurredAt }, formatHistoryDateTime(item.occurredAt))),
+                    external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.bubbleBody },
                         actionLabel(item.action),
-                        item.hasFieldChanges && (DocumentHistoryModal_React.createElement("span", { className: DocumentHistoryModal_styles.changeBadge }, labels.changeCount(item.fieldChangeCount))),
-                        item.isExpandable && (DocumentHistoryModal_React.createElement("button", { type: "button", className: DocumentHistoryModal_styles.expandBtn, "data-testid": tid(`activity-expand-${item.id}`), onClick: () => toggleExpand(item), "aria-expanded": expandedId === item.id },
-                            DocumentHistoryModal_React.createElement("i", { className: `fas fa-chevron-${expandedId === item.id ? 'up' : 'down'}` }),
+                        item.hasFieldChanges && (external_react_["default"].createElement("span", { className: DocumentHistoryModal_DocumentHistoryModal_module.changeBadge }, labels.changeCount(item.fieldChangeCount))),
+                        item.isExpandable && (external_react_["default"].createElement("button", { type: "button", className: DocumentHistoryModal_DocumentHistoryModal_module.expandBtn, "data-testid": tid(`activity-expand-${item.id}`), onClick: () => toggleExpand(item), "aria-expanded": expandedId === item.id },
+                            external_react_["default"].createElement("i", { className: `fas fa-chevron-${expandedId === item.id ? 'up' : 'down'}` }),
                             expandedId === item.id ? labels.collapse : labels.expand))),
-                    expandedId === item.id && (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.detailPanel, "data-testid": tid(`activity-detail-${item.id}`) }, loadingDetailId === item.id ? (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.detailLoading }, labels.loadingDetail)) : (DocumentHistoryModal_React.createElement(AuditSectionTree, { sections: detail?.sections ?? [] })))))));
+                    expandedId === item.id && (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.detailPanel, "data-testid": tid(`activity-detail-${item.id}`) }, loadingDetailId === item.id ? (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.detailLoading }, labels.loadingDetail)) : (external_react_["default"].createElement(AuditSectionTree, { sections: detail?.sections ?? [] })))))));
         })),
-        DocumentHistoryModal_React.createElement("div", { ref: sentinelRef, className: DocumentHistoryModal_styles.loadMoreSentinel, "data-testid": tid('load-more') }),
-        loadingMore && DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.loadingMore }, labels.loadingMore),
-        !hasMore && activities.length > 0 && (DocumentHistoryModal_React.createElement("div", { className: DocumentHistoryModal_styles.endHint }, labels.endHint))))));
+        external_react_["default"].createElement("div", { ref: sentinelRef, className: DocumentHistoryModal_DocumentHistoryModal_module.loadMoreSentinel, "data-testid": tid('load-more') }),
+        loadingMore && external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.loadingMore }, labels.loadingMore),
+        !hasMore && activities.length > 0 && (external_react_["default"].createElement("div", { className: DocumentHistoryModal_DocumentHistoryModal_module.endHint }, labels.endHint))))));
 };
 //# sourceMappingURL=DocumentHistoryModal.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/shared/DocumentHistoryModal/index.js
 
 //# sourceMappingURL=index.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinCatalogHistoryModal/LinCatalogHistoryModal.js
-/* unused harmony import specifier */ var LinCatalogHistoryModal_React;
-/* unused harmony import specifier */ var LinCatalogHistoryModal_DocumentHistoryModal;
 
 
 /** Catalog/master wording — reuse DocumentHistoryModal SSOT (cấm clone timeline UI). */
@@ -3015,7 +3006,7 @@ const defaultCatalogHistoryModalLabels = {
  * Page config: `client` (createDocumentHistoryClient) · documentType · documentId · documentCode.
  * Over Slideout / another Modal: pass `stacked`.
  */
-const LinCatalogHistoryModal = ({ labels, ...rest }) => (LinCatalogHistoryModal_React.createElement(LinCatalogHistoryModal_DocumentHistoryModal, { ...rest, labels: { ...defaultCatalogHistoryModalLabels, ...labels } }));
+const LinCatalogHistoryModal = ({ labels, ...rest }) => (external_react_["default"].createElement(DocumentHistoryModal, { ...rest, labels: { ...defaultCatalogHistoryModalLabels, ...labels } }));
 /* harmony default export */ const LinCatalogHistoryModal_LinCatalogHistoryModal = ((/* unused pure expression or super */ null && (LinCatalogHistoryModal)));
 //# sourceMappingURL=LinCatalogHistoryModal.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/utils/activeCompanyStorage.js
@@ -4126,6 +4117,18 @@ class ApiClient {
 }
 const apiClient = new ApiClient(API_BASE_URL);
 //# sourceMappingURL=api.js.map
+;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/services/shared/bffEnvelope.js
+/**
+ * Unwrap a BffResponse<T> — return the inner data on success,
+ * or throw a localised error message on failure.
+ */
+function unwrap(response) {
+    if (!response.success || response.data === undefined || response.data === null) {
+        throw new Error(response.error?.toastMessage || response.message || 'Lỗi API');
+    }
+    return response.data;
+}
+//# sourceMappingURL=bffEnvelope.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/constants/erpListPagination.js
 /** ERP voucher list + report footer — server page size (parity `pagination.md`). */
 const LIST_PAGE_SIZES = [20, 50, 100];
@@ -4142,9 +4145,6 @@ function normalizeListPageSize(size) {
 }
 //# sourceMappingURL=erpListPagination.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/services/documentHistory/createDocumentHistoryClient.js
-/* unused harmony import specifier */ var createDocumentHistoryClient_apiClient;
-/* unused harmony import specifier */ var unwrap;
-/* unused harmony import specifier */ var createDocumentHistoryClient_DEFAULT_PAGE_SIZE;
 
 
 
@@ -4166,7 +4166,7 @@ function normalizeBasePath(basePath) {
  */
 function createDocumentHistoryClient(config = {}) {
     const basePath = normalizeBasePath(config.basePath ?? DEFAULT_BASE_PATH);
-    const pageSize = Math.max(1, config.pageSize ?? createDocumentHistoryClient_DEFAULT_PAGE_SIZE);
+    const pageSize = Math.max(1, config.pageSize ?? DEFAULT_PAGE_SIZE);
     return {
         basePath,
         pageSize,
@@ -4174,11 +4174,11 @@ function createDocumentHistoryClient(config = {}) {
             const qs = new URLSearchParams();
             qs.set('limit', String(query.limit ?? pageSize));
             qs.set('offset', String(query.offset ?? 0));
-            const res = await createDocumentHistoryClient_apiClient.get(`${basePath}/${documentType}/${documentId}?${qs}`);
+            const res = await apiClient.get(`${basePath}/${documentType}/${documentId}?${qs}`);
             return unwrap(res);
         },
         getActivityChanges: async (documentType, documentId, activityLogId) => {
-            const res = await createDocumentHistoryClient_apiClient.get(`${basePath}/${documentType}/${documentId}/activities/${activityLogId}/changes`);
+            const res = await apiClient.get(`${basePath}/${documentType}/${documentId}/activities/${activityLogId}/changes`);
             return unwrap(res);
         },
     };
@@ -4189,24 +4189,20 @@ function createDocumentHistoryClient(config = {}) {
 
 //# sourceMappingURL=index.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinCatalogHistoryModal/useCatalogHistoryModal.js
-/* unused harmony import specifier */ var useCatalogHistoryModal_useMemo;
-/* unused harmony import specifier */ var useCatalogHistoryModal_useState;
-/* unused harmony import specifier */ var useCatalogHistoryModal_useCallback;
-/* unused harmony import specifier */ var useCatalogHistoryModal_createDocumentHistoryClient;
 
 
 /**
  * Open/close catalog history modal — page only supplies documentType + id/code.
  */
 function useCatalogHistoryModal(clientConfig) {
-    const client = useCatalogHistoryModal_useMemo(() => useCatalogHistoryModal_createDocumentHistoryClient(clientConfig), 
+    const client = (0,external_react_.useMemo)(() => createDocumentHistoryClient(clientConfig), 
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [clientConfig?.basePath, clientConfig?.pageSize]);
-    const [target, setTarget] = useCatalogHistoryModal_useState(null);
-    const openHistory = useCatalogHistoryModal_useCallback((next) => {
+    const [target, setTarget] = (0,external_react_.useState)(null);
+    const openHistory = (0,external_react_.useCallback)((next) => {
         setTarget(next);
     }, []);
-    const closeHistory = useCatalogHistoryModal_useCallback(() => setTarget(null), []);
+    const closeHistory = (0,external_react_.useCallback)(() => setTarget(null), []);
     const modalProps = target != null
         ? {
             isOpen: true,
@@ -5252,7 +5248,7 @@ var Tooltip_module_update = injectStylesIntoStyleTag_default()(Tooltip_module/* 
        /* harmony default export */ const Tooltip_Tooltip_module = (Tooltip_module/* default */.A && Tooltip_module/* default */.A.locals ? Tooltip_module/* default */.A.locals : undefined);
 
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/Tooltip/Tooltip.js
-/* unused harmony import specifier */ var Tooltip_useRef;
+/* unused harmony import specifier */ var useRef;
 /* unused harmony import specifier */ var Tooltip_useState;
 /* unused harmony import specifier */ var Tooltip_useCallback;
 /* unused harmony import specifier */ var useLayoutEffect;
@@ -5357,13 +5353,13 @@ function getPortalStyle(rect, position, tipWidth, tipHeight) {
     }
 }
 const Tooltip = ({ content, children, position = 'top', disabled = false, inline = false, trigger = 'hover', allowWrap = false, maxWidth, }) => {
-    const wrapperRef = Tooltip_useRef(null);
-    const tooltipRef = Tooltip_useRef(null);
+    const wrapperRef = useRef(null);
+    const tooltipRef = useRef(null);
     const [isVisible, setIsVisible] = Tooltip_useState(false);
     const [resolvedPosition, setResolvedPosition] = Tooltip_useState(position);
     const [portalStyle, setPortalStyle] = Tooltip_useState({});
     const [arrowStyle, setArrowStyle] = Tooltip_useState({});
-    const rafRef = Tooltip_useRef(null);
+    const rafRef = useRef(null);
     const clearPendingRaf = () => {
         if (rafRef.current == null)
             return;
@@ -8064,9 +8060,6 @@ var ExportConfirmModal_module_update = injectStylesIntoStyleTag_default()(Export
        /* harmony default export */ const ExportConfirmModal_ExportConfirmModal_module = (ExportConfirmModal_module/* default */.A && ExportConfirmModal_module/* default */.A.locals ? ExportConfirmModal_module/* default */.A.locals : undefined);
 
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/ExportConfirmModal/ExportConfirmModal.js
-/* unused harmony import specifier */ var ExportConfirmModal_useState;
-/* unused harmony import specifier */ var ExportConfirmModal_React;
-/* unused harmony import specifier */ var ExportConfirmModal_styles;
 /**
  * ExportConfirmModal — confirm dialog for choosing export scope.
  *
@@ -8077,7 +8070,7 @@ var ExportConfirmModal_module_update = injectStylesIntoStyleTag_default()(Export
 
 
 const ExportConfirmModal = ({ isOpen, onClose, currentPageCount, totalCount, onExportCurrent, onExportAll, }) => {
-    const [exportingAll, setExportingAll] = ExportConfirmModal_useState(false);
+    const [exportingAll, setExportingAll] = (0,external_react_.useState)(false);
     if (!isOpen)
         return null;
     const MAX_ROWS = 50000;
@@ -8099,43 +8092,43 @@ const ExportConfirmModal = ({ isOpen, onClose, currentPageCount, totalCount, onE
             setExportingAll(false);
         }
     };
-    return (ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.overlay, onClick: onClose },
-        ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.modal, onClick: (e) => e.stopPropagation() },
-            ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.header },
-                ExportConfirmModal_React.createElement("h3", { className: ExportConfirmModal_styles.title },
-                    ExportConfirmModal_React.createElement("i", { className: "fas fa-file-excel" }),
+    return (external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.overlay, onClick: onClose },
+        external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.modal, onClick: (e) => e.stopPropagation() },
+            external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.header },
+                external_react_["default"].createElement("h3", { className: ExportConfirmModal_ExportConfirmModal_module.title },
+                    external_react_["default"].createElement("i", { className: "fas fa-file-excel" }),
                     ' ',
                     "Xu\u1EA5t d\u1EEF li\u1EC7u Excel"),
-                ExportConfirmModal_React.createElement("button", { className: ExportConfirmModal_styles.closeBtn, onClick: onClose, disabled: exportingAll },
-                    ExportConfirmModal_React.createElement("i", { className: "fas fa-times" }))),
-            ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.body },
-                ExportConfirmModal_React.createElement("p", { className: ExportConfirmModal_styles.description }, "Ch\u1ECDn ph\u1EA1m vi d\u1EEF li\u1EC7u b\u1EA1n mu\u1ED1n xu\u1EA5t:"),
-                ExportConfirmModal_React.createElement("button", { className: ExportConfirmModal_styles.optionCard, onClick: handleExportCurrent, disabled: exportingAll || currentPageCount === 0 },
-                    ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.optionIcon },
-                        ExportConfirmModal_React.createElement("i", { className: "fas fa-file-alt" })),
-                    ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.optionContent },
-                        ExportConfirmModal_React.createElement("span", { className: ExportConfirmModal_styles.optionTitle }, "Xu\u1EA5t trang hi\u1EC7n t\u1EA1i"),
-                        ExportConfirmModal_React.createElement("span", { className: ExportConfirmModal_styles.optionDesc },
+                external_react_["default"].createElement("button", { className: ExportConfirmModal_ExportConfirmModal_module.closeBtn, onClick: onClose, disabled: exportingAll },
+                    external_react_["default"].createElement("i", { className: "fas fa-times" }))),
+            external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.body },
+                external_react_["default"].createElement("p", { className: ExportConfirmModal_ExportConfirmModal_module.description }, "Ch\u1ECDn ph\u1EA1m vi d\u1EEF li\u1EC7u b\u1EA1n mu\u1ED1n xu\u1EA5t:"),
+                external_react_["default"].createElement("button", { className: ExportConfirmModal_ExportConfirmModal_module.optionCard, onClick: handleExportCurrent, disabled: exportingAll || currentPageCount === 0 },
+                    external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.optionIcon },
+                        external_react_["default"].createElement("i", { className: "fas fa-file-alt" })),
+                    external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.optionContent },
+                        external_react_["default"].createElement("span", { className: ExportConfirmModal_ExportConfirmModal_module.optionTitle }, "Xu\u1EA5t trang hi\u1EC7n t\u1EA1i"),
+                        external_react_["default"].createElement("span", { className: ExportConfirmModal_ExportConfirmModal_module.optionDesc },
                             currentPageCount,
                             " b\u1EA3n ghi \u0111ang hi\u1EC3n th\u1ECB")),
-                    ExportConfirmModal_React.createElement("i", { className: "fas fa-chevron-right" })),
-                showExportAll && (ExportConfirmModal_React.createElement("button", { className: `${ExportConfirmModal_styles.optionCard} ${exceedsLimit ? ExportConfirmModal_styles.optionCardDisabled : ''}`, onClick: handleExportAll, disabled: exportingAll || exceedsLimit },
-                    ExportConfirmModal_React.createElement("div", { className: `${ExportConfirmModal_styles.optionIcon} ${ExportConfirmModal_styles.optionIconPrimary}` }, exportingAll
-                        ? ExportConfirmModal_React.createElement("i", { className: "fas fa-spinner fa-spin" })
-                        : ExportConfirmModal_React.createElement("i", { className: "fas fa-database" })),
-                    ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.optionContent },
-                        ExportConfirmModal_React.createElement("span", { className: ExportConfirmModal_styles.optionTitle }, exportingAll ? 'Đang tạo file…' : 'Xuất tất cả theo điều kiện lọc'),
-                        exceedsLimit ? (ExportConfirmModal_React.createElement("span", { className: ExportConfirmModal_styles.optionDescWarning },
-                            ExportConfirmModal_React.createElement("i", { className: "fas fa-exclamation-triangle" }),
+                    external_react_["default"].createElement("i", { className: "fas fa-chevron-right" })),
+                showExportAll && (external_react_["default"].createElement("button", { className: `${ExportConfirmModal_ExportConfirmModal_module.optionCard} ${exceedsLimit ? ExportConfirmModal_ExportConfirmModal_module.optionCardDisabled : ''}`, onClick: handleExportAll, disabled: exportingAll || exceedsLimit },
+                    external_react_["default"].createElement("div", { className: `${ExportConfirmModal_ExportConfirmModal_module.optionIcon} ${ExportConfirmModal_ExportConfirmModal_module.optionIconPrimary}` }, exportingAll
+                        ? external_react_["default"].createElement("i", { className: "fas fa-spinner fa-spin" })
+                        : external_react_["default"].createElement("i", { className: "fas fa-database" })),
+                    external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.optionContent },
+                        external_react_["default"].createElement("span", { className: ExportConfirmModal_ExportConfirmModal_module.optionTitle }, exportingAll ? 'Đang tạo file…' : 'Xuất tất cả theo điều kiện lọc'),
+                        exceedsLimit ? (external_react_["default"].createElement("span", { className: ExportConfirmModal_ExportConfirmModal_module.optionDescWarning },
+                            external_react_["default"].createElement("i", { className: "fas fa-exclamation-triangle" }),
                             ' ',
                             "D\u1EEF li\u1EC7u v\u01B0\u1EE3t gi\u1EDBi h\u1EA1n cho ph\u00E9p ",
                             MAX_ROWS.toLocaleString('vi-VN'),
-                            " b\u1EA3n ghi")) : (ExportConfirmModal_React.createElement("span", { className: ExportConfirmModal_styles.optionDesc },
+                            " b\u1EA3n ghi")) : (external_react_["default"].createElement("span", { className: ExportConfirmModal_ExportConfirmModal_module.optionDesc },
                             (totalCount ?? 0).toLocaleString('vi-VN'),
                             " b\u1EA3n ghi"))),
-                    !exportingAll && !exceedsLimit && ExportConfirmModal_React.createElement("i", { className: "fas fa-chevron-right" })))),
-            ExportConfirmModal_React.createElement("div", { className: ExportConfirmModal_styles.footer },
-                ExportConfirmModal_React.createElement("button", { className: ExportConfirmModal_styles.cancelBtn, onClick: onClose, disabled: exportingAll }, "H\u1EE7y")))));
+                    !exportingAll && !exceedsLimit && external_react_["default"].createElement("i", { className: "fas fa-chevron-right" })))),
+            external_react_["default"].createElement("div", { className: ExportConfirmModal_ExportConfirmModal_module.footer },
+                external_react_["default"].createElement("button", { className: ExportConfirmModal_ExportConfirmModal_module.cancelBtn, onClick: onClose, disabled: exportingAll }, "H\u1EE7y")))));
 };
 //# sourceMappingURL=ExportConfirmModal.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/ExportConfirmModal/index.js
@@ -9381,45 +9374,110 @@ var LinImageView_module_update = injectStylesIntoStyleTag_default()(LinImageView
        /* harmony default export */ const LinImageView_LinImageView_module = (LinImageView_module/* default */.A && LinImageView_module/* default */.A.locals ? LinImageView_module/* default */.A.locals : undefined);
 
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinImageView/LinImageView.js
-/* unused harmony import specifier */ var LinImageView_useRef;
 /* unused harmony import specifier */ var LinImageView_useState;
+/* unused harmony import specifier */ var LinImageView_useRef;
 /* unused harmony import specifier */ var LinImageView_useEffect;
+/* unused harmony import specifier */ var LinImageView_useLayoutEffect;
 /* unused harmony import specifier */ var LinImageView_React;
+/* unused harmony import specifier */ var LinImageView_createPortal;
 /* unused harmony import specifier */ var LinImageView_styles;
+/* unused harmony import specifier */ var swappedAxes;
+/* unused harmony import specifier */ var clampPan;
+/* unused harmony import specifier */ var fitMax;
+/* unused harmony import specifier */ var nextQuarter;
+/* unused harmony import specifier */ var frameTransform;
+/* unused harmony import specifier */ var fractionBox;
+/* unused harmony import specifier */ var pinPosition;
+
+
 
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
-function clampPan(x, y, scale, img, stage) {
-    if (!img || !stage || scale <= 1)
+function clampView(x, y, scale, quarter, img, stage) {
+    if (!img || !stage)
         return { x: 0, y: 0 };
-    const maxX = Math.max(0, (img.clientWidth * scale - stage.clientWidth) / 2);
-    const maxY = Math.max(0, (img.clientHeight * scale - stage.clientHeight) / 2);
-    return {
-        x: Math.min(maxX, Math.max(-maxX, x)),
-        y: Math.min(maxY, Math.max(-maxY, y)),
-    };
+    const visual = swappedAxes(img.clientWidth, img.clientHeight, quarter);
+    return clampPan(x, y, scale, visual.width, visual.height, stage.clientWidth, stage.clientHeight);
 }
 /** Full-screen photo. Each screen passes only the tools it needs. */
-const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOutLabel, mark, boxes, boxToggle, pin, geo, map, }) => {
+const LinImageView = ({ src, alt = '', mode = 'mobile', shots, initialIndex = 0, onShotChange, onClose, closeLabel, zoomInLabel, zoomOutLabel, mark, boxes, boxToggle, pin, geo, map, rotateLabel, }) => {
+    const frames = shots && shots.length > 0 ? shots : null;
+    const frameKey = frames?.map((shot) => shot.src).join('|') ?? '';
+    const [index, setIndex] = LinImageView_useState(() => frames ? Math.min(Math.max(initialIndex, 0), frames.length - 1) : 0);
+    const active = frames ? frames[Math.min(index, frames.length - 1)] : undefined;
+    const viewSrc = active?.src ?? src;
+    const viewAlt = active?.alt ?? alt;
+    const viewPin = active?.pin ?? pin;
+    const viewGeo = active?.geo ?? geo;
     const stageRef = LinImageView_useRef(null);
     const imgRef = LinImageView_useRef(null);
     const zoomRef = LinImageView_useRef(1);
     const panRef = LinImageView_useRef({ x: 0, y: 0 });
+    const quarterRef = LinImageView_useRef(0);
     const [zoom, setZoom] = LinImageView_useState(1);
     const [pan, setPan] = LinImageView_useState({ x: 0, y: 0 });
+    const [quarter, setQuarter] = LinImageView_useState(0);
     const [marksOn, setMarksOn] = LinImageView_useState(true);
     const [pinOn, setPinOn] = LinImageView_useState(true);
     const [mapOn, setMapOn] = LinImageView_useState(false);
+    const [imageMax, setImageMax] = LinImageView_useState(null);
+    const [layoutTick, setLayoutTick] = LinImageView_useState(0);
     zoomRef.current = zoom;
     panRef.current = pan;
+    quarterRef.current = quarter;
     LinImageView_useEffect(() => {
         setZoom(1);
         setPan({ x: 0, y: 0 });
+        setQuarter(0);
         setMarksOn(true);
         setPinOn(true);
         setMapOn(false);
-    }, [src]);
+    }, [viewSrc]);
+    LinImageView_useLayoutEffect(() => {
+        const stage = stageRef.current;
+        if (!stage) {
+            setImageMax(null);
+            return undefined;
+        }
+        const measure = () => {
+            const box = stageRef.current;
+            if (!box) {
+                setImageMax(null);
+                return;
+            }
+            const style = getComputedStyle(box);
+            const pad = (value) => {
+                const n = parseFloat(value);
+                return Number.isFinite(n) ? n : 0;
+            };
+            const contentW = box.clientWidth - pad(style.paddingLeft) - pad(style.paddingRight);
+            const contentH = box.clientHeight - pad(style.paddingTop) - pad(style.paddingBottom);
+            setImageMax(Number.isFinite(contentW) && Number.isFinite(contentH) ? fitMax(contentW, contentH, quarter) : null);
+        };
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [quarter, viewSrc, layoutTick]);
+    LinImageView_useLayoutEffect(() => {
+        setPan((current) => {
+            const next = clampView(current.x, current.y, zoomRef.current, quarter, imgRef.current, stageRef.current);
+            if (next.x === current.x && next.y === current.y)
+                return current;
+            return next;
+        });
+    }, [imageMax, quarter]);
+    LinImageView_useEffect(() => {
+        const onKey = (event) => {
+            if (event.key !== 'Escape')
+                return;
+            event.preventDefault();
+            event.stopPropagation();
+            onClose();
+        };
+        window.addEventListener('keydown', onKey, true);
+        return () => window.removeEventListener('keydown', onKey, true);
+    }, [onClose]);
     LinImageView_useEffect(() => {
         const node = stageRef.current;
         if (!node)
@@ -9458,8 +9516,7 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
                     pinch = dist;
                     setZoom((current) => {
                         const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, current * ratio));
-                        if (next <= 1)
-                            setPan({ x: 0, y: 0 });
+                        setPan(clampView(panRef.current.x, panRef.current.y, next, quarterRef.current, imgRef.current, node));
                         return next;
                     });
                 }
@@ -9468,7 +9525,7 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
             if (!origin || zoomRef.current <= 1)
                 return;
             event.preventDefault();
-            setPan(clampPan(origin.panX + event.clientX - origin.x, origin.panY + event.clientY - origin.y, zoomRef.current, imgRef.current, node));
+            setPan(clampView(origin.panX + event.clientX - origin.x, origin.panY + event.clientY - origin.y, zoomRef.current, quarterRef.current, imgRef.current, node));
         };
         const up = (event) => {
             points.delete(event.pointerId);
@@ -9495,37 +9552,50 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
             node.removeEventListener('pointerup', up);
             node.removeEventListener('pointercancel', up);
         };
-    }, [src]);
+    }, [viewSrc]);
     const nudge = (delta) => {
         const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom + delta));
         setZoom(next);
-        setPan(clampPan(pan.x, pan.y, next, imgRef.current, stageRef.current));
+        setPan(clampView(pan.x, pan.y, next, quarter, imgRef.current, stageRef.current));
     };
-    const shown = mark && !marksOn ? mark.plainSrc : src;
+    const turn = () => {
+        const next = nextQuarter(quarter);
+        setQuarter(next);
+        setPan(clampView(pan.x, pan.y, zoom, next, imgRef.current, stageRef.current));
+    };
+    const shown = mark && !marksOn ? mark.plainSrc : viewSrc;
     const showBoxes = Boolean(boxes && boxes.length > 0 && marksOn);
     const showMarkButton = Boolean(mark || (boxes && boxes.length > 0));
-    const latText = geo ? geo.latitude.toFixed(6) : '';
-    const lngText = geo ? geo.longitude.toFixed(6) : '';
-    return (LinImageView_React.createElement("div", { className: LinImageView_styles.backdrop, role: "dialog", "aria-modal": "true" },
+    const latText = viewGeo ? viewGeo.latitude.toFixed(6) : '';
+    const lngText = viewGeo ? viewGeo.longitude.toFixed(6) : '';
+    const desktop = mode === 'desktop';
+    const choose = (next) => {
+        setIndex(next);
+        onShotChange?.(next);
+    };
+    LinImageView_useEffect(() => {
+        if (!frameKey)
+            return;
+        const count = frameKey.split('|').length;
+        const start = Math.min(Math.max(initialIndex, 0), count - 1);
+        setIndex(start);
+    }, [frameKey, initialIndex]);
+    const dialog = (LinImageView_React.createElement("div", { className: desktop ? LinImageView_styles.backdropDesktop : LinImageView_styles.backdrop, role: "dialog", "aria-modal": "true", onClick: (event) => event.stopPropagation(), onPointerDown: (event) => event.stopPropagation() },
         LinImageView_React.createElement("button", { type: "button", className: LinImageView_styles.close, "aria-label": closeLabel, onClick: onClose },
             LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                 LinImageView_React.createElement("path", { d: "M4.5 4.5 13.5 13.5M13.5 4.5 4.5 13.5", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" }))),
         LinImageView_React.createElement("div", { className: LinImageView_styles.stage, ref: stageRef },
             LinImageView_React.createElement("div", { className: LinImageView_styles.frame, style: {
-                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                    transform: frameTransform(pan.x, pan.y, quarter, zoom),
                     cursor: zoom > 1 ? 'grab' : 'default',
+                    ...(imageMax ? { maxWidth: imageMax.maxWidth, maxHeight: imageMax.maxHeight } : {}),
                 } },
-                LinImageView_React.createElement("img", { ref: imgRef, className: LinImageView_styles.image, src: shown, alt: alt, draggable: false }),
+                LinImageView_React.createElement("img", { ref: imgRef, className: LinImageView_styles.image, src: shown, alt: viewAlt, draggable: false, style: imageMax ? { maxWidth: imageMax.maxWidth, maxHeight: imageMax.maxHeight } : undefined, onLoad: () => setLayoutTick((tick) => tick + 1) }),
                 showBoxes
-                    ? boxes.map((box, index) => (LinImageView_React.createElement("span", { key: `${box.x}-${box.y}-${box.w}-${box.h}-${index}`, className: LinImageView_styles.box, style: {
-                            left: `${box.x * 100}%`,
-                            top: `${box.y * 100}%`,
-                            width: `${box.w * 100}%`,
-                            height: `${box.h * 100}%`,
-                        } }, box.label ? LinImageView_React.createElement("span", { className: LinImageView_styles.boxLabel }, box.label) : null)))
+                    ? boxes.map((box, index) => (LinImageView_React.createElement("span", { key: `${box.x}-${box.y}-${box.w}-${box.h}-${index}`, className: LinImageView_styles.box, style: fractionBox(box.x, box.y, box.w, box.h) }, box.label ? LinImageView_React.createElement("span", { className: LinImageView_styles.boxLabel }, box.label) : null)))
                     : null,
-                pin && pinOn ? (LinImageView_React.createElement("span", { className: LinImageView_styles.pin, style: { left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }, "aria-hidden": "true" })) : null),
-            geo ? (LinImageView_React.createElement("div", { className: LinImageView_styles.geo },
+                viewPin && pinOn ? (LinImageView_React.createElement("span", { className: LinImageView_styles.pin, style: pinPosition(viewPin.x, viewPin.y), "aria-hidden": "true" })) : null),
+            viewGeo ? (LinImageView_React.createElement("div", { className: LinImageView_styles.geo },
                 LinImageView_React.createElement("span", null,
                     "Lat: ",
                     latText),
@@ -9540,13 +9610,20 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
             LinImageView_React.createElement("button", { type: "button", "aria-label": zoomInLabel, onClick: () => nudge(0.25) },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("path", { d: "M9 4v10M4 9h10", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" }))),
+            LinImageView_React.createElement("button", { type: "button", "aria-label": rotateLabel ?? 'Rotate', onClick: turn },
+                LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 24 24", "aria-hidden": "true" },
+                    LinImageView_React.createElement("path", { d: "M5.37 7.18A8.2 8.2 0 0 1 19.31 15.72", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" }),
+                    LinImageView_React.createElement("path", { d: "M19.15 12.83 19.31 15.72 21.74 14.15", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }),
+                    LinImageView_React.createElement("path", { d: "M15.72 19.31A8.2 8.2 0 0 1 4.08 14.12", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" }),
+                    LinImageView_React.createElement("path", { d: "M6.13 16.16 4.08 14.12 3.33 16.91", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }),
+                    LinImageView_React.createElement("path", { fill: "currentColor", fillRule: "evenodd", d: "M9.15 8.7h5.7a1.2 1.2 0 0 1 1.2 1.2v4.9a1.2 1.2 0 0 1-1.2 1.2h-5.7a1.2 1.2 0 0 1-1.2-1.2V9.9a1.2 1.2 0 0 1 1.2-1.2zm1.05 1.7a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0zM9.4 14.6l1.9-2.1 1 1 1.6-1.65 1.15 2.75H9.4z" }))),
             showMarkButton ? (LinImageView_React.createElement("button", { type: "button", "aria-pressed": !marksOn, "aria-label": marksOn
                     ? mark?.hideLabel ?? boxToggle?.hideLabel ?? ''
                     : mark?.showLabel ?? boxToggle?.showLabel ?? '', onClick: () => setMarksOn((on) => !on) },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("rect", { x: "3", y: "4", width: "12", height: "10", rx: "1.5", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
                     marksOn ? LinImageView_React.createElement("path", { d: "M4 14 14 4", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" }) : null))) : null,
-            pin ? (LinImageView_React.createElement("button", { type: "button", "aria-pressed": !pinOn, "aria-label": pinOn ? pin.hideLabel : pin.showLabel, onClick: () => setPinOn((on) => !on) },
+            viewPin ? (LinImageView_React.createElement("button", { type: "button", "aria-pressed": !pinOn, "aria-label": pinOn ? viewPin.hideLabel : viewPin.showLabel, onClick: () => setPinOn((on) => !on) },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("path", { d: "M9 2.5a4 4 0 0 0-4 4c0 3 4 8.5 4 8.5s4-5.5 4-8.5a4 4 0 0 0-4-4z", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
                     LinImageView_React.createElement("circle", { cx: "9", cy: "6.5", r: "1.4", fill: "currentColor" }),
@@ -9557,7 +9634,12 @@ const LinImageView = ({ src, alt = '', onClose, closeLabel, zoomInLabel, zoomOut
                 } },
                 LinImageView_React.createElement("svg", { width: "18", height: "18", viewBox: "0 0 18 18", "aria-hidden": "true" },
                     LinImageView_React.createElement("path", { d: "M9 2.5a4 4 0 0 0-4 4c0 3 4 8.5 4 8.5s4-5.5 4-8.5a4 4 0 0 0-4-4z", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
-                    LinImageView_React.createElement("circle", { cx: "9", cy: "6.5", r: "1.4", fill: "currentColor" })))) : null)));
+                    LinImageView_React.createElement("circle", { cx: "9", cy: "6.5", r: "1.4", fill: "currentColor" })))) : null),
+        frames && frames.length > 1 ? (LinImageView_React.createElement("div", { className: LinImageView_styles.strip }, frames.map((shot, shotIndex) => (LinImageView_React.createElement("button", { key: shot.src, type: "button", "aria-current": shotIndex === index, "aria-label": shot.alt || String(shotIndex + 1), onClick: () => choose(shotIndex) },
+            LinImageView_React.createElement("img", { src: shot.src, alt: "" })))))) : null));
+    if (desktop && typeof document !== 'undefined')
+        return LinImageView_createPortal(dialog, document.body);
+    return dialog;
 };
 /* harmony default export */ const LinImageView_LinImageView = ((/* unused pure expression or super */ null && (LinImageView)));
 //# sourceMappingURL=LinImageView.js.map
@@ -11352,18 +11434,6 @@ function SearchInput({ config, value, primaryDisplay, secondaryDisplay, onChange
             external_react_["default"].createElement(FieldControlMessageSlot, { error: error }))));
 }
 //# sourceMappingURL=SearchInput.js.map
-;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/services/shared/bffEnvelope.js
-/**
- * Unwrap a BffResponse<T> — return the inner data on success,
- * or throw a localised error message on failure.
- */
-function bffEnvelope_unwrap(response) {
-    if (!response.success || response.data === undefined || response.data === null) {
-        throw new Error(response.error?.toastMessage || response.message || 'Lỗi API');
-    }
-    return response.data;
-}
-//# sourceMappingURL=bffEnvelope.js.map
 ;// ./node_modules/@linm-soft-org/linm-web-common-components/dist/models/User.js
 var UserRole;
 (function (UserRole) {
@@ -11420,7 +11490,7 @@ const userEndpoint = {
         qs.set('page', String(params?.page ?? 1));
         qs.set('pageSize', String(params?.pageSize ?? 20));
         const res = await apiClient.get(`/users?${qs}`);
-        const data = bffEnvelope_unwrap(res);
+        const data = unwrap(res);
         return {
             items: data.items.map(mapBffUser),
             totalCount: data.totalCount,
@@ -11431,15 +11501,15 @@ const userEndpoint = {
     },
     getUserById: async (id) => {
         const res = await apiClient.get(`/users/${id}`);
-        return mapBffUser(bffEnvelope_unwrap(res));
+        return mapBffUser(unwrap(res));
     },
     getCurrentUser: async () => {
         const res = await apiClient.get('/users/me');
-        return mapBffUser(bffEnvelope_unwrap(res));
+        return mapBffUser(unwrap(res));
     },
     getUsersByDepartment: async (departmentId) => {
         const res = await apiClient.get(`/users?departmentId=${encodeURIComponent(departmentId)}`);
-        return bffEnvelope_unwrap(res).map(mapBffUser);
+        return unwrap(res).map(mapBffUser);
     },
     getCandidates: async (departmentId, search, excludeIds) => {
         const qs = new URLSearchParams();
@@ -11450,16 +11520,16 @@ const userEndpoint = {
         if (excludeIds?.length)
             qs.set('excludeIds', excludeIds.join(','));
         const res = await apiClient.get(`/users/candidates?${qs}`);
-        return bffEnvelope_unwrap(res).map(mapBffUser);
+        return unwrap(res).map(mapBffUser);
     },
     // ── Write (admin only) ──────────────────────────────────────────────────────
     createUser: async (data) => {
         const res = await apiClient.post('/users', data);
-        return mapBffUser(bffEnvelope_unwrap(res));
+        return mapBffUser(unwrap(res));
     },
     updateUser: async (id, data) => {
         const res = await apiClient.put(`/users/${id}`, data);
-        return mapBffUser(bffEnvelope_unwrap(res));
+        return mapBffUser(unwrap(res));
     },
     deactivateUser: async (id) => {
         await apiClient.delete(`/users/${id}`);
@@ -11471,7 +11541,7 @@ const userEndpoint = {
      */
     getStats: async () => {
         const res = await apiClient.get('/users/stats');
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
 };
 //# sourceMappingURL=endpoint.js.map
@@ -11622,11 +11692,11 @@ const incidentLocationEndpoint = {
         qs.set('page', String(params.page ?? 1));
         qs.set('pageSize', String(params.pageSize ?? 20));
         const res = await apiClient.get(`${BASE}?${qs}`);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     create: async (name, type) => {
         const res = await apiClient.post(BASE, { name, type });
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
 };
 //# sourceMappingURL=endpoint.js.map
@@ -19248,9 +19318,9 @@ const appSettings = {
      */
     build: {
         /** Semantic version from package.json, auto-bumped on each merge to main. e.g. "1.0.42" */
-        version: "1.15.0" || 0,
+        version: "1.17.0" || 0,
         /** GitHub Actions run number — monotonically increasing. e.g. "137" */
-        number: "123" || 0,
+        number: "125" || 0,
         /** Short git commit SHA. e.g. "a1b2c3d" */
         sha: undefined || 'dev',
         /** ISO 8601 build timestamp. e.g. "2026-04-12T08:00:00Z" */
@@ -19837,18 +19907,18 @@ const { clearError, setUser, clearRequirePasswordChange, updateUserFromRefresh }
 
 
 const companyService = {
-    getAll: () => apiClient.get('/companies').then(bffEnvelope_unwrap),
-    getById: (id) => apiClient.get(`/companies/${id}`).then(bffEnvelope_unwrap),
-    getActiveList: () => apiClient.get('/companies/active-list').then(bffEnvelope_unwrap),
+    getAll: () => apiClient.get('/companies').then(unwrap),
+    getById: (id) => apiClient.get(`/companies/${id}`).then(unwrap),
+    getActiveList: () => apiClient.get('/companies/active-list').then(unwrap),
     /** Public branding / tenant lookup by company code (X-Company-Id). */
     getByCode: (code) => apiClient
         .get(`/companies/by-code/${encodeURIComponent(code.trim().toUpperCase())}`)
-        .then(bffEnvelope_unwrap),
+        .then(unwrap),
     /** @deprecated Use getByCode — tenant key is company code, not Guid. */
     getPublicById: (code) => companyService.getByCode(code),
-    create: (payload) => apiClient.post('/companies', payload).then(bffEnvelope_unwrap),
-    update: (id, payload) => apiClient.put(`/companies/${id}`, payload).then(bffEnvelope_unwrap),
-    toggleStatus: (id) => apiClient.patch(`/companies/${id}/toggle-status`).then(bffEnvelope_unwrap),
+    create: (payload) => apiClient.post('/companies', payload).then(unwrap),
+    update: (id, payload) => apiClient.put(`/companies/${id}`, payload).then(unwrap),
+    toggleStatus: (id) => apiClient.patch(`/companies/${id}/toggle-status`).then(unwrap),
     delete: (id) => apiClient.delete(`/companies/${id}`).then(() => undefined),
 };
 //# sourceMappingURL=companyService.js.map
@@ -20242,7 +20312,7 @@ const notificationEndpoint = {
             excludeType: 'NEW_MESSAGE', // chat messages go to MessageCenter, not bell
         });
         const res = await apiClient.get(`${service_BASE}?${params}`);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     /**
      * GET /notifications/unread-count
@@ -20250,7 +20320,7 @@ const notificationEndpoint = {
      */
     getUnreadCount: async () => {
         const res = await apiClient.get(`${service_BASE}/unread-count?excludeType=NEW_MESSAGE`);
-        return bffEnvelope_unwrap(res).count;
+        return unwrap(res).count;
     },
     /**
      * PATCH /notifications/{id}/read
@@ -20297,7 +20367,7 @@ const subscriptionEndpoint = {
     getSubscription: async (entityType, entityId, systemCode) => {
         const qs = systemCode ? `?systemCode=${encodeURIComponent(systemCode)}` : '';
         const res = await apiClient.get(`${SUB_BASE}/${entityType}/${entityId}${qs}`);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     /**
      * PUT /subscriptions/{entityType}/{entityId}
@@ -20306,7 +20376,7 @@ const subscriptionEndpoint = {
     updateSubscription: async (entityType, entityId, isMuted, systemCode) => {
         const qs = systemCode ? `?systemCode=${encodeURIComponent(systemCode)}` : '';
         const res = await apiClient.put(`${SUB_BASE}/${entityType}/${entityId}${qs}`, { isMuted });
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     /**
      * POST /subscriptions/{entityType}/{entityId}/register
@@ -20317,7 +20387,7 @@ const subscriptionEndpoint = {
     registerSubscription: async (entityType, entityId, systemCode) => {
         const qs = systemCode ? `?systemCode=${encodeURIComponent(systemCode)}` : '';
         const res = await apiClient.post(`${SUB_BASE}/${entityType}/${entityId}/register${qs}`, {});
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
 };
 // ── Typed service aliases (backwards compatibility) ───────────────────────────
@@ -20856,7 +20926,7 @@ const conversationEndpoint = {
         if (filter.systemCode)
             params.append('systemCode', filter.systemCode);
         const res = await apiClient.get(`/messages/conversations?${params.toString()}`);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     /**
      * PATCH /messages/conversations/{entityType}/{entityId}/read?systemCode=
@@ -20938,7 +21008,7 @@ const fetchMoreConversations = (0,redux_toolkit_modern/* createAsyncThunk */.zD)
 /** Fetch the server-side unread NEW_MESSAGE count (called on app startup / reconnect). */
 const fetchUnreadMessageCount = (0,redux_toolkit_modern/* createAsyncThunk */.zD)('messagesInbox/fetchUnreadMessageCount', async () => {
     const res = await apiClient.get('/messages/unread-count');
-    return bffEnvelope_unwrap(res).count;
+    return unwrap(res).count;
 });
 // ── Slice ─────────────────────────────────────────────────────────────────────
 /**
@@ -23754,7 +23824,7 @@ const messageEndpoint = {
             params.append('systemCode', ctx.systemCode);
         params.append('entityType', entityType);
         const res = await apiClient.get(`/${prefix}/${entityId}/messages?${params.toString()}`);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     createMessage: async (entityType, entityId, dto, ctx) => {
         const prefix = resolveMessagePrefix(entityType, ctx);
@@ -23762,12 +23832,12 @@ const messageEndpoint = {
         if (ctx?.systemCode)
             qs.append('systemCode', ctx.systemCode);
         const res = await apiClient.post(`/${prefix}/${entityId}/messages?${qs.toString()}`, dto);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     updateMessage: async (entityType, entityId, messageId, dto, ctx) => {
         const prefix = resolveMessagePrefix(entityType, ctx);
         const res = await apiClient.put(`/${prefix}/${entityId}/messages/${messageId}?entityType=${encodeURIComponent(entityType)}`, dto);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     deleteMessage: async (entityType, entityId, messageId, ctx) => {
         const prefix = resolveMessagePrefix(entityType, ctx);
@@ -25629,7 +25699,7 @@ const mapOpts = (items) => (items ?? []).map((o) => ({ value: o.value, label: o.
 const _cache = new Map();
 const _fetchInitData = async (formName) => {
     const res = await apiClient.get(`/forms/init-data?formName=${encodeURIComponent(formName)}`);
-    const dto = bffEnvelope_unwrap(res);
+    const dto = unwrap(res);
     return {
         defaultDepartmentId: dto.defaultDepartmentId ?? undefined,
         departments: (dto.departments ?? []).map((d) => ({ id: d.id, name: d.name, code: d.code })),
@@ -26651,7 +26721,7 @@ const mapBffTaskPaged = (dto) => ({
 
 
 
-const task = async (path) => apiClient.patch(path, {}).then((r) => mapBffTask(bffEnvelope_unwrap(r)));
+const task = async (path) => apiClient.patch(path, {}).then((r) => mapBffTask(unwrap(r)));
 const taskEndpoint = {
     getTasks: async (filters, page = 1, pageSize = 20) => {
         const legacyScope = filters?.scope
@@ -26677,26 +26747,26 @@ const taskEndpoint = {
             ...(filters?.scope && domainSource && { scope: filters.scope }),
         });
         const res = await apiClient.get(`/tasks?${qs}`);
-        return mapBffTaskPaged(bffEnvelope_unwrap(res));
+        return mapBffTaskPaged(unwrap(res));
     },
     getPoolTasks: async (skills) => {
         const qs = new URLSearchParams();
         if (skills?.length)
             qs.set('skills', skills.join(','));
         const res = await apiClient.get(`/tasks/pool?${qs}`);
-        return bffEnvelope_unwrap(res).map(mapBffTask);
+        return unwrap(res).map(mapBffTask);
     },
     getPoolStats: async () => {
         const res = await apiClient.get('/tasks/pool/stats');
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     getStats: async () => {
         const res = await apiClient.get('/tasks/stats');
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     getTaskById: async (id) => {
         const res = await apiClient.get(`/tasks/${id}`);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     createTask: async (data) => {
         // Build a clean DTO — empty strings for Guid? fields break ASP.NET JSON binding
@@ -26725,7 +26795,7 @@ const taskEndpoint = {
             assignToDepartmentName: d.assignToDepartmentName || undefined,
         };
         const res = await apiClient.post('/tasks', payload);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     updateTask: async (id, data) => {
         const d = data;
@@ -26741,16 +26811,16 @@ const taskEndpoint = {
             skillsRequired: Array.isArray(d.skillsRequired) ? d.skillsRequired : undefined,
         };
         const res = await apiClient.put(`/tasks/${id}`, payload);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     claimTask: async (taskId) => task(`/tasks/${taskId}/claim`),
     updateTaskStatus: async (taskId, status) => {
         const res = await apiClient.patch(`/tasks/${taskId}/status`, { status });
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     updateProgress: async (taskId, progress, note) => {
         const res = await apiClient.patch(`/tasks/${taskId}/progress`, { progress, ...(note ? { note } : {}) });
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     submitForReview: async (taskId) => task(`/tasks/${taskId}/submit`),
     completeTask: async (taskId) => task(`/tasks/${taskId}/complete`),
@@ -26758,54 +26828,54 @@ const taskEndpoint = {
     startTask: async (taskId) => task(`/tasks/${taskId}/start`),
     requestSupport: async (taskId, req) => {
         const res = await apiClient.post(`/tasks/${taskId}/support-request`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     assignCollaborator: async (taskId, req) => {
         const res = await apiClient.post(`/tasks/${taskId}/collaborators`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     requestReassignment: async (taskId, req) => {
         const res = await apiClient.post(`/tasks/${taskId}/reassign-request`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     approveReassignment: async (taskId, req) => {
         const res = await apiClient.post(`/tasks/${taskId}/reassign-approve`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     markBlocked: async (taskId, req) => {
         const res = await apiClient.patch(`/tasks/${taskId}/block`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     approveTask: async (taskId, req) => {
         const res = await apiClient.patch(`/tasks/${taskId}/approve`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     requestChanges: async (taskId, req) => {
         const res = await apiClient.patch(`/tasks/${taskId}/request-changes`, req);
-        return mapBffTask(bffEnvelope_unwrap(res));
+        return mapBffTask(unwrap(res));
     },
     cancelTask: async (taskId, req) => {
         const res = await apiClient.delete(`/tasks/${taskId}`, req);
         // BFF may return the cancelled task or just 204; handle both
-        return res ? mapBffTask(bffEnvelope_unwrap(res)) : {};
+        return res ? mapBffTask(unwrap(res)) : {};
     },
     getDepartmentTasks: async (departmentId) => {
         const res = await apiClient.get(`/tasks/department/${departmentId}`);
-        return bffEnvelope_unwrap(res).map(mapBffTask);
+        return unwrap(res).map(mapBffTask);
     },
     claimDepartmentTask: async (taskId) => task(`/tasks/${taskId}/claim-from-department`),
     // ── Subtasks (checklist) ──────────────────────────────────────────────────
     getSubtasks: async (taskId) => {
         const res = await apiClient.get(`/tasks/${taskId}/subtasks`);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     addSubtask: async (taskId, title, sortOrder) => {
         const res = await apiClient.post(`/tasks/${taskId}/subtasks`, { title, sortOrder: sortOrder ?? 0 });
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     updateSubtask: async (taskId, subtaskId, data) => {
         const res = await apiClient.patch(`/tasks/${taskId}/subtasks/${subtaskId}`, data);
-        return bffEnvelope_unwrap(res);
+        return unwrap(res);
     },
     deleteSubtask: async (taskId, subtaskId) => {
         await apiClient.delete(`/tasks/${taskId}/subtasks/${subtaskId}`, undefined);
@@ -27157,22 +27227,22 @@ const ticketEndpoint = {
         if (query.search)
             params.set('search', query.search);
         const res = await apiClient.get(`/tickets?${params}`);
-        return mapPagedResult(bffEnvelope_unwrap(res));
+        return mapPagedResult(unwrap(res));
     },
     /** GET /tickets/{id} */
     getTicketById: async (id) => {
         const res = await apiClient.get(`/tickets/${id}`);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** POST /tickets */
     createTicket: async (data) => {
         const res = await apiClient.post('/tickets', data);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PUT /tickets/{id} */
     updateTicket: async (id, data) => {
         const res = await apiClient.put(`/tickets/${id}`, data);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** DELETE /tickets/{id} */
     deleteTicket: async (id) => {
@@ -27182,61 +27252,61 @@ const ticketEndpoint = {
     /** PATCH /tickets/{id}/assign */
     assignTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/assign`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     // ── Triage ─────────────────────────────────────────────────────────────────
     /** PATCH /tickets/{id}/accept */
     acceptTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/accept`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PATCH /tickets/{id}/reject */
     rejectTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/reject`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PATCH /tickets/{id}/pending — request more information */
     pendingTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/pending`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     // ── Progress & estimate ────────────────────────────────────────────────────
     /** PATCH /tickets/{id}/progress */
     updateProgress: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/progress`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PATCH /tickets/{id}/estimate */
     updateEstimate: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/estimate`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     // ── Help workflow ──────────────────────────────────────────────────────────
     /** PATCH /tickets/{id}/request-help */
     requestHelp: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/request-help`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PATCH /tickets/{id}/assign-support */
     assignSupport: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/assign-support`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     // ── Resolution ─────────────────────────────────────────────────────────────
     /** PATCH /tickets/{id}/resolve */
     resolveTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/resolve`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PATCH /tickets/{id}/close */
     closeTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/close`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
     /** PATCH /tickets/{id}/reopen */
     reopenTicket: async (id, req) => {
         const res = await apiClient.patch(`/tickets/${id}/reopen`, req);
-        return mapBffTicket(bffEnvelope_unwrap(res));
+        return mapBffTicket(unwrap(res));
     },
 };
 //# sourceMappingURL=endpoint.js.map
@@ -44967,8 +45037,8 @@ ___CSS_LOADER_EXPORT___.locals = {
 
 var ___CSS_LOADER_EXPORT___ = _css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_css_loader_dist_runtime_sourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
-  position: absolute;
+___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4,
+.backdropDesktop___U8VSt {
   inset: 0;
   z-index: 30;
   background: rgba(0, 0, 0, 0.88);
@@ -44976,14 +45046,27 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   flex-direction: column;
 }
 
+.backdrop___nT6C4 {
+  position: absolute;
+}
+
+.backdropDesktop___U8VSt {
+  position: fixed;
+  /* Above shell topbar (1020), sidebar (1030–1050) and grid menus (1300). Under toasts. */
+  z-index: 1400;
+}
+
 .stage___cB6Do {
   position: relative;
+  z-index: 0;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 64px 16px 132px;
   touch-action: none;
 }
 
@@ -44991,12 +45074,15 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: relative;
   max-width: 100%;
   max-height: 100%;
+  flex-shrink: 0;
   transform-origin: center center;
   touch-action: none;
 }
 
 .image___Qvpip {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
   touch-action: none;
@@ -45031,7 +45117,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 2;
+  z-index: 3;
   width: 40px;
   height: 40px;
   margin: 0;
@@ -45063,7 +45149,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: absolute;
   top: 12px;
   left: 12px;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -45082,7 +45168,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   left: 12px;
   right: 12px;
   bottom: 64px;
-  z-index: 2;
+  z-index: 3;
   height: 42%;
   min-height: 140px;
   border-radius: 12px;
@@ -45094,7 +45180,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   position: absolute;
   left: 12px;
   bottom: 12px;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -45127,10 +45213,47 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.backdrop___nT6C4 {
   background: var(--primary-color, #2563eb);
   color: #fff;
 }
-`, "",{"version":3,"sources":["webpack://./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinImageView/LinImageView.module.css"],"names":[],"mappings":"AAAA;EACE,kBAAkB;EAClB,QAAQ;EACR,WAAW;EACX,+BAA+B;EAC/B,aAAa;EACb,sBAAsB;AACxB;;AAEA;EACE,kBAAkB;EAClB,cAAc;EACd,aAAa;EACb,gBAAgB;EAChB,aAAa;EACb,mBAAmB;EACnB,uBAAuB;EACvB,kBAAkB;AACpB;;AAEA;EACE,kBAAkB;EAClB,eAAe;EACf,gBAAgB;EAChB,+BAA+B;EAC/B,kBAAkB;AACpB;;AAEA;EACE,cAAc;EACd,eAAe;EACf,gBAAgB;EAChB,kBAAkB;EAClB,iBAAiB;AACnB;;AAEA;EACE,kBAAkB;EAClB,sBAAsB;EACtB,yBAAyB;EACzB,mCAAmC;EACnC,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,OAAO;EACP,YAAY;EACZ,eAAe;EACf,gBAAgB;EAChB,mBAAmB;EACnB,WAAW;EACX,eAAe;EACf,gBAAgB;EAChB,gBAAgB;EAChB,mBAAmB;EACnB,gBAAgB;EAChB,uBAAuB;AACzB;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,WAAW;EACX,UAAU;EACV,WAAW;EACX,YAAY;EACZ,SAAS;EACT,UAAU;EACV,sBAAsB;EACtB,SAAS;EACT,oBAAoB;EACpB,+BAA+B;EAC/B,WAAW;EACX,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;EACE,kBAAkB;EAClB,WAAW;EACX,YAAY;EACZ,qBAAqB;EACrB,oBAAoB;EACpB,mBAAmB;EACnB,sBAAsB;EACtB,oBAAoB;EACpB,UAAU;AACZ;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,UAAU;EACV,UAAU;EACV,aAAa;EACb,sBAAsB;EACtB,QAAQ;EACR,4BAA4B;EAC5B,iBAAiB;EACjB,mBAAmB;EACnB,+BAA+B;EAC/B,WAAW;EACX,eAAe;EACf,iBAAiB;EACjB,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,YAAY;EACZ,UAAU;EACV,WAAW;EACX,iBAAiB;EACjB,mBAAmB;EACnB,gBAAgB;EAChB,gBAAgB;AAClB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,YAAY;EACZ,UAAU;EACV,aAAa;EACb,mBAAmB;EACnB,QAAQ;EACR,YAAY;EACZ,2CAA2C;EAC3C,oBAAoB;EACpB,+BAA+B;AACjC;;AAEA;;EAEE,SAAS;EACT,sBAAsB;EACtB,WAAW;EACX,YAAY;EACZ,UAAU;EACV,SAAS;EACT,oBAAoB;EACpB,gBAAgB;EAChB,cAAc;EACd,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;;;EAGE,yCAAyC;EACzC,WAAW;AACb","sourcesContent":[".backdrop {\n  position: absolute;\n  inset: 0;\n  z-index: 30;\n  background: rgba(0, 0, 0, 0.88);\n  display: flex;\n  flex-direction: column;\n}\n\n.stage {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  touch-action: none;\n}\n\n.frame {\n  position: relative;\n  max-width: 100%;\n  max-height: 100%;\n  transform-origin: center center;\n  touch-action: none;\n}\n\n.image {\n  display: block;\n  max-width: 100%;\n  max-height: 100%;\n  touch-action: none;\n  user-select: none;\n}\n\n.box {\n  position: absolute;\n  box-sizing: border-box;\n  border: 2px solid #f03c30;\n  background: rgba(240, 60, 48, 0.22);\n  pointer-events: none;\n}\n\n.boxLabel {\n  position: absolute;\n  left: 0;\n  bottom: 100%;\n  max-width: 100%;\n  padding: 1px 6px;\n  background: #f03c30;\n  color: #fff;\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.3;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.close {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  z-index: 2;\n  width: 40px;\n  height: 40px;\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  border: 0;\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.pin {\n  position: absolute;\n  width: 14px;\n  height: 14px;\n  margin: -7px 0 0 -7px;\n  border-radius: 999px;\n  background: #f03c30;\n  border: 2px solid #fff;\n  pointer-events: none;\n  z-index: 1;\n}\n\n.geo {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 2;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  max-width: calc(100% - 72px);\n  padding: 8px 10px;\n  border-radius: 10px;\n  background: rgba(0, 0, 0, 0.62);\n  color: #fff;\n  font-size: 13px;\n  line-height: 1.35;\n  pointer-events: none;\n}\n\n.map {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 64px;\n  z-index: 2;\n  height: 42%;\n  min-height: 140px;\n  border-radius: 12px;\n  overflow: hidden;\n  background: #111;\n}\n\n.bar {\n  position: absolute;\n  left: 12px;\n  bottom: 12px;\n  z-index: 2;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px;\n  border: 1px dashed rgba(255, 255, 255, 0.7);\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n}\n\n.bar > button,\n.bar > button + button {\n  margin: 0;\n  box-sizing: border-box;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: #fff;\n  color: #1c1c1e;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.bar > button.toolOn,\n.bar > button.toolOn + button,\n.bar > button + button.toolOn {\n  background: var(--primary-color, #2563eb);\n  color: #fff;\n}\n"],"sourceRoot":""}]);
+
+.strip___bS4Lx {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 72px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.strip___bS4Lx > button {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  cursor: pointer;
+}
+
+.strip___bS4Lx > button[aria-current='true'] {
+  border-color: #fff;
+}
+
+.strip___bS4Lx img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+`, "",{"version":3,"sources":["webpack://./node_modules/@linm-soft-org/linm-web-common-components/dist/components/common/LinImageView/LinImageView.module.css"],"names":[],"mappings":"AAAA;;EAEE,QAAQ;EACR,WAAW;EACX,+BAA+B;EAC/B,aAAa;EACb,sBAAsB;AACxB;;AAEA;EACE,kBAAkB;AACpB;;AAEA;EACE,eAAe;EACf,wFAAwF;EACxF,aAAa;AACf;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,cAAc;EACd,aAAa;EACb,gBAAgB;EAChB,sBAAsB;EACtB,aAAa;EACb,mBAAmB;EACnB,uBAAuB;EACvB,wBAAwB;EACxB,kBAAkB;AACpB;;AAEA;EACE,kBAAkB;EAClB,eAAe;EACf,gBAAgB;EAChB,cAAc;EACd,+BAA+B;EAC/B,kBAAkB;AACpB;;AAEA;EACE,cAAc;EACd,WAAW;EACX,YAAY;EACZ,eAAe;EACf,gBAAgB;EAChB,kBAAkB;EAClB,iBAAiB;AACnB;;AAEA;EACE,kBAAkB;EAClB,sBAAsB;EACtB,yBAAyB;EACzB,mCAAmC;EACnC,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,OAAO;EACP,YAAY;EACZ,eAAe;EACf,gBAAgB;EAChB,mBAAmB;EACnB,WAAW;EACX,eAAe;EACf,gBAAgB;EAChB,gBAAgB;EAChB,mBAAmB;EACnB,gBAAgB;EAChB,uBAAuB;AACzB;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,WAAW;EACX,UAAU;EACV,WAAW;EACX,YAAY;EACZ,SAAS;EACT,UAAU;EACV,sBAAsB;EACtB,SAAS;EACT,oBAAoB;EACpB,+BAA+B;EAC/B,WAAW;EACX,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;EACE,kBAAkB;EAClB,WAAW;EACX,YAAY;EACZ,qBAAqB;EACrB,oBAAoB;EACpB,mBAAmB;EACnB,sBAAsB;EACtB,oBAAoB;EACpB,UAAU;AACZ;;AAEA;EACE,kBAAkB;EAClB,SAAS;EACT,UAAU;EACV,UAAU;EACV,aAAa;EACb,sBAAsB;EACtB,QAAQ;EACR,4BAA4B;EAC5B,iBAAiB;EACjB,mBAAmB;EACnB,+BAA+B;EAC/B,WAAW;EACX,eAAe;EACf,iBAAiB;EACjB,oBAAoB;AACtB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,YAAY;EACZ,UAAU;EACV,WAAW;EACX,iBAAiB;EACjB,mBAAmB;EACnB,gBAAgB;EAChB,gBAAgB;AAClB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,YAAY;EACZ,UAAU;EACV,aAAa;EACb,mBAAmB;EACnB,QAAQ;EACR,YAAY;EACZ,2CAA2C;EAC3C,oBAAoB;EACpB,+BAA+B;AACjC;;AAEA;;EAEE,SAAS;EACT,sBAAsB;EACtB,WAAW;EACX,YAAY;EACZ,UAAU;EACV,SAAS;EACT,oBAAoB;EACpB,gBAAgB;EAChB,cAAc;EACd,oBAAoB;EACpB,mBAAmB;EACnB,uBAAuB;EACvB,eAAe;AACjB;;AAEA;;;EAGE,yCAAyC;EACzC,WAAW;AACb;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,YAAY;EACZ,UAAU;EACV,aAAa;EACb,QAAQ;EACR,uBAAuB;EACvB,gBAAgB;AAClB;;AAEA;EACE,cAAc;EACd,WAAW;EACX,YAAY;EACZ,SAAS;EACT,UAAU;EACV,6BAA6B;EAC7B,kBAAkB;EAClB,gBAAgB;EAChB,gBAAgB;EAChB,eAAe;AACjB;;AAEA;EACE,kBAAkB;AACpB;;AAEA;EACE,cAAc;EACd,WAAW;EACX,YAAY;EACZ,iBAAiB;AACnB","sourcesContent":[".backdrop,\n.backdropDesktop {\n  inset: 0;\n  z-index: 30;\n  background: rgba(0, 0, 0, 0.88);\n  display: flex;\n  flex-direction: column;\n}\n\n.backdrop {\n  position: absolute;\n}\n\n.backdropDesktop {\n  position: fixed;\n  /* Above shell topbar (1020), sidebar (1030–1050) and grid menus (1300). Under toasts. */\n  z-index: 1400;\n}\n\n.stage {\n  position: relative;\n  z-index: 0;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 64px 16px 132px;\n  touch-action: none;\n}\n\n.frame {\n  position: relative;\n  max-width: 100%;\n  max-height: 100%;\n  flex-shrink: 0;\n  transform-origin: center center;\n  touch-action: none;\n}\n\n.image {\n  display: block;\n  width: auto;\n  height: auto;\n  max-width: 100%;\n  max-height: 100%;\n  touch-action: none;\n  user-select: none;\n}\n\n.box {\n  position: absolute;\n  box-sizing: border-box;\n  border: 2px solid #f03c30;\n  background: rgba(240, 60, 48, 0.22);\n  pointer-events: none;\n}\n\n.boxLabel {\n  position: absolute;\n  left: 0;\n  bottom: 100%;\n  max-width: 100%;\n  padding: 1px 6px;\n  background: #f03c30;\n  color: #fff;\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.3;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.close {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  z-index: 3;\n  width: 40px;\n  height: 40px;\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  border: 0;\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.pin {\n  position: absolute;\n  width: 14px;\n  height: 14px;\n  margin: -7px 0 0 -7px;\n  border-radius: 999px;\n  background: #f03c30;\n  border: 2px solid #fff;\n  pointer-events: none;\n  z-index: 1;\n}\n\n.geo {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 3;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  max-width: calc(100% - 72px);\n  padding: 8px 10px;\n  border-radius: 10px;\n  background: rgba(0, 0, 0, 0.62);\n  color: #fff;\n  font-size: 13px;\n  line-height: 1.35;\n  pointer-events: none;\n}\n\n.map {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 64px;\n  z-index: 3;\n  height: 42%;\n  min-height: 140px;\n  border-radius: 12px;\n  overflow: hidden;\n  background: #111;\n}\n\n.bar {\n  position: absolute;\n  left: 12px;\n  bottom: 12px;\n  z-index: 3;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px;\n  border: 1px dashed rgba(255, 255, 255, 0.7);\n  border-radius: 999px;\n  background: rgba(0, 0, 0, 0.45);\n}\n\n.bar > button,\n.bar > button + button {\n  margin: 0;\n  box-sizing: border-box;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: #fff;\n  color: #1c1c1e;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n}\n\n.bar > button.toolOn,\n.bar > button.toolOn + button,\n.bar > button + button.toolOn {\n  background: var(--primary-color, #2563eb);\n  color: #fff;\n}\n\n.strip {\n  position: absolute;\n  left: 12px;\n  right: 12px;\n  bottom: 72px;\n  z-index: 3;\n  display: flex;\n  gap: 8px;\n  justify-content: center;\n  overflow-x: auto;\n}\n\n.strip > button {\n  flex: 0 0 auto;\n  width: 56px;\n  height: 42px;\n  margin: 0;\n  padding: 0;\n  border: 2px solid transparent;\n  border-radius: 4px;\n  overflow: hidden;\n  background: #111;\n  cursor: pointer;\n}\n\n.strip > button[aria-current='true'] {\n  border-color: #fff;\n}\n\n.strip img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n"],"sourceRoot":""}]);
 // Exports
 ___CSS_LOADER_EXPORT___.locals = {
 	"backdrop": `backdrop___nT6C4`,
+	"backdropDesktop": `backdropDesktop___U8VSt`,
 	"stage": `stage___cB6Do`,
 	"frame": `frame___vz48_`,
 	"image": `image___Qvpip`,
@@ -45141,7 +45264,8 @@ ___CSS_LOADER_EXPORT___.locals = {
 	"geo": `geo___zrqSq`,
 	"map": `map____j77t`,
 	"bar": `bar___bPE0D`,
-	"toolOn": `toolOn___PnENY`
+	"toolOn": `toolOn___PnENY`,
+	"strip": `strip___bS4Lx`
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -56682,6 +56806,39 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.page___QNJ1p {
   transform: scale(0.97);
 }
 
+.headerActions___jUB2F {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.exportBtn___anvex {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--ds-color-border, #BABCBE);
+  border-radius: 8px;
+  background: var(--ds-color-bg-white, #FFFFFF);
+  color: var(--ds-color-text-secondary, #4A4A4A);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.exportBtn___anvex:hover:not(:disabled) {
+  border-color: var(--ds-color-success, #0D8240);
+  color: var(--ds-color-success, #0D8240);
+}
+
+.exportBtn___anvex:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .formErrorText___pg1XV {
   padding: 10px 12px;
   border-radius: 8px;
@@ -57768,13 +57925,15 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.page___QNJ1p {
   font-weight: 500;
   color: var(--ds-color-text-secondary, #4A4A4A);
 }
-`, "",{"version":3,"sources":["webpack://./src/pages/AccountsManagementPage/AccountsManagementPage.module.css"],"names":[],"mappings":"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","sourcesContent":[".page {\n  padding: var(--ds-padding-container-desktop, 24px);\n  background-color: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n/* ── Header ─────────────────────────────────────────────────────────────────── */\n\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n  margin-bottom: 24px;\n}\n\n.title {\n  font-size: 22px;\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  margin: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.createAccountBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  border: none;\n  border-radius: 8px;\n  background: var(--ds-color-primary, #2563eb);\n  color: #fff;\n  padding: 10px 18px;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  box-shadow: 0 1px 4px rgba(37,99,235,0.18);\n  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;\n}\n\n.createAccountBtn:hover {\n  background: #1d4ed8;\n  box-shadow: 0 3px 10px rgba(37,99,235,0.28);\n}\n\n.createAccountBtn:active {\n  transform: scale(0.97);\n}\n\n.formErrorText {\n  padding: 10px 12px;\n  border-radius: 8px;\n  border: 1px solid rgba(195, 58, 0, 0.35);\n  background: var(--ds-color-error-bg, #FAEAE3);\n  color: var(--ds-color-error, #C33A00);\n  font-size: 13px;\n}\n\n.title i {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n/* Responsive */\n@media (max-width: 1024px) {\n  .page  { padding: 16px; }\n  .title { font-size: var(--ds-font-size-heading, 22px); }\n}\n\n@media (max-width: 640px) {\n  .page   { padding: 16px; }\n  .header { flex-direction: row; align-items: center; }\n  .title  { font-size: 20px; flex: 1; }\n}\n\n/* ── Table (inside TableCard body) ─────────────────────────────────────────── */\n\n.tableWrapper {\n  overflow-x: auto;\n}\n\n.table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n}\n\n.table thead th {\n  padding: 14px 16px;\n  text-align: left;\n  font-weight: 600;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-bottom: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  white-space: nowrap;\n}\n\n.table tbody tr {\n  border-bottom: 1px solid var(--ds-color-bg-subtle, #F6F6F6);\n  transition: background 0.12s;\n}\n\n.table tbody tr:last-child {\n  border-bottom: none;\n}\n\n.table tbody tr:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.table tbody td {\n  padding: 14px 16px;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  vertical-align: middle;\n}\n\n.inactiveRow {\n  opacity: 0.6;\n}\n\n.deletedRow {\n  opacity: 0.5;\n  background: repeating-linear-gradient(\n    135deg,\n    transparent,\n    transparent 8px,\n    rgba(0,0,0,0.015) 8px,\n    rgba(0,0,0,0.015) 9px\n  );\n}\n\n.actionsCol {\n  width: 100px;\n  text-align: right;\n}\n\n/* ── User cell ───────────────────────────────────────────────────────────────── */\n\n.userCell {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.avatar {\n  width: 36px;\n  height: 36px;\n  border-radius: 50%;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-weight: 700;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  flex-shrink: 0;\n}\n\n.userName {\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.userSub {\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  margin-top: 1px;\n}\n\n/* ── Badges ──────────────────────────────────────────────────────────────────── */\n\n.roleBadge {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: var(--ds-radius-full, 9999px);\n  font-size: var(--ds-font-size-small, 12px);\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.role_admin   { background: var(--ds-color-primary-bg, rgba(0,52,104,0.08)); color: var(--ds-color-purple, #7C3AED); }\n.role_manager { background: var(--ds-color-primary-bg, rgba(0,52,104,0.08)); color: var(--ds-color-primary, var(--ds-color-primary, #2563eb)); }\n.role_staff   { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n\n.statusBadge {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: var(--ds-radius-full, 9999px);\n  font-size: var(--ds-font-size-small, 12px);\n  font-weight: 600;\n}\n\n.active   { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n.inactive { background: var(--ds-color-bg-subtle, #F6F6F6); color: var(--ds-color-text-tertiary, #6D6D6D); }\n.deleted  { background: #FAEAE3; color: #C33A00; }\n\n.packageCount {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.packageCount i {\n  color: var(--ds-color-primary, #2563eb);\n  font-size: var(--ds-font-size-small, 12px);\n}\n\n/* ── Action buttons ──────────────────────────────────────────────────────────── */\n\n.actionsCell {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n}\n\n.viewBtn,\n.deactivateBtn,\n.activateBtn,\n.deleteBtn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 32px;\n  height: 32px;\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  cursor: pointer;\n  font-size: 12px;\n  transition: background 0.15s;\n}\n\n.viewBtn       { background: var(--ds-color-bg-subtle, #F6F6F6); color: var(--ds-color-text-tertiary, #6D6D6D); }\n.viewBtn:hover { background: var(--ds-color-bg-muted, #EEEEEE); }\n\n.deactivateBtn       { background: var(--ds-color-error-bg, #FAEAE3); color: var(--ds-color-error, #C33A00); }\n.deactivateBtn:hover { background: var(--ds-color-error-bg, #FAEAE3); }\n\n.activateBtn       { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n.activateBtn:hover { background: var(--ds-color-success-bg, #E5F4EA); }\n\n.deleteBtn       { background: #FEF2F2; color: #dc2626; }\n.deleteBtn:hover { background: #FEE2E2; }\n\n/* ── Delete options ─────────────────────────────────────────────────────────── */\n.deleteOptions {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.softDeleteBtn,\n.hardDeleteBtn {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 2px;\n  padding: 14px 16px;\n  border-radius: 8px;\n  border: 1.5px solid transparent;\n  cursor: pointer;\n  text-align: left;\n  transition: border-color 0.15s, background 0.15s;\n  width: 100%;\n}\n.softDeleteBtn i, .hardDeleteBtn i { font-size: 16px; margin-bottom: 4px; }\n.softDeleteBtn span, .hardDeleteBtn span { font-size: 14px; font-weight: 600; }\n.softDeleteBtn small, .hardDeleteBtn small { font-size: 12px; opacity: 0.75; }\n\n.softDeleteBtn       { background: #FFF7ED; color: #c2410c; border-color: #fed7aa; }\n.softDeleteBtn:hover { border-color: #fb923c; background: #FFEDD5; }\n.softDeleteBtn:disabled { opacity: 0.5; cursor: not-allowed; }\n\n.hardDeleteBtn       { background: #FEF2F2; color: #dc2626; border-color: #fecaca; }\n.hardDeleteBtn:hover { border-color: #f87171; background: #FEE2E2; }\n.hardDeleteBtn:disabled { opacity: 0.5; cursor: not-allowed; }\n\n.deletingIndicator {\n  margin-top: 12px;\n  color: var(--ds-color-text-secondary, #6b7280);\n  font-size: 13px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n/* ── States ──────────────────────────────────────────────────────────────────── */\n\n.emptyState {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n  color: var(--ds-color-text-placeholder, #B2B2B2);\n  font-size: 14px;\n}\n\n.emptyState i {\n  font-size: 32px;\n}\n\n/* ── Slideout ─────────────────────────────────────────────────────────────────── */\n\n.slideoutTitle {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.cancelBtn {\n  padding: 8px 20px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 500;\n  cursor: pointer;\n}\n\n.cancelBtn:hover { background: var(--ds-color-bg-muted, #EEEEEE); }\n\n/* ── Detail content ─────────────────────────────────────────────────────────── */\n\n.detailContent {\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n  padding: 4px 0;\n}\n\n.detailHeader {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 16px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-radius: var(--ds-radius-md, 4px);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n}\n\n.detailAvatar {\n  width: 52px;\n  height: 52px;\n  border-radius: 50%;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-weight: 700;\n  font-size: 20px;\n  flex-shrink: 0;\n  overflow: hidden;\n}\n\n.detailAvatarImg {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  border-radius: 50%;\n}\n\n.detailName {\n  font-size: 16px;\n  font-weight: 700;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.detailEmail {\n  font-size: 12px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  margin-top: 2px;\n}\n\n.detailMeta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-top: 8px;\n  flex-wrap: wrap;\n}\n\n.infoGrid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n  gap: 12px;\n}\n\n.infoItem {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 12px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-radius: 8px;\n}\n\n.infoLabel {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.infoValue {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.confirmedBadge {\n  color: var(--ds-color-success, #0D8240);\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n\n.unconfirmedBadge {\n  color: var(--ds-color-warning, #EB9114);\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n\n/* ── Section header ─────────────────────────────────────────────────────────── */\n\n.sectionHeader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  border-top: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  padding-top: 16px;\n}\n\n.sectionTitle {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.sectionTitle i {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.assignBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 14px;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.assignBtn:hover { background: var(--ds-color-primary, #2563eb); }\n\n/* ── No packages ─────────────────────────────────────────────────────────────── */\n\n.noPackages {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 24px;\n  color: var(--ds-color-text-placeholder, #B2B2B2);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-radius: 8px;\n  justify-content: center;\n}\n\n/* ── Package cards ───────────────────────────────────────────────────────────── */\n\n.packageList {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.packageCard {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 12px 16px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: 8px;\n  gap: 12px;\n}\n\n.packageCardLeft {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.packageCode {\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  color: var(--ds-color-primary, #2563eb);\n  text-transform: uppercase;\n}\n\n.packageName {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.packageDates {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.packageDates i {\n  margin-right: 4px;\n}\n\n.removePackageBtn {\n  width: 28px;\n  height: 28px;\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  background: var(--ds-color-error-bg, #FAEAE3);\n  color: var(--ds-color-error, #C33A00);\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: var(--ds-font-size-small, 12px);\n  flex-shrink: 0;\n  transition: background 0.12s;\n}\n\n.removePackageBtn:hover { background: var(--ds-color-error-bg, #FAEAE3); }\n\n/* ── Assign form ─────────────────────────────────────────────────────────────── */\n\n.assignForm {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-primary, #2563eb);\n  border-radius: var(--ds-radius-md, 4px);\n  padding: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.assignFormTitle {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-primary, #2563eb);\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.formRow {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\n.formGroup {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.label {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 500;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  /* display: flex; */\n  flex-direction: column;\n  gap: 2px;\n}\n\n.fieldHint {\n  font-size: 11px;\n  font-weight: 400;\n  color: var(--ds-color-text-placeholder, #B2B2B2);\n}\n\n.companyScopeList {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  max-height: 180px;\n  overflow-y: auto;\n  padding: 8px;\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: var(--ds-radius-md, 4px);\n}\n\n.companyScopeItem {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  cursor: pointer;\n}\n\n.requireChangeRow {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  margin-top: 4px;\n  font-size: 14px;\n  font-weight: 500;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  cursor: pointer;\n}\n\n.requireChangeRow input {\n  margin-top: 2px;\n  width: 16px;\n  height: 16px;\n  accent-color: var(--ds-color-primary, #2563eb);\n  cursor: pointer;\n  flex-shrink: 0;\n}\n\n.fieldError {\n  font-size: 12px;\n  color: var(--ds-color-error, #C33A00);\n}\n\n.passwordActions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.passwordActions .requireChangeRow {\n  margin-top: 0;\n  align-items: center;\n}\n\n.passwordActions .requireChangeRow input {\n  margin-top: 0;\n}\n\n.passwordActionBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 10px;\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  background: var(--ds-color-bg-white, #FFFFFF);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  cursor: pointer;\n}\n\n.passwordActionBtn:hover:not(:disabled) {\n  border-color: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.passwordActionBtn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n.required { color: var(--ds-color-error, #C33A00); }\n.hint     { font-weight: 400; color: var(--ds-color-text-placeholder, #B2B2B2); }\n\n.input,\n.select {\n  padding: 8px 12px;\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-heading, #1A1A1A);\n  background: var(--ds-color-bg-white, #FFFFFF);\n  transition: border-color 0.15s;\n}\n\n.input:focus,\n.select:focus {\n  outline: none;\n  border-color: var(--ds-color-primary, #2563eb);\n  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);\n}\n\n.assignFormActions {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  padding-top: 4px;\n}\n\n.cancelSmallBtn {\n  padding: 6px 14px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n}\n\n.cancelSmallBtn:hover { background: var(--ds-color-bg-muted, #EEEEEE); }\n\n.confirmAssignBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 14px;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.confirmAssignBtn:hover:not(:disabled) { background: var(--ds-color-primary, var(--ds-color-primary, #2563eb)); }\n.confirmAssignBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n/* ── Confirm dialog ──────────────────────────────────────────────────────────── */\n\n.confirmBody {\n  text-align: center;\n  padding: 24px 16px;\n}\n\n.confirmIcon {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 22px;\n  margin: 0 auto 16px;\n}\n\n.dangerIcon  { background: var(--ds-color-error-bg, #FAEAE3); color: var(--ds-color-error, #C33A00); }\n.successIcon { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n\n.confirmTitle {\n  font-size: 16px;\n  font-weight: 700;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  margin: 0 0 8px;\n}\n\n.confirmText {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  margin: 0;\n  line-height: 1.6;\n}\n\n.deactivateConfirmBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 20px;\n  background: var(--ds-color-error, #C33A00);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.deactivateConfirmBtn:hover:not(:disabled) { background: var(--ds-color-error, var(--ds-color-error, #C33A00)); }\n.deactivateConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n.activateConfirmBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 20px;\n  background: var(--ds-color-success, #0D8240);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.activateConfirmBtn:hover:not(:disabled) { background: var(--ds-color-success, var(--ds-color-success, #0D8240)); }\n.activateConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n/* ── Responsive ──────────────────────────────────────────────────────────────── */\n\n@media (max-width: 640px) {\n  .page {\n    padding: 16px;\n  }\n\n  .filters {\n    flex-direction: column;\n    align-items: stretch;\n  }\n\n  .searchWrapper {\n    max-width: 100%;\n  }\n\n  .formRow {\n    grid-template-columns: 1fr;\n  }\n\n  .infoGrid {\n    grid-template-columns: 1fr;\n  }\n\n  .table thead th:nth-child(2),\n  .table tbody td:nth-child(2) {\n    display: none;\n  }\n}\n\n/* ── Reset Password Button (in table actions) ────────────────────────────────── */\n\n.resetPwdBtn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 32px;\n  height: 32px;\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  cursor: pointer;\n  font-size: 12px;\n  transition: background 0.15s;\n  background: var(--ds-color-warning-bg, #FDF3E2);\n  color: var(--ds-color-warning, #EB9114);\n}\n\n.resetPwdBtn:hover { background: var(--ds-color-warning-bg, #FDF3E2); }\n\n/* ── Reset Password Action Button (in detail slideout) ────────────────────────── */\n\n.resetPwdActionBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 14px;\n  background: var(--ds-color-warning-bg, #FDF3E2);\n  color: var(--ds-color-warning, #EB9114);\n  border: 1px solid var(--ds-color-warning-bg, #FDF3E2);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s, border-color 0.15s;\n}\n\n.resetPwdActionBtn:hover { background: var(--ds-color-warning-bg, #FDF3E2); border-color: var(--ds-color-warning, #EB9114); }\n\n/* ── Reset Password Confirm Button ─────────────────────────────────────────── */\n\n.resetPwdConfirmBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 20px;\n  background: var(--ds-color-warning, #EB9114);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.resetPwdConfirmBtn:hover:not(:disabled) { background: var(--ds-color-warning, var(--ds-color-warning, #EB9114)); }\n.resetPwdConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n/* ── Warning Icon ──────────────────────────────────────────────────────────── */\n\n.warningIcon { background: var(--ds-color-warning-bg, #FDF3E2); color: var(--ds-color-warning, #EB9114); }\n\n/* ── Security Info Section ────────────────────────────────────────────────── */\n\n.securityInfo {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: 8px;\n  padding: 12px 16px;\n}\n\n.securityItem {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.securityItem i {\n  color: var(--ds-color-primary, #2563eb);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n}\n\n/* ── Password Rules Box ──────────────────────────────────────────────────── */\n\n.passwordRulesBox {\n  text-align: left;\n  margin-top: 20px;\n  background: var(--ds-color-info-bg, #E0EBF5);\n  border: 1px solid var(--ds-color-info-bg, #E0EBF5);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n\n.passwordRulesTitle {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-info, #005BA8);\n  margin-bottom: 8px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.passwordRulesTitle i {\n  color: var(--ds-color-info, #005BA8);\n}\n\n.passwordRulesList {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.passwordRulesList li {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-heading, #1A1A1A);\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.passwordRulesList li i {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-success, #0D8240);\n}\n\n/* ── Temp Password Display ───────────────────────────────────────────────── */\n\n.tempPasswordBox {\n  margin-top: 20px;\n  background: var(--ds-color-success-bg, #E5F4EA);\n  border: 1px solid var(--ds-color-success-bg, #E5F4EA);\n  border-radius: var(--ds-radius-md, 4px);\n  padding: 16px;\n  text-align: left;\n}\n\n.tempPasswordLabel {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-success, #0D8240);\n  margin-bottom: 8px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.tempPasswordValue {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  justify-content: space-between;\n}\n\n.tempPasswordCode {\n  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;\n  font-size: 20px;\n  font-weight: 700;\n  color: var(--ds-color-success, #0D8240);\n  letter-spacing: 0.08em;\n  background: var(--ds-color-success-bg, #E5F4EA);\n  padding: 8px 14px;\n  border-radius: var(--ds-radius-md, 4px);\n  flex: 1;\n  text-align: center;\n  user-select: all;\n}\n\n.copyBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  background: var(--ds-color-success, #0D8240);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n  flex-shrink: 0;\n}\n\n.copyBtn:hover { background: var(--ds-color-success, #0D8240); }\n\n.copyBtn.copied {\n  background: var(--ds-color-success, #0D8240);\n}\n\n/* ── Temp Password Warning ───────────────────────────────────────────────── */\n\n.tempPasswordWarning {\n  margin-top: 14px;\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  background: var(--ds-color-warning-bg, #FDF3E2);\n  border: 1px solid var(--ds-color-warning-bg, #FDF3E2);\n  border-radius: 8px;\n  padding: 12px 14px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-warning, #EB9114);\n  line-height: 1.5;\n  text-align: left;\n}\n\n.tempPasswordWarning i {\n  color: var(--ds-color-warning, #EB9114);\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n/* ── Edit user info ───────────────────────────────────────────────────────── */\n\n.editInfoBtn {\n  flex-shrink: 0;\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.15s, border-color 0.15s;\n}\n.editInfoBtn:hover {\n  background: var(--ds-color-primary-bg, rgba(0,52,104,0.08));\n  border-color: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.saveEditBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 18px;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n.saveEditBtn:hover:not(:disabled) { background: var(--ds-color-primary, var(--ds-color-primary, #2563eb)); }\n.saveEditBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n.editFormWrapper {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.editReadonlySection {\n  margin-top: 8px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: 8px;\n  padding: 12px 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.editReadonlyItem {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n.editReadonlyItem span:last-child {\n  font-weight: 500;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n}\n"],"sourceRoot":""}]);
+`, "",{"version":3,"sources":["webpack://./src/pages/AccountsManagementPage/AccountsManagementPage.module.css"],"names":[],"mappings":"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","sourcesContent":[".page {\n  padding: var(--ds-padding-container-desktop, 24px);\n  background-color: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n/* ── Header ─────────────────────────────────────────────────────────────────── */\n\n.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n  margin-bottom: 24px;\n}\n\n.title {\n  font-size: 22px;\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  margin: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.createAccountBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  border: none;\n  border-radius: 8px;\n  background: var(--ds-color-primary, #2563eb);\n  color: #fff;\n  padding: 10px 18px;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  box-shadow: 0 1px 4px rgba(37,99,235,0.18);\n  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;\n}\n\n.createAccountBtn:hover {\n  background: #1d4ed8;\n  box-shadow: 0 3px 10px rgba(37,99,235,0.28);\n}\n\n.createAccountBtn:active {\n  transform: scale(0.97);\n}\n\n.headerActions {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n}\n\n.exportBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 9px 16px;\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  border-radius: 8px;\n  background: var(--ds-color-bg-white, #FFFFFF);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  font-size: 14px;\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.15s, border-color 0.15s, color 0.15s;\n}\n\n.exportBtn:hover:not(:disabled) {\n  border-color: var(--ds-color-success, #0D8240);\n  color: var(--ds-color-success, #0D8240);\n}\n\n.exportBtn:disabled {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n\n.formErrorText {\n  padding: 10px 12px;\n  border-radius: 8px;\n  border: 1px solid rgba(195, 58, 0, 0.35);\n  background: var(--ds-color-error-bg, #FAEAE3);\n  color: var(--ds-color-error, #C33A00);\n  font-size: 13px;\n}\n\n.title i {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n/* Responsive */\n@media (max-width: 1024px) {\n  .page  { padding: 16px; }\n  .title { font-size: var(--ds-font-size-heading, 22px); }\n}\n\n@media (max-width: 640px) {\n  .page   { padding: 16px; }\n  .header { flex-direction: row; align-items: center; }\n  .title  { font-size: 20px; flex: 1; }\n}\n\n/* ── Table (inside TableCard body) ─────────────────────────────────────────── */\n\n.tableWrapper {\n  overflow-x: auto;\n}\n\n.table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n}\n\n.table thead th {\n  padding: 14px 16px;\n  text-align: left;\n  font-weight: 600;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-bottom: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  white-space: nowrap;\n}\n\n.table tbody tr {\n  border-bottom: 1px solid var(--ds-color-bg-subtle, #F6F6F6);\n  transition: background 0.12s;\n}\n\n.table tbody tr:last-child {\n  border-bottom: none;\n}\n\n.table tbody tr:hover {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n}\n\n.table tbody td {\n  padding: 14px 16px;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  vertical-align: middle;\n}\n\n.inactiveRow {\n  opacity: 0.6;\n}\n\n.deletedRow {\n  opacity: 0.5;\n  background: repeating-linear-gradient(\n    135deg,\n    transparent,\n    transparent 8px,\n    rgba(0,0,0,0.015) 8px,\n    rgba(0,0,0,0.015) 9px\n  );\n}\n\n.actionsCol {\n  width: 100px;\n  text-align: right;\n}\n\n/* ── User cell ───────────────────────────────────────────────────────────────── */\n\n.userCell {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.avatar {\n  width: 36px;\n  height: 36px;\n  border-radius: 50%;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-weight: 700;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  flex-shrink: 0;\n}\n\n.userName {\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.userSub {\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  margin-top: 1px;\n}\n\n/* ── Badges ──────────────────────────────────────────────────────────────────── */\n\n.roleBadge {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: var(--ds-radius-full, 9999px);\n  font-size: var(--ds-font-size-small, 12px);\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.role_admin   { background: var(--ds-color-primary-bg, rgba(0,52,104,0.08)); color: var(--ds-color-purple, #7C3AED); }\n.role_manager { background: var(--ds-color-primary-bg, rgba(0,52,104,0.08)); color: var(--ds-color-primary, var(--ds-color-primary, #2563eb)); }\n.role_staff   { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n\n.statusBadge {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: var(--ds-radius-full, 9999px);\n  font-size: var(--ds-font-size-small, 12px);\n  font-weight: 600;\n}\n\n.active   { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n.inactive { background: var(--ds-color-bg-subtle, #F6F6F6); color: var(--ds-color-text-tertiary, #6D6D6D); }\n.deleted  { background: #FAEAE3; color: #C33A00; }\n\n.packageCount {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.packageCount i {\n  color: var(--ds-color-primary, #2563eb);\n  font-size: var(--ds-font-size-small, 12px);\n}\n\n/* ── Action buttons ──────────────────────────────────────────────────────────── */\n\n.actionsCell {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n}\n\n.viewBtn,\n.deactivateBtn,\n.activateBtn,\n.deleteBtn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 32px;\n  height: 32px;\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  cursor: pointer;\n  font-size: 12px;\n  transition: background 0.15s;\n}\n\n.viewBtn       { background: var(--ds-color-bg-subtle, #F6F6F6); color: var(--ds-color-text-tertiary, #6D6D6D); }\n.viewBtn:hover { background: var(--ds-color-bg-muted, #EEEEEE); }\n\n.deactivateBtn       { background: var(--ds-color-error-bg, #FAEAE3); color: var(--ds-color-error, #C33A00); }\n.deactivateBtn:hover { background: var(--ds-color-error-bg, #FAEAE3); }\n\n.activateBtn       { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n.activateBtn:hover { background: var(--ds-color-success-bg, #E5F4EA); }\n\n.deleteBtn       { background: #FEF2F2; color: #dc2626; }\n.deleteBtn:hover { background: #FEE2E2; }\n\n/* ── Delete options ─────────────────────────────────────────────────────────── */\n.deleteOptions {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.softDeleteBtn,\n.hardDeleteBtn {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 2px;\n  padding: 14px 16px;\n  border-radius: 8px;\n  border: 1.5px solid transparent;\n  cursor: pointer;\n  text-align: left;\n  transition: border-color 0.15s, background 0.15s;\n  width: 100%;\n}\n.softDeleteBtn i, .hardDeleteBtn i { font-size: 16px; margin-bottom: 4px; }\n.softDeleteBtn span, .hardDeleteBtn span { font-size: 14px; font-weight: 600; }\n.softDeleteBtn small, .hardDeleteBtn small { font-size: 12px; opacity: 0.75; }\n\n.softDeleteBtn       { background: #FFF7ED; color: #c2410c; border-color: #fed7aa; }\n.softDeleteBtn:hover { border-color: #fb923c; background: #FFEDD5; }\n.softDeleteBtn:disabled { opacity: 0.5; cursor: not-allowed; }\n\n.hardDeleteBtn       { background: #FEF2F2; color: #dc2626; border-color: #fecaca; }\n.hardDeleteBtn:hover { border-color: #f87171; background: #FEE2E2; }\n.hardDeleteBtn:disabled { opacity: 0.5; cursor: not-allowed; }\n\n.deletingIndicator {\n  margin-top: 12px;\n  color: var(--ds-color-text-secondary, #6b7280);\n  font-size: 13px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n/* ── States ──────────────────────────────────────────────────────────────────── */\n\n.emptyState {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n  color: var(--ds-color-text-placeholder, #B2B2B2);\n  font-size: 14px;\n}\n\n.emptyState i {\n  font-size: 32px;\n}\n\n/* ── Slideout ─────────────────────────────────────────────────────────────────── */\n\n.slideoutTitle {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.cancelBtn {\n  padding: 8px 20px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 500;\n  cursor: pointer;\n}\n\n.cancelBtn:hover { background: var(--ds-color-bg-muted, #EEEEEE); }\n\n/* ── Detail content ─────────────────────────────────────────────────────────── */\n\n.detailContent {\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n  padding: 4px 0;\n}\n\n.detailHeader {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 16px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-radius: var(--ds-radius-md, 4px);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n}\n\n.detailAvatar {\n  width: 52px;\n  height: 52px;\n  border-radius: 50%;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-weight: 700;\n  font-size: 20px;\n  flex-shrink: 0;\n  overflow: hidden;\n}\n\n.detailAvatarImg {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  border-radius: 50%;\n}\n\n.detailName {\n  font-size: 16px;\n  font-weight: 700;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.detailEmail {\n  font-size: 12px;\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  margin-top: 2px;\n}\n\n.detailMeta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-top: 8px;\n  flex-wrap: wrap;\n}\n\n.infoGrid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n  gap: 12px;\n}\n\n.infoItem {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 12px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-radius: 8px;\n}\n\n.infoLabel {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.infoValue {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.confirmedBadge {\n  color: var(--ds-color-success, #0D8240);\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n\n.unconfirmedBadge {\n  color: var(--ds-color-warning, #EB9114);\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n\n/* ── Section header ─────────────────────────────────────────────────────────── */\n\n.sectionHeader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  border-top: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  padding-top: 16px;\n}\n\n.sectionTitle {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.sectionTitle i {\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.assignBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 14px;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.assignBtn:hover { background: var(--ds-color-primary, #2563eb); }\n\n/* ── No packages ─────────────────────────────────────────────────────────────── */\n\n.noPackages {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 24px;\n  color: var(--ds-color-text-placeholder, #B2B2B2);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border-radius: 8px;\n  justify-content: center;\n}\n\n/* ── Package cards ───────────────────────────────────────────────────────────── */\n\n.packageList {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.packageCard {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 12px 16px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: 8px;\n  gap: 12px;\n}\n\n.packageCardLeft {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.packageCode {\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  color: var(--ds-color-primary, #2563eb);\n  text-transform: uppercase;\n}\n\n.packageName {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-text-heading, #1A1A1A);\n}\n\n.packageDates {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: var(--ds-font-size-small, 12px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.packageDates i {\n  margin-right: 4px;\n}\n\n.removePackageBtn {\n  width: 28px;\n  height: 28px;\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  background: var(--ds-color-error-bg, #FAEAE3);\n  color: var(--ds-color-error, #C33A00);\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: var(--ds-font-size-small, 12px);\n  flex-shrink: 0;\n  transition: background 0.12s;\n}\n\n.removePackageBtn:hover { background: var(--ds-color-error-bg, #FAEAE3); }\n\n/* ── Assign form ─────────────────────────────────────────────────────────────── */\n\n.assignForm {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-primary, #2563eb);\n  border-radius: var(--ds-radius-md, 4px);\n  padding: 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.assignFormTitle {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-primary, #2563eb);\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.formRow {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\n.formGroup {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.label {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 500;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  /* display: flex; */\n  flex-direction: column;\n  gap: 2px;\n}\n\n.fieldHint {\n  font-size: 11px;\n  font-weight: 400;\n  color: var(--ds-color-text-placeholder, #B2B2B2);\n}\n\n.companyScopeList {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  max-height: 180px;\n  overflow-y: auto;\n  padding: 8px;\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: var(--ds-radius-md, 4px);\n}\n\n.companyScopeItem {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  cursor: pointer;\n}\n\n.requireChangeRow {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  margin-top: 4px;\n  font-size: 14px;\n  font-weight: 500;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  cursor: pointer;\n}\n\n.requireChangeRow input {\n  margin-top: 2px;\n  width: 16px;\n  height: 16px;\n  accent-color: var(--ds-color-primary, #2563eb);\n  cursor: pointer;\n  flex-shrink: 0;\n}\n\n.fieldError {\n  font-size: 12px;\n  color: var(--ds-color-error, #C33A00);\n}\n\n.passwordActions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.passwordActions .requireChangeRow {\n  margin-top: 0;\n  align-items: center;\n}\n\n.passwordActions .requireChangeRow input {\n  margin-top: 0;\n}\n\n.passwordActionBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 10px;\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  background: var(--ds-color-bg-white, #FFFFFF);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  cursor: pointer;\n}\n\n.passwordActionBtn:hover:not(:disabled) {\n  border-color: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.passwordActionBtn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n.required { color: var(--ds-color-error, #C33A00); }\n.hint     { font-weight: 400; color: var(--ds-color-text-placeholder, #B2B2B2); }\n\n.input,\n.select {\n  padding: 8px 12px;\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-heading, #1A1A1A);\n  background: var(--ds-color-bg-white, #FFFFFF);\n  transition: border-color 0.15s;\n}\n\n.input:focus,\n.select:focus {\n  outline: none;\n  border-color: var(--ds-color-primary, #2563eb);\n  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);\n}\n\n.assignFormActions {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  padding-top: 4px;\n}\n\n.cancelSmallBtn {\n  padding: 6px 14px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n}\n\n.cancelSmallBtn:hover { background: var(--ds-color-bg-muted, #EEEEEE); }\n\n.confirmAssignBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 14px;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.confirmAssignBtn:hover:not(:disabled) { background: var(--ds-color-primary, var(--ds-color-primary, #2563eb)); }\n.confirmAssignBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n/* ── Confirm dialog ──────────────────────────────────────────────────────────── */\n\n.confirmBody {\n  text-align: center;\n  padding: 24px 16px;\n}\n\n.confirmIcon {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 22px;\n  margin: 0 auto 16px;\n}\n\n.dangerIcon  { background: var(--ds-color-error-bg, #FAEAE3); color: var(--ds-color-error, #C33A00); }\n.successIcon { background: var(--ds-color-success-bg, #E5F4EA); color: var(--ds-color-success, #0D8240); }\n\n.confirmTitle {\n  font-size: 16px;\n  font-weight: 700;\n  color: var(--ds-color-text-heading, #1A1A1A);\n  margin: 0 0 8px;\n}\n\n.confirmText {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n  margin: 0;\n  line-height: 1.6;\n}\n\n.deactivateConfirmBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 20px;\n  background: var(--ds-color-error, #C33A00);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.deactivateConfirmBtn:hover:not(:disabled) { background: var(--ds-color-error, var(--ds-color-error, #C33A00)); }\n.deactivateConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n.activateConfirmBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 20px;\n  background: var(--ds-color-success, #0D8240);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.activateConfirmBtn:hover:not(:disabled) { background: var(--ds-color-success, var(--ds-color-success, #0D8240)); }\n.activateConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n/* ── Responsive ──────────────────────────────────────────────────────────────── */\n\n@media (max-width: 640px) {\n  .page {\n    padding: 16px;\n  }\n\n  .filters {\n    flex-direction: column;\n    align-items: stretch;\n  }\n\n  .searchWrapper {\n    max-width: 100%;\n  }\n\n  .formRow {\n    grid-template-columns: 1fr;\n  }\n\n  .infoGrid {\n    grid-template-columns: 1fr;\n  }\n\n  .table thead th:nth-child(2),\n  .table tbody td:nth-child(2) {\n    display: none;\n  }\n}\n\n/* ── Reset Password Button (in table actions) ────────────────────────────────── */\n\n.resetPwdBtn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 32px;\n  height: 32px;\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  cursor: pointer;\n  font-size: 12px;\n  transition: background 0.15s;\n  background: var(--ds-color-warning-bg, #FDF3E2);\n  color: var(--ds-color-warning, #EB9114);\n}\n\n.resetPwdBtn:hover { background: var(--ds-color-warning-bg, #FDF3E2); }\n\n/* ── Reset Password Action Button (in detail slideout) ────────────────────────── */\n\n.resetPwdActionBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 14px;\n  background: var(--ds-color-warning-bg, #FDF3E2);\n  color: var(--ds-color-warning, #EB9114);\n  border: 1px solid var(--ds-color-warning-bg, #FDF3E2);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s, border-color 0.15s;\n}\n\n.resetPwdActionBtn:hover { background: var(--ds-color-warning-bg, #FDF3E2); border-color: var(--ds-color-warning, #EB9114); }\n\n/* ── Reset Password Confirm Button ─────────────────────────────────────────── */\n\n.resetPwdConfirmBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 20px;\n  background: var(--ds-color-warning, #EB9114);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.resetPwdConfirmBtn:hover:not(:disabled) { background: var(--ds-color-warning, var(--ds-color-warning, #EB9114)); }\n.resetPwdConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n/* ── Warning Icon ──────────────────────────────────────────────────────────── */\n\n.warningIcon { background: var(--ds-color-warning-bg, #FDF3E2); color: var(--ds-color-warning, #EB9114); }\n\n/* ── Security Info Section ────────────────────────────────────────────────── */\n\n.securityInfo {\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: 8px;\n  padding: 12px 16px;\n}\n\n.securityItem {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n\n.securityItem i {\n  color: var(--ds-color-primary, #2563eb);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n}\n\n/* ── Password Rules Box ──────────────────────────────────────────────────── */\n\n.passwordRulesBox {\n  text-align: left;\n  margin-top: 20px;\n  background: var(--ds-color-info-bg, #E0EBF5);\n  border: 1px solid var(--ds-color-info-bg, #E0EBF5);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n\n.passwordRulesTitle {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-info, #005BA8);\n  margin-bottom: 8px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.passwordRulesTitle i {\n  color: var(--ds-color-info, #005BA8);\n}\n\n.passwordRulesList {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.passwordRulesList li {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-heading, #1A1A1A);\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.passwordRulesList li i {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-success, #0D8240);\n}\n\n/* ── Temp Password Display ───────────────────────────────────────────────── */\n\n.tempPasswordBox {\n  margin-top: 20px;\n  background: var(--ds-color-success-bg, #E5F4EA);\n  border: 1px solid var(--ds-color-success-bg, #E5F4EA);\n  border-radius: var(--ds-radius-md, 4px);\n  padding: 16px;\n  text-align: left;\n}\n\n.tempPasswordLabel {\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 600;\n  color: var(--ds-color-success, #0D8240);\n  margin-bottom: 8px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.tempPasswordValue {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  justify-content: space-between;\n}\n\n.tempPasswordCode {\n  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;\n  font-size: 20px;\n  font-weight: 700;\n  color: var(--ds-color-success, #0D8240);\n  letter-spacing: 0.08em;\n  background: var(--ds-color-success-bg, #E5F4EA);\n  padding: 8px 14px;\n  border-radius: var(--ds-radius-md, 4px);\n  flex: 1;\n  text-align: center;\n  user-select: all;\n}\n\n.copyBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  background: var(--ds-color-success, #0D8240);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.15s;\n  flex-shrink: 0;\n}\n\n.copyBtn:hover { background: var(--ds-color-success, #0D8240); }\n\n.copyBtn.copied {\n  background: var(--ds-color-success, #0D8240);\n}\n\n/* ── Temp Password Warning ───────────────────────────────────────────────── */\n\n.tempPasswordWarning {\n  margin-top: 14px;\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  background: var(--ds-color-warning-bg, #FDF3E2);\n  border: 1px solid var(--ds-color-warning-bg, #FDF3E2);\n  border-radius: 8px;\n  padding: 12px 14px;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-warning, #EB9114);\n  line-height: 1.5;\n  text-align: left;\n}\n\n.tempPasswordWarning i {\n  color: var(--ds-color-warning, #EB9114);\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n/* ── Edit user info ───────────────────────────────────────────────────────── */\n\n.editInfoBtn {\n  flex-shrink: 0;\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 12px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  color: var(--ds-color-text-secondary, #4A4A4A);\n  border: 1px solid var(--ds-color-border, #BABCBE);\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.15s, border-color 0.15s;\n}\n.editInfoBtn:hover {\n  background: var(--ds-color-primary-bg, rgba(0,52,104,0.08));\n  border-color: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-primary, #2563eb);\n}\n\n.saveEditBtn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 18px;\n  background: var(--ds-color-primary, #2563eb);\n  color: var(--ds-color-bg-white, #FFFFFF);\n  border: none;\n  border-radius: var(--ds-radius-md, 4px);\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  font-weight: 500;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n.saveEditBtn:hover:not(:disabled) { background: var(--ds-color-primary, var(--ds-color-primary, #2563eb)); }\n.saveEditBtn:disabled { opacity: 0.6; cursor: not-allowed; }\n\n.editFormWrapper {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.editReadonlySection {\n  margin-top: 8px;\n  background: var(--ds-color-bg-subtle, #F6F6F6);\n  border: 1px solid var(--ds-color-bg-muted, #EEEEEE);\n  border-radius: 8px;\n  padding: 12px 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.editReadonlyItem {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-size: var(--ds-font-size-input-desktop, 14px);\n  color: var(--ds-color-text-tertiary, #6D6D6D);\n}\n.editReadonlyItem span:last-child {\n  font-weight: 500;\n  color: var(--ds-color-text-secondary, #4A4A4A);\n}\n"],"sourceRoot":""}]);
 // Exports
 ___CSS_LOADER_EXPORT___.locals = {
 	"page": `page___QNJ1p`,
 	"header": `header___fZO_N`,
 	"title": `title___aoDXw`,
 	"createAccountBtn": `createAccountBtn___uaZCx`,
+	"headerActions": `headerActions___jUB2F`,
+	"exportBtn": `exportBtn___anvex`,
 	"formErrorText": `formErrorText___pg1XV`,
 	"tableWrapper": `tableWrapper___mZfQx`,
 	"table": `table___dVgDd`,
@@ -75410,6 +75569,17 @@ var AdminHomePage = function AdminHomePage() {
 /* harmony default export */ const AdminHomePage_AdminHomePage = (AdminHomePage);
 ;// ./src/pages/AdminHomePage/index.tsx
 
+;// ./node_modules/@babel/runtime/helpers/esm/extends.js
+function extends_extends() {
+  return extends_extends = Object.assign ? Object.assign.bind() : function (n) {
+    for (var e = 1; e < arguments.length; e++) {
+      var t = arguments[e];
+      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+    }
+    return n;
+  }, extends_extends.apply(null, arguments);
+}
+
 ;// ./node_modules/@babel/runtime/helpers/esm/typeof.js
 function _typeof(o) {
   "@babel/helpers - typeof";
@@ -75468,6 +75638,19 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 
 // ─── Accounts ────────────────────────────────────────────────────────────────
 
+/** Query string shared by list + export (`?…` or empty). */
+function buildAccountsQuery(params) {
+  var qs = new URLSearchParams();
+  if (params.search) qs.set('search', params.search);
+  if (params.status) qs.set('status', params.status);
+  if (params.role) qs.set('role', params.role);
+  if (params.companyCode) qs.set('companyCode', params.companyCode);
+  if (params.showDeleted) qs.set('showDeleted', 'true');
+  if (params.showPlatformAdmin) qs.set('showPlatformAdmin', 'true');
+  if (params.page !== undefined) qs.set('page', String(params.page));
+  if (params.pageSize !== undefined) qs.set('pageSize', String(params.pageSize));
+  return qs.toString() ? "?".concat(qs) : '';
+}
 var adminEndpoint = {
   // ── Accounts ──────────────────────────────────────────────────────────────
 
@@ -75535,7 +75718,6 @@ var adminEndpoint = {
     var _getAccounts = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee() {
       var _data$items;
       var params,
-        qs,
         query,
         res,
         data,
@@ -75544,15 +75726,7 @@ var adminEndpoint = {
         while (1) switch (_context.prev = _context.next) {
           case 0:
             params = _args.length > 0 && _args[0] !== undefined ? _args[0] : {};
-            qs = new URLSearchParams();
-            if (params.search) qs.set('search', params.search);
-            if (params.status) qs.set('status', params.status);
-            if (params.role) qs.set('role', params.role);
-            if (params.companyCode) qs.set('companyCode', params.companyCode);
-            if (params.showDeleted) qs.set('showDeleted', 'true');
-            if (params.page !== undefined) qs.set('page', String(params.page));
-            if (params.pageSize !== undefined) qs.set('pageSize', String(params.pageSize));
-            query = qs.toString() ? "?".concat(qs) : '';
+            query = buildAccountsQuery(params);
             _context.next = 1;
             return dist/* apiClient */.uE4.get("/admin/accounts".concat(query));
           case 1:
@@ -75572,19 +75746,43 @@ var adminEndpoint = {
     }
     return getAccounts;
   }(),
-  /** POST /admin/accounts */
-  createAccount: function () {
-    var _createAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee2(req) {
+  /**
+   * GET /admin/accounts/export — xlsx with the same filters as the list.
+   * With `page` + `pageSize` the server exports that page only; without them, every matching row.
+   */
+  exportAccounts: function () {
+    var _exportAccounts = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee2() {
+      var params,
+        _args2 = arguments;
       return regenerator_default().wrap(function (_context2) {
         while (1) switch (_context2.prev = _context2.next) {
           case 0:
-            _context2.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/accounts', req);
+            params = _args2.length > 0 && _args2[0] !== undefined ? _args2[0] : {};
+            return _context2.abrupt("return", dist/* apiClient */.uE4.getBlob("/admin/accounts/export".concat(buildAccountsQuery(params))));
           case 1:
           case "end":
             return _context2.stop();
         }
       }, _callee2);
+    }));
+    function exportAccounts() {
+      return _exportAccounts.apply(this, arguments);
+    }
+    return exportAccounts;
+  }(),
+  /** POST /admin/accounts */
+  createAccount: function () {
+    var _createAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee3(req) {
+      return regenerator_default().wrap(function (_context3) {
+        while (1) switch (_context3.prev = _context3.next) {
+          case 0:
+            _context3.next = 1;
+            return dist/* apiClient */.uE4.post('/admin/accounts', req);
+          case 1:
+          case "end":
+            return _context3.stop();
+        }
+      }, _callee3);
     }));
     function createAccount(_x) {
       return _createAccount.apply(this, arguments);
@@ -75593,21 +75791,21 @@ var adminEndpoint = {
   }(),
   /** GET /admin/accounts/stats */
   getAccountStats: function () {
-    var _getAccountStats = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee3() {
+    var _getAccountStats = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee4() {
       var res;
-      return regenerator_default().wrap(function (_context3) {
-        while (1) switch (_context3.prev = _context3.next) {
+      return regenerator_default().wrap(function (_context4) {
+        while (1) switch (_context4.prev = _context4.next) {
           case 0:
-            _context3.next = 1;
+            _context4.next = 1;
             return dist/* apiClient */.uE4.get('/admin/accounts/stats');
           case 1:
-            res = _context3.sent;
-            return _context3.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+            res = _context4.sent;
+            return _context4.abrupt("return", (0,dist/* unwrap */.oAg)(res));
           case 2:
           case "end":
-            return _context3.stop();
+            return _context4.stop();
         }
-      }, _callee3);
+      }, _callee4);
     }));
     function getAccountStats() {
       return _getAccountStats.apply(this, arguments);
@@ -75616,21 +75814,21 @@ var adminEndpoint = {
   }(),
   /** GET /admin/accounts/{id} */
   getAccountDetail: function () {
-    var _getAccountDetail = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee4(id) {
+    var _getAccountDetail = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee5(id) {
       var res;
-      return regenerator_default().wrap(function (_context4) {
-        while (1) switch (_context4.prev = _context4.next) {
+      return regenerator_default().wrap(function (_context5) {
+        while (1) switch (_context5.prev = _context5.next) {
           case 0:
-            _context4.next = 1;
+            _context5.next = 1;
             return dist/* apiClient */.uE4.get("/admin/accounts/".concat(id));
           case 1:
-            res = _context4.sent;
-            return _context4.abrupt("return", adminEndpoint._normalizeAccountDetail((0,dist/* unwrap */.oAg)(res)));
+            res = _context5.sent;
+            return _context5.abrupt("return", adminEndpoint._normalizeAccountDetail((0,dist/* unwrap */.oAg)(res)));
           case 2:
           case "end":
-            return _context4.stop();
+            return _context5.stop();
         }
-      }, _callee4);
+      }, _callee5);
     }));
     function getAccountDetail(_x2) {
       return _getAccountDetail.apply(this, arguments);
@@ -75639,36 +75837,13 @@ var adminEndpoint = {
   }(),
   /** GET /admin/accounts/{id}/packages */
   getAccountPackages: function () {
-    var _getAccountPackages = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee5(id) {
-      var res;
-      return regenerator_default().wrap(function (_context5) {
-        while (1) switch (_context5.prev = _context5.next) {
-          case 0:
-            _context5.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/accounts/".concat(id, "/packages"));
-          case 1:
-            res = _context5.sent;
-            return _context5.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context5.stop();
-        }
-      }, _callee5);
-    }));
-    function getAccountPackages(_x3) {
-      return _getAccountPackages.apply(this, arguments);
-    }
-    return getAccountPackages;
-  }(),
-  /** POST /admin/accounts/{id}/packages */
-  assignPackageToAccount: function () {
-    var _assignPackageToAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee6(userId, req) {
+    var _getAccountPackages = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee6(id) {
       var res;
       return regenerator_default().wrap(function (_context6) {
         while (1) switch (_context6.prev = _context6.next) {
           case 0:
             _context6.next = 1;
-            return dist/* apiClient */.uE4.post("/admin/accounts/".concat(userId, "/packages"), req);
+            return dist/* apiClient */.uE4.get("/admin/accounts/".concat(id, "/packages"));
           case 1:
             res = _context6.sent;
             return _context6.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -75678,6 +75853,29 @@ var adminEndpoint = {
         }
       }, _callee6);
     }));
+    function getAccountPackages(_x3) {
+      return _getAccountPackages.apply(this, arguments);
+    }
+    return getAccountPackages;
+  }(),
+  /** POST /admin/accounts/{id}/packages */
+  assignPackageToAccount: function () {
+    var _assignPackageToAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee7(userId, req) {
+      var res;
+      return regenerator_default().wrap(function (_context7) {
+        while (1) switch (_context7.prev = _context7.next) {
+          case 0:
+            _context7.next = 1;
+            return dist/* apiClient */.uE4.post("/admin/accounts/".concat(userId, "/packages"), req);
+          case 1:
+            res = _context7.sent;
+            return _context7.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context7.stop();
+        }
+      }, _callee7);
+    }));
     function assignPackageToAccount(_x4, _x5) {
       return _assignPackageToAccount.apply(this, arguments);
     }
@@ -75685,17 +75883,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/accounts/{id}/packages/{assignmentId} */
   removePackageFromAccount: function () {
-    var _removePackageFromAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee7(userId, assignmentId) {
-      return regenerator_default().wrap(function (_context7) {
-        while (1) switch (_context7.prev = _context7.next) {
+    var _removePackageFromAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee8(userId, assignmentId) {
+      return regenerator_default().wrap(function (_context8) {
+        while (1) switch (_context8.prev = _context8.next) {
           case 0:
-            _context7.next = 1;
+            _context8.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/accounts/".concat(userId, "/packages/").concat(assignmentId));
           case 1:
           case "end":
-            return _context7.stop();
+            return _context8.stop();
         }
-      }, _callee7);
+      }, _callee8);
     }));
     function removePackageFromAccount(_x6, _x7) {
       return _removePackageFromAccount.apply(this, arguments);
@@ -75704,17 +75902,17 @@ var adminEndpoint = {
   }(),
   /** PATCH /admin/accounts/{id}/status */
   setAccountStatus: function () {
-    var _setAccountStatus = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee8(userId, req) {
-      return regenerator_default().wrap(function (_context8) {
-        while (1) switch (_context8.prev = _context8.next) {
+    var _setAccountStatus = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee9(userId, req) {
+      return regenerator_default().wrap(function (_context9) {
+        while (1) switch (_context9.prev = _context9.next) {
           case 0:
-            _context8.next = 1;
+            _context9.next = 1;
             return dist/* apiClient */.uE4.patch("/admin/accounts/".concat(userId, "/status"), req);
           case 1:
           case "end":
-            return _context8.stop();
+            return _context9.stop();
         }
-      }, _callee8);
+      }, _callee9);
     }));
     function setAccountStatus(_x8, _x9) {
       return _setAccountStatus.apply(this, arguments);
@@ -75723,17 +75921,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/accounts/{id} – soft delete (IsDeleted = true) */
   softDeleteAccount: function () {
-    var _softDeleteAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee9(userId) {
-      return regenerator_default().wrap(function (_context9) {
-        while (1) switch (_context9.prev = _context9.next) {
+    var _softDeleteAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee0(userId) {
+      return regenerator_default().wrap(function (_context0) {
+        while (1) switch (_context0.prev = _context0.next) {
           case 0:
-            _context9.next = 1;
+            _context0.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/accounts/".concat(userId));
           case 1:
           case "end":
-            return _context9.stop();
+            return _context0.stop();
         }
-      }, _callee9);
+      }, _callee0);
     }));
     function softDeleteAccount(_x0) {
       return _softDeleteAccount.apply(this, arguments);
@@ -75742,17 +75940,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/accounts/{id}/permanent – hard delete */
   hardDeleteAccount: function () {
-    var _hardDeleteAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee0(userId) {
-      return regenerator_default().wrap(function (_context0) {
-        while (1) switch (_context0.prev = _context0.next) {
+    var _hardDeleteAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee1(userId) {
+      return regenerator_default().wrap(function (_context1) {
+        while (1) switch (_context1.prev = _context1.next) {
           case 0:
-            _context0.next = 1;
+            _context1.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/accounts/".concat(userId, "/permanent"));
           case 1:
           case "end":
-            return _context0.stop();
+            return _context1.stop();
         }
-      }, _callee0);
+      }, _callee1);
     }));
     function hardDeleteAccount(_x1) {
       return _hardDeleteAccount.apply(this, arguments);
@@ -75761,21 +75959,21 @@ var adminEndpoint = {
   }(),
   /** POST /admin/accounts/{id}/reset-password */
   resetPassword: function () {
-    var _resetPassword = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee1(userId, req) {
+    var _resetPassword = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee10(userId, req) {
       var res;
-      return regenerator_default().wrap(function (_context1) {
-        while (1) switch (_context1.prev = _context1.next) {
+      return regenerator_default().wrap(function (_context10) {
+        while (1) switch (_context10.prev = _context10.next) {
           case 0:
-            _context1.next = 1;
+            _context10.next = 1;
             return dist/* apiClient */.uE4.post("/admin/accounts/".concat(userId, "/reset-password"), req);
           case 1:
-            res = _context1.sent;
-            return _context1.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+            res = _context10.sent;
+            return _context10.abrupt("return", (0,dist/* unwrap */.oAg)(res));
           case 2:
           case "end":
-            return _context1.stop();
+            return _context10.stop();
         }
-      }, _callee1);
+      }, _callee10);
     }));
     function resetPassword(_x10, _x11) {
       return _resetPassword.apply(this, arguments);
@@ -75784,17 +75982,17 @@ var adminEndpoint = {
   }(),
   /** PUT /admin/accounts/{id} – update user info */
   updateAccount: function () {
-    var _updateAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee10(userId, req) {
-      return regenerator_default().wrap(function (_context10) {
-        while (1) switch (_context10.prev = _context10.next) {
+    var _updateAccount = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee11(userId, req) {
+      return regenerator_default().wrap(function (_context11) {
+        while (1) switch (_context11.prev = _context11.next) {
           case 0:
-            _context10.next = 1;
+            _context11.next = 1;
             return dist/* apiClient */.uE4.put("/admin/accounts/".concat(userId), req);
           case 1:
           case "end":
-            return _context10.stop();
+            return _context11.stop();
         }
-      }, _callee10);
+      }, _callee11);
     }));
     function updateAccount(_x12, _x13) {
       return _updateAccount.apply(this, arguments);
@@ -75805,36 +76003,13 @@ var adminEndpoint = {
 
   /** GET /admin/permissions */
   getPermissions: function () {
-    var _getPermissions = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee11() {
-      var res;
-      return regenerator_default().wrap(function (_context11) {
-        while (1) switch (_context11.prev = _context11.next) {
-          case 0:
-            _context11.next = 1;
-            return dist/* apiClient */.uE4.get('/admin/permissions');
-          case 1:
-            res = _context11.sent;
-            return _context11.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context11.stop();
-        }
-      }, _callee11);
-    }));
-    function getPermissions() {
-      return _getPermissions.apply(this, arguments);
-    }
-    return getPermissions;
-  }(),
-  /** GET /admin/permissions/{id} */
-  getPermission: function () {
-    var _getPermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee12(id) {
+    var _getPermissions = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee12() {
       var res;
       return regenerator_default().wrap(function (_context12) {
         while (1) switch (_context12.prev = _context12.next) {
           case 0:
             _context12.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/permissions/".concat(id));
+            return dist/* apiClient */.uE4.get('/admin/permissions');
           case 1:
             res = _context12.sent;
             return _context12.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -75844,20 +76019,20 @@ var adminEndpoint = {
         }
       }, _callee12);
     }));
-    function getPermission(_x14) {
-      return _getPermission.apply(this, arguments);
+    function getPermissions() {
+      return _getPermissions.apply(this, arguments);
     }
-    return getPermission;
+    return getPermissions;
   }(),
-  /** POST /admin/permissions */
-  createPermission: function () {
-    var _createPermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee13(req) {
+  /** GET /admin/permissions/{id} */
+  getPermission: function () {
+    var _getPermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee13(id) {
       var res;
       return regenerator_default().wrap(function (_context13) {
         while (1) switch (_context13.prev = _context13.next) {
           case 0:
             _context13.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/permissions', req);
+            return dist/* apiClient */.uE4.get("/admin/permissions/".concat(id));
           case 1:
             res = _context13.sent;
             return _context13.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -75867,20 +76042,20 @@ var adminEndpoint = {
         }
       }, _callee13);
     }));
-    function createPermission(_x15) {
-      return _createPermission.apply(this, arguments);
+    function getPermission(_x14) {
+      return _getPermission.apply(this, arguments);
     }
-    return createPermission;
+    return getPermission;
   }(),
-  /** PUT /admin/permissions/{id} */
-  updatePermission: function () {
-    var _updatePermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee14(id, req) {
+  /** POST /admin/permissions */
+  createPermission: function () {
+    var _createPermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee14(req) {
       var res;
       return regenerator_default().wrap(function (_context14) {
         while (1) switch (_context14.prev = _context14.next) {
           case 0:
             _context14.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/permissions/".concat(id), req);
+            return dist/* apiClient */.uE4.post('/admin/permissions', req);
           case 1:
             res = _context14.sent;
             return _context14.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -75890,6 +76065,29 @@ var adminEndpoint = {
         }
       }, _callee14);
     }));
+    function createPermission(_x15) {
+      return _createPermission.apply(this, arguments);
+    }
+    return createPermission;
+  }(),
+  /** PUT /admin/permissions/{id} */
+  updatePermission: function () {
+    var _updatePermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee15(id, req) {
+      var res;
+      return regenerator_default().wrap(function (_context15) {
+        while (1) switch (_context15.prev = _context15.next) {
+          case 0:
+            _context15.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/permissions/".concat(id), req);
+          case 1:
+            res = _context15.sent;
+            return _context15.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context15.stop();
+        }
+      }, _callee15);
+    }));
     function updatePermission(_x16, _x17) {
       return _updatePermission.apply(this, arguments);
     }
@@ -75897,17 +76095,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/permissions/{id} */
   deletePermission: function () {
-    var _deletePermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee15(id) {
-      return regenerator_default().wrap(function (_context15) {
-        while (1) switch (_context15.prev = _context15.next) {
+    var _deletePermission = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee16(id) {
+      return regenerator_default().wrap(function (_context16) {
+        while (1) switch (_context16.prev = _context16.next) {
           case 0:
-            _context15.next = 1;
+            _context16.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/permissions/".concat(id));
           case 1:
           case "end":
-            return _context15.stop();
+            return _context16.stop();
         }
-      }, _callee15);
+      }, _callee16);
     }));
     function deletePermission(_x18) {
       return _deletePermission.apply(this, arguments);
@@ -75918,41 +76116,18 @@ var adminEndpoint = {
 
   /** GET /admin/packages */
   getPackages: function () {
-    var _getPackages = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee16() {
+    var _getPackages = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee17() {
       var includeDeleted,
         qs,
         res,
-        _args16 = arguments;
-      return regenerator_default().wrap(function (_context16) {
-        while (1) switch (_context16.prev = _context16.next) {
-          case 0:
-            includeDeleted = _args16.length > 0 && _args16[0] !== undefined ? _args16[0] : false;
-            qs = includeDeleted ? '?includeDeleted=true' : '';
-            _context16.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/packages".concat(qs));
-          case 1:
-            res = _context16.sent;
-            return _context16.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context16.stop();
-        }
-      }, _callee16);
-    }));
-    function getPackages() {
-      return _getPackages.apply(this, arguments);
-    }
-    return getPackages;
-  }(),
-  /** GET /admin/packages/{id} */
-  getPackage: function () {
-    var _getPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee17(id) {
-      var res;
+        _args17 = arguments;
       return regenerator_default().wrap(function (_context17) {
         while (1) switch (_context17.prev = _context17.next) {
           case 0:
+            includeDeleted = _args17.length > 0 && _args17[0] !== undefined ? _args17[0] : false;
+            qs = includeDeleted ? '?includeDeleted=true' : '';
             _context17.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/packages/".concat(id));
+            return dist/* apiClient */.uE4.get("/admin/packages".concat(qs));
           case 1:
             res = _context17.sent;
             return _context17.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -75962,20 +76137,20 @@ var adminEndpoint = {
         }
       }, _callee17);
     }));
-    function getPackage(_x19) {
-      return _getPackage.apply(this, arguments);
+    function getPackages() {
+      return _getPackages.apply(this, arguments);
     }
-    return getPackage;
+    return getPackages;
   }(),
-  /** POST /admin/packages */
-  createPackage: function () {
-    var _createPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee18(req) {
+  /** GET /admin/packages/{id} */
+  getPackage: function () {
+    var _getPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee18(id) {
       var res;
       return regenerator_default().wrap(function (_context18) {
         while (1) switch (_context18.prev = _context18.next) {
           case 0:
             _context18.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/packages', req);
+            return dist/* apiClient */.uE4.get("/admin/packages/".concat(id));
           case 1:
             res = _context18.sent;
             return _context18.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -75985,20 +76160,20 @@ var adminEndpoint = {
         }
       }, _callee18);
     }));
-    function createPackage(_x20) {
-      return _createPackage.apply(this, arguments);
+    function getPackage(_x19) {
+      return _getPackage.apply(this, arguments);
     }
-    return createPackage;
+    return getPackage;
   }(),
-  /** PUT /admin/packages/{id} */
-  updatePackage: function () {
-    var _updatePackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee19(id, req) {
+  /** POST /admin/packages */
+  createPackage: function () {
+    var _createPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee19(req) {
       var res;
       return regenerator_default().wrap(function (_context19) {
         while (1) switch (_context19.prev = _context19.next) {
           case 0:
             _context19.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/packages/".concat(id), req);
+            return dist/* apiClient */.uE4.post('/admin/packages', req);
           case 1:
             res = _context19.sent;
             return _context19.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76008,6 +76183,29 @@ var adminEndpoint = {
         }
       }, _callee19);
     }));
+    function createPackage(_x20) {
+      return _createPackage.apply(this, arguments);
+    }
+    return createPackage;
+  }(),
+  /** PUT /admin/packages/{id} */
+  updatePackage: function () {
+    var _updatePackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee20(id, req) {
+      var res;
+      return regenerator_default().wrap(function (_context20) {
+        while (1) switch (_context20.prev = _context20.next) {
+          case 0:
+            _context20.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/packages/".concat(id), req);
+          case 1:
+            res = _context20.sent;
+            return _context20.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context20.stop();
+        }
+      }, _callee20);
+    }));
     function updatePackage(_x21, _x22) {
       return _updatePackage.apply(this, arguments);
     }
@@ -76015,17 +76213,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/packages/{id} — soft delete (IsDeleted = true) */
   deletePackage: function () {
-    var _deletePackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee20(id) {
-      return regenerator_default().wrap(function (_context20) {
-        while (1) switch (_context20.prev = _context20.next) {
+    var _deletePackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee21(id) {
+      return regenerator_default().wrap(function (_context21) {
+        while (1) switch (_context21.prev = _context21.next) {
           case 0:
-            _context20.next = 1;
+            _context21.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/packages/".concat(id));
           case 1:
           case "end":
-            return _context20.stop();
+            return _context21.stop();
         }
-      }, _callee20);
+      }, _callee21);
     }));
     function deletePackage(_x23) {
       return _deletePackage.apply(this, arguments);
@@ -76034,17 +76232,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/packages/{id}/hard — permanent remove from DB */
   hardDeletePackage: function () {
-    var _hardDeletePackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee21(id) {
-      return regenerator_default().wrap(function (_context21) {
-        while (1) switch (_context21.prev = _context21.next) {
+    var _hardDeletePackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee22(id) {
+      return regenerator_default().wrap(function (_context22) {
+        while (1) switch (_context22.prev = _context22.next) {
           case 0:
-            _context21.next = 1;
+            _context22.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/packages/".concat(id, "/hard"));
           case 1:
           case "end":
-            return _context21.stop();
+            return _context22.stop();
         }
-      }, _callee21);
+      }, _callee22);
     }));
     function hardDeletePackage(_x24) {
       return _hardDeletePackage.apply(this, arguments);
@@ -76053,17 +76251,17 @@ var adminEndpoint = {
   }(),
   /** PUT /admin/packages/{id}/permissions — replaces all permissions */
   assignPermissionsToPackage: function () {
-    var _assignPermissionsToPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee22(packageId, req) {
-      return regenerator_default().wrap(function (_context22) {
-        while (1) switch (_context22.prev = _context22.next) {
+    var _assignPermissionsToPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee23(packageId, req) {
+      return regenerator_default().wrap(function (_context23) {
+        while (1) switch (_context23.prev = _context23.next) {
           case 0:
-            _context22.next = 1;
+            _context23.next = 1;
             return dist/* apiClient */.uE4.put("/admin/packages/".concat(packageId, "/permissions"), req);
           case 1:
           case "end":
-            return _context22.stop();
+            return _context23.stop();
         }
-      }, _callee22);
+      }, _callee23);
     }));
     function assignPermissionsToPackage(_x25, _x26) {
       return _assignPermissionsToPackage.apply(this, arguments);
@@ -76072,17 +76270,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/packages/{id}/permissions/{permissionId} */
   removePermissionFromPackage: function () {
-    var _removePermissionFromPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee23(packageId, permissionId) {
-      return regenerator_default().wrap(function (_context23) {
-        while (1) switch (_context23.prev = _context23.next) {
+    var _removePermissionFromPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee24(packageId, permissionId) {
+      return regenerator_default().wrap(function (_context24) {
+        while (1) switch (_context24.prev = _context24.next) {
           case 0:
-            _context23.next = 1;
+            _context24.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/packages/".concat(packageId, "/permissions/").concat(permissionId));
           case 1:
           case "end":
-            return _context23.stop();
+            return _context24.stop();
         }
-      }, _callee23);
+      }, _callee24);
     }));
     function removePermissionFromPackage(_x27, _x28) {
       return _removePermissionFromPackage.apply(this, arguments);
@@ -76091,17 +76289,17 @@ var adminEndpoint = {
   }(),
   /** PUT /admin/packages/{id}/menus — replaces all menu items in a package */
   assignMenuItemsToPackage: function () {
-    var _assignMenuItemsToPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee24(packageId, req) {
-      return regenerator_default().wrap(function (_context24) {
-        while (1) switch (_context24.prev = _context24.next) {
+    var _assignMenuItemsToPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee25(packageId, req) {
+      return regenerator_default().wrap(function (_context25) {
+        while (1) switch (_context25.prev = _context25.next) {
           case 0:
-            _context24.next = 1;
+            _context25.next = 1;
             return dist/* apiClient */.uE4.put("/admin/packages/".concat(packageId, "/menus"), req);
           case 1:
           case "end":
-            return _context24.stop();
+            return _context25.stop();
         }
-      }, _callee24);
+      }, _callee25);
     }));
     function assignMenuItemsToPackage(_x29, _x30) {
       return _assignMenuItemsToPackage.apply(this, arguments);
@@ -76112,21 +76310,21 @@ var adminEndpoint = {
 
   /** GET /admin/init — returns all permissions, packages, menu-items, endpoint-configs */
   getAdminInit: function () {
-    var _getAdminInit = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee25() {
+    var _getAdminInit = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee26() {
       var res;
-      return regenerator_default().wrap(function (_context25) {
-        while (1) switch (_context25.prev = _context25.next) {
+      return regenerator_default().wrap(function (_context26) {
+        while (1) switch (_context26.prev = _context26.next) {
           case 0:
-            _context25.next = 1;
+            _context26.next = 1;
             return dist/* apiClient */.uE4.get('/admin/init');
           case 1:
-            res = _context25.sent;
-            return _context25.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+            res = _context26.sent;
+            return _context26.abrupt("return", (0,dist/* unwrap */.oAg)(res));
           case 2:
           case "end":
-            return _context25.stop();
+            return _context26.stop();
         }
-      }, _callee25);
+      }, _callee26);
     }));
     function getAdminInit() {
       return _getAdminInit.apply(this, arguments);
@@ -76137,36 +76335,13 @@ var adminEndpoint = {
 
   /** GET /admin/menu-items */
   getMenuItems: function () {
-    var _getMenuItems = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee26() {
-      var res;
-      return regenerator_default().wrap(function (_context26) {
-        while (1) switch (_context26.prev = _context26.next) {
-          case 0:
-            _context26.next = 1;
-            return dist/* apiClient */.uE4.get('/admin/menu-items');
-          case 1:
-            res = _context26.sent;
-            return _context26.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context26.stop();
-        }
-      }, _callee26);
-    }));
-    function getMenuItems() {
-      return _getMenuItems.apply(this, arguments);
-    }
-    return getMenuItems;
-  }(),
-  /** GET /admin/menu-items/{id} */
-  getMenuItem: function () {
-    var _getMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee27(id) {
+    var _getMenuItems = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee27() {
       var res;
       return regenerator_default().wrap(function (_context27) {
         while (1) switch (_context27.prev = _context27.next) {
           case 0:
             _context27.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/menu-items/".concat(id));
+            return dist/* apiClient */.uE4.get('/admin/menu-items');
           case 1:
             res = _context27.sent;
             return _context27.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76176,20 +76351,20 @@ var adminEndpoint = {
         }
       }, _callee27);
     }));
-    function getMenuItem(_x31) {
-      return _getMenuItem.apply(this, arguments);
+    function getMenuItems() {
+      return _getMenuItems.apply(this, arguments);
     }
-    return getMenuItem;
+    return getMenuItems;
   }(),
-  /** POST /admin/menu-items */
-  createMenuItem: function () {
-    var _createMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee28(req) {
+  /** GET /admin/menu-items/{id} */
+  getMenuItem: function () {
+    var _getMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee28(id) {
       var res;
       return regenerator_default().wrap(function (_context28) {
         while (1) switch (_context28.prev = _context28.next) {
           case 0:
             _context28.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/menu-items', req);
+            return dist/* apiClient */.uE4.get("/admin/menu-items/".concat(id));
           case 1:
             res = _context28.sent;
             return _context28.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76199,20 +76374,20 @@ var adminEndpoint = {
         }
       }, _callee28);
     }));
-    function createMenuItem(_x32) {
-      return _createMenuItem.apply(this, arguments);
+    function getMenuItem(_x31) {
+      return _getMenuItem.apply(this, arguments);
     }
-    return createMenuItem;
+    return getMenuItem;
   }(),
-  /** PUT /admin/menu-items/{id} */
-  updateMenuItem: function () {
-    var _updateMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee29(id, req) {
+  /** POST /admin/menu-items */
+  createMenuItem: function () {
+    var _createMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee29(req) {
       var res;
       return regenerator_default().wrap(function (_context29) {
         while (1) switch (_context29.prev = _context29.next) {
           case 0:
             _context29.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/menu-items/".concat(id), req);
+            return dist/* apiClient */.uE4.post('/admin/menu-items', req);
           case 1:
             res = _context29.sent;
             return _context29.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76222,6 +76397,29 @@ var adminEndpoint = {
         }
       }, _callee29);
     }));
+    function createMenuItem(_x32) {
+      return _createMenuItem.apply(this, arguments);
+    }
+    return createMenuItem;
+  }(),
+  /** PUT /admin/menu-items/{id} */
+  updateMenuItem: function () {
+    var _updateMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee30(id, req) {
+      var res;
+      return regenerator_default().wrap(function (_context30) {
+        while (1) switch (_context30.prev = _context30.next) {
+          case 0:
+            _context30.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/menu-items/".concat(id), req);
+          case 1:
+            res = _context30.sent;
+            return _context30.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context30.stop();
+        }
+      }, _callee30);
+    }));
     function updateMenuItem(_x33, _x34) {
       return _updateMenuItem.apply(this, arguments);
     }
@@ -76229,17 +76427,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/menu-items/{id} */
   deleteMenuItem: function () {
-    var _deleteMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee30(id) {
-      return regenerator_default().wrap(function (_context30) {
-        while (1) switch (_context30.prev = _context30.next) {
+    var _deleteMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee31(id) {
+      return regenerator_default().wrap(function (_context31) {
+        while (1) switch (_context31.prev = _context31.next) {
           case 0:
-            _context30.next = 1;
+            _context31.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/menu-items/".concat(id));
           case 1:
           case "end":
-            return _context30.stop();
+            return _context31.stop();
         }
-      }, _callee30);
+      }, _callee31);
     }));
     function deleteMenuItem(_x35) {
       return _deleteMenuItem.apply(this, arguments);
@@ -76248,17 +76446,17 @@ var adminEndpoint = {
   }(),
   /** PUT /admin/menu-items/{id}/permissions — replace all permission gates */
   assignPermissionsToMenuItem: function () {
-    var _assignPermissionsToMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee31(id, req) {
-      return regenerator_default().wrap(function (_context31) {
-        while (1) switch (_context31.prev = _context31.next) {
+    var _assignPermissionsToMenuItem = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee32(id, req) {
+      return regenerator_default().wrap(function (_context32) {
+        while (1) switch (_context32.prev = _context32.next) {
           case 0:
-            _context31.next = 1;
+            _context32.next = 1;
             return dist/* apiClient */.uE4.put("/admin/menu-items/".concat(id, "/permissions"), req);
           case 1:
           case "end":
-            return _context31.stop();
+            return _context32.stop();
         }
-      }, _callee31);
+      }, _callee32);
     }));
     function assignPermissionsToMenuItem(_x36, _x37) {
       return _assignPermissionsToMenuItem.apply(this, arguments);
@@ -76269,41 +76467,18 @@ var adminEndpoint = {
 
   /** GET /admin/endpoint-configs */
   getEndpointConfigs: function () {
-    var _getEndpointConfigs = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee32(params) {
+    var _getEndpointConfigs = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee33(params) {
       var qs, query, res;
-      return regenerator_default().wrap(function (_context32) {
-        while (1) switch (_context32.prev = _context32.next) {
+      return regenerator_default().wrap(function (_context33) {
+        while (1) switch (_context33.prev = _context33.next) {
           case 0:
             qs = new URLSearchParams();
             if (params !== null && params !== void 0 && params.service) qs.set('service', params.service);
             if (params !== null && params !== void 0 && params.module) qs.set('module', params.module);
             if ((params === null || params === void 0 ? void 0 : params.isActive) !== undefined) qs.set('isActive', String(params.isActive));
             query = qs.toString() ? "?".concat(qs) : '';
-            _context32.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/endpoint-configs".concat(query));
-          case 1:
-            res = _context32.sent;
-            return _context32.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context32.stop();
-        }
-      }, _callee32);
-    }));
-    function getEndpointConfigs(_x38) {
-      return _getEndpointConfigs.apply(this, arguments);
-    }
-    return getEndpointConfigs;
-  }(),
-  /** GET /admin/endpoint-configs/{id} */
-  getEndpointConfig: function () {
-    var _getEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee33(id) {
-      var res;
-      return regenerator_default().wrap(function (_context33) {
-        while (1) switch (_context33.prev = _context33.next) {
-          case 0:
             _context33.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/endpoint-configs/".concat(id));
+            return dist/* apiClient */.uE4.get("/admin/endpoint-configs".concat(query));
           case 1:
             res = _context33.sent;
             return _context33.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76313,20 +76488,20 @@ var adminEndpoint = {
         }
       }, _callee33);
     }));
-    function getEndpointConfig(_x39) {
-      return _getEndpointConfig.apply(this, arguments);
+    function getEndpointConfigs(_x38) {
+      return _getEndpointConfigs.apply(this, arguments);
     }
-    return getEndpointConfig;
+    return getEndpointConfigs;
   }(),
-  /** POST /admin/endpoint-configs */
-  createEndpointConfig: function () {
-    var _createEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee34(req) {
+  /** GET /admin/endpoint-configs/{id} */
+  getEndpointConfig: function () {
+    var _getEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee34(id) {
       var res;
       return regenerator_default().wrap(function (_context34) {
         while (1) switch (_context34.prev = _context34.next) {
           case 0:
             _context34.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/endpoint-configs', req);
+            return dist/* apiClient */.uE4.get("/admin/endpoint-configs/".concat(id));
           case 1:
             res = _context34.sent;
             return _context34.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76336,20 +76511,20 @@ var adminEndpoint = {
         }
       }, _callee34);
     }));
-    function createEndpointConfig(_x40) {
-      return _createEndpointConfig.apply(this, arguments);
+    function getEndpointConfig(_x39) {
+      return _getEndpointConfig.apply(this, arguments);
     }
-    return createEndpointConfig;
+    return getEndpointConfig;
   }(),
-  /** PUT /admin/endpoint-configs/{id} */
-  updateEndpointConfig: function () {
-    var _updateEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee35(id, req) {
+  /** POST /admin/endpoint-configs */
+  createEndpointConfig: function () {
+    var _createEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee35(req) {
       var res;
       return regenerator_default().wrap(function (_context35) {
         while (1) switch (_context35.prev = _context35.next) {
           case 0:
             _context35.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/endpoint-configs/".concat(id), req);
+            return dist/* apiClient */.uE4.post('/admin/endpoint-configs', req);
           case 1:
             res = _context35.sent;
             return _context35.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76359,6 +76534,29 @@ var adminEndpoint = {
         }
       }, _callee35);
     }));
+    function createEndpointConfig(_x40) {
+      return _createEndpointConfig.apply(this, arguments);
+    }
+    return createEndpointConfig;
+  }(),
+  /** PUT /admin/endpoint-configs/{id} */
+  updateEndpointConfig: function () {
+    var _updateEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee36(id, req) {
+      var res;
+      return regenerator_default().wrap(function (_context36) {
+        while (1) switch (_context36.prev = _context36.next) {
+          case 0:
+            _context36.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/endpoint-configs/".concat(id), req);
+          case 1:
+            res = _context36.sent;
+            return _context36.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context36.stop();
+        }
+      }, _callee36);
+    }));
     function updateEndpointConfig(_x41, _x42) {
       return _updateEndpointConfig.apply(this, arguments);
     }
@@ -76366,17 +76564,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/endpoint-configs/{id} */
   deleteEndpointConfig: function () {
-    var _deleteEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee36(id) {
-      return regenerator_default().wrap(function (_context36) {
-        while (1) switch (_context36.prev = _context36.next) {
+    var _deleteEndpointConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee37(id) {
+      return regenerator_default().wrap(function (_context37) {
+        while (1) switch (_context37.prev = _context37.next) {
           case 0:
-            _context36.next = 1;
+            _context37.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/endpoint-configs/".concat(id));
           case 1:
           case "end":
-            return _context36.stop();
+            return _context37.stop();
         }
-      }, _callee36);
+      }, _callee37);
     }));
     function deleteEndpointConfig(_x43) {
       return _deleteEndpointConfig.apply(this, arguments);
@@ -76385,17 +76583,17 @@ var adminEndpoint = {
   }(),
   /** PUT /admin/endpoint-configs/{id}/packages — replace all package assignments */
   assignPackagesToEndpoint: function () {
-    var _assignPackagesToEndpoint = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee37(endpointId, req) {
-      return regenerator_default().wrap(function (_context37) {
-        while (1) switch (_context37.prev = _context37.next) {
+    var _assignPackagesToEndpoint = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee38(endpointId, req) {
+      return regenerator_default().wrap(function (_context38) {
+        while (1) switch (_context38.prev = _context38.next) {
           case 0:
-            _context37.next = 1;
+            _context38.next = 1;
             return dist/* apiClient */.uE4.put("/admin/endpoint-configs/".concat(endpointId, "/packages"), req);
           case 1:
           case "end":
-            return _context37.stop();
+            return _context38.stop();
         }
-      }, _callee37);
+      }, _callee38);
     }));
     function assignPackagesToEndpoint(_x44, _x45) {
       return _assignPackagesToEndpoint.apply(this, arguments);
@@ -76404,17 +76602,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/endpoint-configs/{id}/packages/{packageId} */
   removePackageFromEndpoint: function () {
-    var _removePackageFromEndpoint = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee38(endpointId, packageId) {
-      return regenerator_default().wrap(function (_context38) {
-        while (1) switch (_context38.prev = _context38.next) {
+    var _removePackageFromEndpoint = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee39(endpointId, packageId) {
+      return regenerator_default().wrap(function (_context39) {
+        while (1) switch (_context39.prev = _context39.next) {
           case 0:
-            _context38.next = 1;
+            _context39.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/endpoint-configs/".concat(endpointId, "/packages/").concat(packageId));
           case 1:
           case "end":
-            return _context38.stop();
+            return _context39.stop();
         }
-      }, _callee38);
+      }, _callee39);
     }));
     function removePackageFromEndpoint(_x46, _x47) {
       return _removePackageFromEndpoint.apply(this, arguments);
@@ -76425,17 +76623,17 @@ var adminEndpoint = {
 
   /** PUT /admin/packages/{id}/notification-types — replace all notification type assignments */
   assignNotificationTypesToPackage: function () {
-    var _assignNotificationTypesToPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee39(packageId, req) {
-      return regenerator_default().wrap(function (_context39) {
-        while (1) switch (_context39.prev = _context39.next) {
+    var _assignNotificationTypesToPackage = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee40(packageId, req) {
+      return regenerator_default().wrap(function (_context40) {
+        while (1) switch (_context40.prev = _context40.next) {
           case 0:
-            _context39.next = 1;
+            _context40.next = 1;
             return dist/* apiClient */.uE4.put("/admin/packages/".concat(packageId, "/notification-types"), req);
           case 1:
           case "end":
-            return _context39.stop();
+            return _context40.stop();
         }
-      }, _callee39);
+      }, _callee40);
     }));
     function assignNotificationTypesToPackage(_x48, _x49) {
       return _assignNotificationTypesToPackage.apply(this, arguments);
@@ -76446,36 +76644,13 @@ var adminEndpoint = {
 
   /** GET /admin/notification-type-configs */
   getNotificationTypeConfigs: function () {
-    var _getNotificationTypeConfigs = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee40() {
-      var res;
-      return regenerator_default().wrap(function (_context40) {
-        while (1) switch (_context40.prev = _context40.next) {
-          case 0:
-            _context40.next = 1;
-            return dist/* apiClient */.uE4.get('/admin/notification-type-configs');
-          case 1:
-            res = _context40.sent;
-            return _context40.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context40.stop();
-        }
-      }, _callee40);
-    }));
-    function getNotificationTypeConfigs() {
-      return _getNotificationTypeConfigs.apply(this, arguments);
-    }
-    return getNotificationTypeConfigs;
-  }(),
-  /** GET /admin/notification-type-configs/{id} */
-  getNotificationTypeConfig: function () {
-    var _getNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee41(id) {
+    var _getNotificationTypeConfigs = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee41() {
       var res;
       return regenerator_default().wrap(function (_context41) {
         while (1) switch (_context41.prev = _context41.next) {
           case 0:
             _context41.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/notification-type-configs/".concat(id));
+            return dist/* apiClient */.uE4.get('/admin/notification-type-configs');
           case 1:
             res = _context41.sent;
             return _context41.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76485,20 +76660,20 @@ var adminEndpoint = {
         }
       }, _callee41);
     }));
-    function getNotificationTypeConfig(_x50) {
-      return _getNotificationTypeConfig.apply(this, arguments);
+    function getNotificationTypeConfigs() {
+      return _getNotificationTypeConfigs.apply(this, arguments);
     }
-    return getNotificationTypeConfig;
+    return getNotificationTypeConfigs;
   }(),
-  /** POST /admin/notification-type-configs */
-  createNotificationTypeConfig: function () {
-    var _createNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee42(req) {
+  /** GET /admin/notification-type-configs/{id} */
+  getNotificationTypeConfig: function () {
+    var _getNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee42(id) {
       var res;
       return regenerator_default().wrap(function (_context42) {
         while (1) switch (_context42.prev = _context42.next) {
           case 0:
             _context42.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/notification-type-configs', req);
+            return dist/* apiClient */.uE4.get("/admin/notification-type-configs/".concat(id));
           case 1:
             res = _context42.sent;
             return _context42.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76508,20 +76683,20 @@ var adminEndpoint = {
         }
       }, _callee42);
     }));
-    function createNotificationTypeConfig(_x51) {
-      return _createNotificationTypeConfig.apply(this, arguments);
+    function getNotificationTypeConfig(_x50) {
+      return _getNotificationTypeConfig.apply(this, arguments);
     }
-    return createNotificationTypeConfig;
+    return getNotificationTypeConfig;
   }(),
-  /** PUT /admin/notification-type-configs/{id} */
-  updateNotificationTypeConfig: function () {
-    var _updateNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee43(id, req) {
+  /** POST /admin/notification-type-configs */
+  createNotificationTypeConfig: function () {
+    var _createNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee43(req) {
       var res;
       return regenerator_default().wrap(function (_context43) {
         while (1) switch (_context43.prev = _context43.next) {
           case 0:
             _context43.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/notification-type-configs/".concat(id), req);
+            return dist/* apiClient */.uE4.post('/admin/notification-type-configs', req);
           case 1:
             res = _context43.sent;
             return _context43.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76531,6 +76706,29 @@ var adminEndpoint = {
         }
       }, _callee43);
     }));
+    function createNotificationTypeConfig(_x51) {
+      return _createNotificationTypeConfig.apply(this, arguments);
+    }
+    return createNotificationTypeConfig;
+  }(),
+  /** PUT /admin/notification-type-configs/{id} */
+  updateNotificationTypeConfig: function () {
+    var _updateNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee44(id, req) {
+      var res;
+      return regenerator_default().wrap(function (_context44) {
+        while (1) switch (_context44.prev = _context44.next) {
+          case 0:
+            _context44.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/notification-type-configs/".concat(id), req);
+          case 1:
+            res = _context44.sent;
+            return _context44.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context44.stop();
+        }
+      }, _callee44);
+    }));
     function updateNotificationTypeConfig(_x52, _x53) {
       return _updateNotificationTypeConfig.apply(this, arguments);
     }
@@ -76538,17 +76736,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/notification-type-configs/{id} */
   deleteNotificationTypeConfig: function () {
-    var _deleteNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee44(id) {
-      return regenerator_default().wrap(function (_context44) {
-        while (1) switch (_context44.prev = _context44.next) {
+    var _deleteNotificationTypeConfig = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee45(id) {
+      return regenerator_default().wrap(function (_context45) {
+        while (1) switch (_context45.prev = _context45.next) {
           case 0:
-            _context44.next = 1;
+            _context45.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/notification-type-configs/".concat(id));
           case 1:
           case "end":
-            return _context44.stop();
+            return _context45.stop();
         }
-      }, _callee44);
+      }, _callee45);
     }));
     function deleteNotificationTypeConfig(_x54) {
       return _deleteNotificationTypeConfig.apply(this, arguments);
@@ -76559,36 +76757,13 @@ var adminEndpoint = {
 
   /** GET /admin/notification-type-configs/{id}/events */
   getNotificationTypeEvents: function () {
-    var _getNotificationTypeEvents = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee45(typeConfigId) {
-      var res;
-      return regenerator_default().wrap(function (_context45) {
-        while (1) switch (_context45.prev = _context45.next) {
-          case 0:
-            _context45.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/notification-type-configs/".concat(typeConfigId, "/events"));
-          case 1:
-            res = _context45.sent;
-            return _context45.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context45.stop();
-        }
-      }, _callee45);
-    }));
-    function getNotificationTypeEvents(_x55) {
-      return _getNotificationTypeEvents.apply(this, arguments);
-    }
-    return getNotificationTypeEvents;
-  }(),
-  /** POST /admin/notification-type-configs/{id}/events */
-  createNotificationTypeEvent: function () {
-    var _createNotificationTypeEvent = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee46(typeConfigId, req) {
+    var _getNotificationTypeEvents = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee46(typeConfigId) {
       var res;
       return regenerator_default().wrap(function (_context46) {
         while (1) switch (_context46.prev = _context46.next) {
           case 0:
             _context46.next = 1;
-            return dist/* apiClient */.uE4.post("/admin/notification-type-configs/".concat(typeConfigId, "/events"), req);
+            return dist/* apiClient */.uE4.get("/admin/notification-type-configs/".concat(typeConfigId, "/events"));
           case 1:
             res = _context46.sent;
             return _context46.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76598,20 +76773,20 @@ var adminEndpoint = {
         }
       }, _callee46);
     }));
-    function createNotificationTypeEvent(_x56, _x57) {
-      return _createNotificationTypeEvent.apply(this, arguments);
+    function getNotificationTypeEvents(_x55) {
+      return _getNotificationTypeEvents.apply(this, arguments);
     }
-    return createNotificationTypeEvent;
+    return getNotificationTypeEvents;
   }(),
-  /** PUT /admin/notification-type-configs/events/{eventId} */
-  updateNotificationTypeEvent: function () {
-    var _updateNotificationTypeEvent = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee47(eventId, req) {
+  /** POST /admin/notification-type-configs/{id}/events */
+  createNotificationTypeEvent: function () {
+    var _createNotificationTypeEvent = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee47(typeConfigId, req) {
       var res;
       return regenerator_default().wrap(function (_context47) {
         while (1) switch (_context47.prev = _context47.next) {
           case 0:
             _context47.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/notification-type-configs/events/".concat(eventId), req);
+            return dist/* apiClient */.uE4.post("/admin/notification-type-configs/".concat(typeConfigId, "/events"), req);
           case 1:
             res = _context47.sent;
             return _context47.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76621,6 +76796,29 @@ var adminEndpoint = {
         }
       }, _callee47);
     }));
+    function createNotificationTypeEvent(_x56, _x57) {
+      return _createNotificationTypeEvent.apply(this, arguments);
+    }
+    return createNotificationTypeEvent;
+  }(),
+  /** PUT /admin/notification-type-configs/events/{eventId} */
+  updateNotificationTypeEvent: function () {
+    var _updateNotificationTypeEvent = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee48(eventId, req) {
+      var res;
+      return regenerator_default().wrap(function (_context48) {
+        while (1) switch (_context48.prev = _context48.next) {
+          case 0:
+            _context48.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/notification-type-configs/events/".concat(eventId), req);
+          case 1:
+            res = _context48.sent;
+            return _context48.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context48.stop();
+        }
+      }, _callee48);
+    }));
     function updateNotificationTypeEvent(_x58, _x59) {
       return _updateNotificationTypeEvent.apply(this, arguments);
     }
@@ -76628,17 +76826,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/notification-type-configs/events/{eventId} */
   deleteNotificationTypeEvent: function () {
-    var _deleteNotificationTypeEvent = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee48(eventId) {
-      return regenerator_default().wrap(function (_context48) {
-        while (1) switch (_context48.prev = _context48.next) {
+    var _deleteNotificationTypeEvent = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee49(eventId) {
+      return regenerator_default().wrap(function (_context49) {
+        while (1) switch (_context49.prev = _context49.next) {
           case 0:
-            _context48.next = 1;
+            _context49.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/notification-type-configs/events/".concat(eventId));
           case 1:
           case "end":
-            return _context48.stop();
+            return _context49.stop();
         }
-      }, _callee48);
+      }, _callee49);
     }));
     function deleteNotificationTypeEvent(_x60) {
       return _deleteNotificationTypeEvent.apply(this, arguments);
@@ -76649,36 +76847,13 @@ var adminEndpoint = {
 
   /** GET /admin/packages/{packageId}/apps */
   getPackageApps: function () {
-    var _getPackageApps = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee49(packageId) {
-      var res;
-      return regenerator_default().wrap(function (_context49) {
-        while (1) switch (_context49.prev = _context49.next) {
-          case 0:
-            _context49.next = 1;
-            return dist/* apiClient */.uE4.get("/admin/packages/".concat(packageId, "/apps"));
-          case 1:
-            res = _context49.sent;
-            return _context49.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context49.stop();
-        }
-      }, _callee49);
-    }));
-    function getPackageApps(_x61) {
-      return _getPackageApps.apply(this, arguments);
-    }
-    return getPackageApps;
-  }(),
-  /** PUT /admin/packages/{packageId}/apps/{appCode} */
-  upsertPackageApp: function () {
-    var _upsertPackageApp = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee50(packageId, appCode, req) {
+    var _getPackageApps = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee50(packageId) {
       var res;
       return regenerator_default().wrap(function (_context50) {
         while (1) switch (_context50.prev = _context50.next) {
           case 0:
             _context50.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/packages/".concat(packageId, "/apps/").concat(appCode), req);
+            return dist/* apiClient */.uE4.get("/admin/packages/".concat(packageId, "/apps"));
           case 1:
             res = _context50.sent;
             return _context50.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76688,6 +76863,29 @@ var adminEndpoint = {
         }
       }, _callee50);
     }));
+    function getPackageApps(_x61) {
+      return _getPackageApps.apply(this, arguments);
+    }
+    return getPackageApps;
+  }(),
+  /** PUT /admin/packages/{packageId}/apps/{appCode} */
+  upsertPackageApp: function () {
+    var _upsertPackageApp = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee51(packageId, appCode, req) {
+      var res;
+      return regenerator_default().wrap(function (_context51) {
+        while (1) switch (_context51.prev = _context51.next) {
+          case 0:
+            _context51.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/packages/".concat(packageId, "/apps/").concat(appCode), req);
+          case 1:
+            res = _context51.sent;
+            return _context51.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context51.stop();
+        }
+      }, _callee51);
+    }));
     function upsertPackageApp(_x62, _x63, _x64) {
       return _upsertPackageApp.apply(this, arguments);
     }
@@ -76695,17 +76893,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/packages/{packageId}/apps/{appCode} */
   deletePackageApp: function () {
-    var _deletePackageApp = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee51(packageId, appCode) {
-      return regenerator_default().wrap(function (_context51) {
-        while (1) switch (_context51.prev = _context51.next) {
+    var _deletePackageApp = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee52(packageId, appCode) {
+      return regenerator_default().wrap(function (_context52) {
+        while (1) switch (_context52.prev = _context52.next) {
           case 0:
-            _context51.next = 1;
+            _context52.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/packages/".concat(packageId, "/apps/").concat(appCode));
           case 1:
           case "end":
-            return _context51.stop();
+            return _context52.stop();
         }
-      }, _callee51);
+      }, _callee52);
     }));
     function deletePackageApp(_x65, _x66) {
       return _deletePackageApp.apply(this, arguments);
@@ -76716,36 +76914,13 @@ var adminEndpoint = {
 
   /** GET /admin/apps */
   getAppRegistries: function () {
-    var _getAppRegistries = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee52() {
-      var res;
-      return regenerator_default().wrap(function (_context52) {
-        while (1) switch (_context52.prev = _context52.next) {
-          case 0:
-            _context52.next = 1;
-            return dist/* apiClient */.uE4.get('/admin/apps');
-          case 1:
-            res = _context52.sent;
-            return _context52.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context52.stop();
-        }
-      }, _callee52);
-    }));
-    function getAppRegistries() {
-      return _getAppRegistries.apply(this, arguments);
-    }
-    return getAppRegistries;
-  }(),
-  /** POST /admin/apps */
-  createAppRegistry: function () {
-    var _createAppRegistry = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee53(req) {
+    var _getAppRegistries = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee53() {
       var res;
       return regenerator_default().wrap(function (_context53) {
         while (1) switch (_context53.prev = _context53.next) {
           case 0:
             _context53.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/apps', req);
+            return dist/* apiClient */.uE4.get('/admin/apps');
           case 1:
             res = _context53.sent;
             return _context53.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76755,20 +76930,20 @@ var adminEndpoint = {
         }
       }, _callee53);
     }));
-    function createAppRegistry(_x67) {
-      return _createAppRegistry.apply(this, arguments);
+    function getAppRegistries() {
+      return _getAppRegistries.apply(this, arguments);
     }
-    return createAppRegistry;
+    return getAppRegistries;
   }(),
-  /** PUT /admin/apps/{id} */
-  updateAppRegistry: function () {
-    var _updateAppRegistry = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee54(id, req) {
+  /** POST /admin/apps */
+  createAppRegistry: function () {
+    var _createAppRegistry = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee54(req) {
       var res;
       return regenerator_default().wrap(function (_context54) {
         while (1) switch (_context54.prev = _context54.next) {
           case 0:
             _context54.next = 1;
-            return dist/* apiClient */.uE4.put("/admin/apps/".concat(id), req);
+            return dist/* apiClient */.uE4.post('/admin/apps', req);
           case 1:
             res = _context54.sent;
             return _context54.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76778,6 +76953,29 @@ var adminEndpoint = {
         }
       }, _callee54);
     }));
+    function createAppRegistry(_x67) {
+      return _createAppRegistry.apply(this, arguments);
+    }
+    return createAppRegistry;
+  }(),
+  /** PUT /admin/apps/{id} */
+  updateAppRegistry: function () {
+    var _updateAppRegistry = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee55(id, req) {
+      var res;
+      return regenerator_default().wrap(function (_context55) {
+        while (1) switch (_context55.prev = _context55.next) {
+          case 0:
+            _context55.next = 1;
+            return dist/* apiClient */.uE4.put("/admin/apps/".concat(id), req);
+          case 1:
+            res = _context55.sent;
+            return _context55.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context55.stop();
+        }
+      }, _callee55);
+    }));
     function updateAppRegistry(_x68, _x69) {
       return _updateAppRegistry.apply(this, arguments);
     }
@@ -76785,17 +76983,17 @@ var adminEndpoint = {
   }(),
   /** DELETE /admin/apps/{id} */
   deleteAppRegistry: function () {
-    var _deleteAppRegistry = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee55(id) {
-      return regenerator_default().wrap(function (_context55) {
-        while (1) switch (_context55.prev = _context55.next) {
+    var _deleteAppRegistry = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee56(id) {
+      return regenerator_default().wrap(function (_context56) {
+        while (1) switch (_context56.prev = _context56.next) {
           case 0:
-            _context55.next = 1;
+            _context56.next = 1;
             return dist/* apiClient */.uE4.delete("/admin/apps/".concat(id));
           case 1:
           case "end":
-            return _context55.stop();
+            return _context56.stop();
         }
-      }, _callee55);
+      }, _callee56);
     }));
     function deleteAppRegistry(_x70) {
       return _deleteAppRegistry.apply(this, arguments);
@@ -76806,33 +77004,7 @@ var adminEndpoint = {
 
   /** POST /admin/data-cleanup/scan — registry-driven counts per entity (hỗ trợ filter) */
   getCleanupScan: function () {
-    var _getCleanupScan = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee56() {
-      var body,
-        res,
-        _args56 = arguments;
-      return regenerator_default().wrap(function (_context56) {
-        while (1) switch (_context56.prev = _context56.next) {
-          case 0:
-            body = _args56.length > 0 && _args56[0] !== undefined ? _args56[0] : {};
-            _context56.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/data-cleanup/scan', body);
-          case 1:
-            res = _context56.sent;
-            return _context56.abrupt("return", (0,dist/* unwrap */.oAg)(res));
-          case 2:
-          case "end":
-            return _context56.stop();
-        }
-      }, _callee56);
-    }));
-    function getCleanupScan() {
-      return _getCleanupScan.apply(this, arguments);
-    }
-    return getCleanupScan;
-  }(),
-  /** POST /admin/data-cleanup/preview — legacy aggregate buckets */
-  getCleanupPreview: function () {
-    var _getCleanupPreview = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee57() {
+    var _getCleanupScan = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee57() {
       var body,
         res,
         _args57 = arguments;
@@ -76841,7 +77013,7 @@ var adminEndpoint = {
           case 0:
             body = _args57.length > 0 && _args57[0] !== undefined ? _args57[0] : {};
             _context57.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/data-cleanup/preview', body);
+            return dist/* apiClient */.uE4.post('/admin/data-cleanup/scan', body);
           case 1:
             res = _context57.sent;
             return _context57.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76851,25 +77023,23 @@ var adminEndpoint = {
         }
       }, _callee57);
     }));
-    function getCleanupPreview() {
-      return _getCleanupPreview.apply(this, arguments);
+    function getCleanupScan() {
+      return _getCleanupScan.apply(this, arguments);
     }
-    return getCleanupPreview;
+    return getCleanupScan;
   }(),
-  /** POST /admin/data-cleanup/execute — irreversible, requires confirmPhrase + filters */
-  executeCleanup: function () {
-    var _executeCleanup = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee58(confirmPhrase) {
-      var options,
+  /** POST /admin/data-cleanup/preview — legacy aggregate buckets */
+  getCleanupPreview: function () {
+    var _getCleanupPreview = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee58() {
+      var body,
         res,
         _args58 = arguments;
       return regenerator_default().wrap(function (_context58) {
         while (1) switch (_context58.prev = _context58.next) {
           case 0:
-            options = _args58.length > 1 && _args58[1] !== undefined ? _args58[1] : {};
+            body = _args58.length > 0 && _args58[0] !== undefined ? _args58[0] : {};
             _context58.next = 1;
-            return dist/* apiClient */.uE4.post('/admin/data-cleanup/execute', _objectSpread({
-              confirmPhrase: confirmPhrase
-            }, options));
+            return dist/* apiClient */.uE4.post('/admin/data-cleanup/preview', body);
           case 1:
             res = _context58.sent;
             return _context58.abrupt("return", (0,dist/* unwrap */.oAg)(res));
@@ -76878,6 +77048,34 @@ var adminEndpoint = {
             return _context58.stop();
         }
       }, _callee58);
+    }));
+    function getCleanupPreview() {
+      return _getCleanupPreview.apply(this, arguments);
+    }
+    return getCleanupPreview;
+  }(),
+  /** POST /admin/data-cleanup/execute — irreversible, requires confirmPhrase + filters */
+  executeCleanup: function () {
+    var _executeCleanup = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee59(confirmPhrase) {
+      var options,
+        res,
+        _args59 = arguments;
+      return regenerator_default().wrap(function (_context59) {
+        while (1) switch (_context59.prev = _context59.next) {
+          case 0:
+            options = _args59.length > 1 && _args59[1] !== undefined ? _args59[1] : {};
+            _context59.next = 1;
+            return dist/* apiClient */.uE4.post('/admin/data-cleanup/execute', _objectSpread({
+              confirmPhrase: confirmPhrase
+            }, options));
+          case 1:
+            res = _context59.sent;
+            return _context59.abrupt("return", (0,dist/* unwrap */.oAg)(res));
+          case 2:
+          case "end":
+            return _context59.stop();
+        }
+      }, _callee59);
     }));
     function executeCleanup(_x71) {
       return _executeCleanup.apply(this, arguments);
@@ -76901,6 +77099,9 @@ var adminService = {
   },
   getAccountStats: function getAccountStats() {
     return adminEndpoint.getAccountStats();
+  },
+  exportAccounts: function exportAccounts(params) {
+    return adminEndpoint.exportAccounts(params);
   },
   createAccount: function createAccount(req) {
     return adminEndpoint.createAccount(req);
@@ -77257,7 +77458,9 @@ var AccountsFilters = function AccountsFilters(_ref) {
     _onChange = _ref.onChange,
     onClearAll = _ref.onClearAll,
     _ref$companies = _ref.companies,
-    companies = _ref$companies === void 0 ? [] : _ref$companies;
+    companies = _ref$companies === void 0 ? [] : _ref$companies,
+    _ref$canViewPlatformA = _ref.canViewPlatformAdmin,
+    canViewPlatformAdmin = _ref$canViewPlatformA === void 0 ? false : _ref$canViewPlatformA;
   var _useResponsive = (0,dist/* useResponsive */.QsY)(),
     isMobile = _useResponsive.isMobile;
   var _useFormOptions = (0,dist/* useFormOptions */.OAx)('accounts-list'),
@@ -77304,6 +77507,7 @@ var AccountsFilters = function AccountsFilters(_ref) {
     if (filters.statusFilter !== 'all') count++;
     if (filters.companyCode) count++;
     if (filters.showDeleted) count++;
+    if (filters.showPlatformAdmin) count++;
     return count;
   }, [filters, appliedSearch]);
   var hasActiveFilters = activeFilterCount > 0;
@@ -77428,7 +77632,18 @@ var AccountsFilters = function AccountsFilters(_ref) {
           showDeleted: e.target.checked
         }));
       }
-    }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB t\xE0i kho\u1EA3n \u0111\xE3 x\xF3a")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
+    }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB t\xE0i kho\u1EA3n \u0111\xE3 x\xF3a")), canViewPlatformAdmin && /*#__PURE__*/external_react_["default"].createElement("label", {
+      className: AccountsFilters_AccountsFilters_module.checkboxLabel
+    }, /*#__PURE__*/external_react_["default"].createElement("input", {
+      type: "checkbox",
+      checked: filters.showPlatformAdmin,
+      onChange: function onChange(e) {
+        return _onChange(AccountsFilters_objectSpread(AccountsFilters_objectSpread({}, filters), {}, {
+          showPlatformAdmin: e.target.checked
+        }));
+      },
+      "data-testid": "admin-accounts-filter-show-platform-admin"
+    }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB t\xE0i kho\u1EA3n admin")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
       className: AccountsFilters_AccountsFilters_module.clearFiltersButton,
       onClick: handleClear,
       type: "button"
@@ -77483,7 +77698,18 @@ var AccountsFilters = function AccountsFilters(_ref) {
         showDeleted: e.target.checked
       }));
     }
-  }), /*#__PURE__*/external_react_["default"].createElement("span", null, "\u0110\xE3 x\xF3a")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
+  }), /*#__PURE__*/external_react_["default"].createElement("span", null, "\u0110\xE3 x\xF3a")), canViewPlatformAdmin && /*#__PURE__*/external_react_["default"].createElement("label", {
+    className: AccountsFilters_AccountsFilters_module.checkboxLabel
+  }, /*#__PURE__*/external_react_["default"].createElement("input", {
+    type: "checkbox",
+    checked: filters.showPlatformAdmin,
+    onChange: function onChange(e) {
+      return _onChange(AccountsFilters_objectSpread(AccountsFilters_objectSpread({}, filters), {}, {
+        showPlatformAdmin: e.target.checked
+      }));
+    },
+    "data-testid": "admin-accounts-filter-show-platform-admin"
+  }), /*#__PURE__*/external_react_["default"].createElement("span", null, "Hi\u1EC3n th\u1ECB admin")), hasActiveFilters && /*#__PURE__*/external_react_["default"].createElement("button", {
     className: AccountsFilters_AccountsFilters_module.clearFiltersButtonDesktop,
     onClick: handleClear,
     type: "button"
@@ -77811,9 +78037,10 @@ function formatCompanyOptionLabel(c) {
 
 
 
+
+
 function AccountsManagementPage_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function AccountsManagementPage_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? AccountsManagementPage_ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : AccountsManagementPage_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-
 /**
  * AccountsManagementPage
  * Admin page for listing accounts, viewing details, assigning / removing packages.
@@ -77839,6 +78066,30 @@ function AccountsManagementPage_objectSpread(e) { for (var r = 1; r < arguments.
 // ─────────────────────────────────────────────────────────────────────────────
 
 var PAGE_SIZE = 20;
+
+/** Auth change history: documentType + BFF base `web-bff/api/v1/admin/document-history`. */
+var ACCOUNT_HISTORY_DOCUMENT_TYPE = 'UserAccount';
+var ACCOUNT_HISTORY_CLIENT = {
+  basePath: '/admin/document-history'
+};
+var ACCOUNT_HISTORY_TEST_ID = 'admin-accounts-history';
+
+/** `danh-sach-tai-khoan-YYYYMMDD.xlsx` (local date). */
+function accountsExportFileName() {
+  var d = new Date();
+  var ymd = "".concat(d.getFullYear()).concat(String(d.getMonth() + 1).padStart(2, '0')).concat(String(d.getDate()).padStart(2, '0'));
+  return "danh-sach-tai-khoan-".concat(ymd, ".xlsx");
+}
+function downloadBlob(blob, fileName) {
+  var url = window.URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', fileName);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+}
 
 /** Same alphabet as the auth API temporary password: no 0/O/1/l/I. Length 12 satisfies the 6-character minimum. */
 var TEMP_PASSWORD_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
@@ -77878,7 +78129,7 @@ var FALLBACK_ACCOUNT_GENDER_OPTIONS = [{
 // ─────────────────────────────────────────────────────────────────────────────
 
 var AccountsManagementPage = function AccountsManagementPage() {
-  var _ref10, _selectedAccount$emai, _selectedAccount$role, _selectedAccount$empl, _selectedAccount$phon, _selectedAccount$citi, _ref11, _accountGenderOptions, _accountGenderOptions2, _selectedAccount$emai2, _resetTargetAccount$f, _editForm$fullName, _editForm$fullName2, _editForm$role, _editForm$gender, _editForm$email, _editForm$phoneNumber, _editForm$dateOfBirth, _editForm$idCardNumbe, _editForm$address, _editForm$departmentI3, _editForm$employeeId2, _editForm$defaultMenu2, _editForm$companyCode;
+  var _ref11, _selectedAccount$emai, _selectedAccount$role, _selectedAccount$empl, _selectedAccount$phon, _selectedAccount$citi, _ref12, _accountGenderOptions, _accountGenderOptions2, _selectedAccount$emai2, _resetTargetAccount$f, _editForm$fullName, _editForm$fullName2, _editForm$role, _editForm$gender, _editForm$email, _editForm$phoneNumber2, _editForm$dateOfBirth, _editForm$idCardNumbe, _editForm$address, _editForm$departmentI3, _editForm$employeeId2, _editForm$defaultMenu2, _editForm$companyCode;
   (0,dist/* useNavTitle */.pSS)('Quản lý tài khoản');
   var _useResponsive = (0,dist/* useResponsive */.QsY)(),
     isMobile = _useResponsive.isMobile,
@@ -77894,6 +78145,18 @@ var AccountsManagementPage = function AccountsManagementPage() {
   var _useAdminPermissions = useAdminPermissions(),
     hasPermission = _useAdminPermissions.hasPermission;
   var canWrite = hasPermission('admin:accounts:write');
+  var canRead = canWrite || hasPermission('admin:accounts:read');
+
+  // ── Change history + Excel export ─────────────────────────────────────────
+  var accountHistory = (0,dist/* useCatalogHistoryModal */.Sfw)(ACCOUNT_HISTORY_CLIENT);
+  var _useState = (0,external_react_.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    exportOpen = _useState2[0],
+    setExportOpen = _useState2[1];
+  var _useState3 = (0,external_react_.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    exporting = _useState4[0],
+    setExporting = _useState4[1];
   var getRoleLabel = function getRoleLabel(role) {
     var _role$toLowerCase, _ref, _accountRoleOptions$f, _accountRoleOptions$f2;
     var normalized = (_role$toLowerCase = role === null || role === void 0 ? void 0 : role.toLowerCase()) !== null && _role$toLowerCase !== void 0 ? _role$toLowerCase : '';
@@ -77903,201 +78166,207 @@ var AccountsManagementPage = function AccountsManagementPage() {
   };
 
   // ── Filter state (unified) ────────────────────────────────────────────────
-  var _useState = (0,external_react_.useState)({
+  var _useState5 = (0,external_react_.useState)({
       role: '',
       statusFilter: 'all',
       companyCode: '',
-      showDeleted: false
+      showDeleted: false,
+      showPlatformAdmin: false
     }),
-    _useState2 = _slicedToArray(_useState, 2),
-    filters = _useState2[0],
-    setFilters = _useState2[1];
-  /** Input value */
-  var _useState3 = (0,external_react_.useState)(''),
-    _useState4 = _slicedToArray(_useState3, 2),
-    searchQuery = _useState4[0],
-    setSearchQuery = _useState4[1];
-  /** Value sent to GET /admin/accounts — debounced + Enter/search btn */
-  var _useState5 = (0,external_react_.useState)(''),
     _useState6 = _slicedToArray(_useState5, 2),
-    appliedSearch = _useState6[0],
-    setAppliedSearch = _useState6[1];
+    filters = _useState6[0],
+    setFilters = _useState6[1];
+  /** Input value */
+  var _useState7 = (0,external_react_.useState)(''),
+    _useState8 = _slicedToArray(_useState7, 2),
+    searchQuery = _useState8[0],
+    setSearchQuery = _useState8[1];
+  /** Value sent to GET /admin/accounts — debounced + Enter/search btn */
+  var _useState9 = (0,external_react_.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    appliedSearch = _useState0[0],
+    setAppliedSearch = _useState0[1];
 
   // ── List state ────────────────────────────────────────────────────────────
-  var _useState7 = (0,external_react_.useState)([]),
-    _useState8 = _slicedToArray(_useState7, 2),
-    accounts = _useState8[0],
-    setAccounts = _useState8[1];
-  var _useState9 = (0,external_react_.useState)(0),
-    _useState0 = _slicedToArray(_useState9, 2),
-    totalCount = _useState0[0],
-    setTotalCount = _useState0[1];
-  var _useState1 = (0,external_react_.useState)(1),
+  var _useState1 = (0,external_react_.useState)([]),
     _useState10 = _slicedToArray(_useState1, 2),
-    page = _useState10[0],
-    setPage = _useState10[1];
-  var _useState11 = (0,external_react_.useState)(true),
+    accounts = _useState10[0],
+    setAccounts = _useState10[1];
+  var _useState11 = (0,external_react_.useState)(0),
     _useState12 = _slicedToArray(_useState11, 2),
-    loading = _useState12[0],
-    setLoading = _useState12[1];
+    totalCount = _useState12[0],
+    setTotalCount = _useState12[1];
+  var _useState13 = (0,external_react_.useState)(1),
+    _useState14 = _slicedToArray(_useState13, 2),
+    page = _useState14[0],
+    setPage = _useState14[1];
+  var _useState15 = (0,external_react_.useState)(true),
+    _useState16 = _slicedToArray(_useState15, 2),
+    loading = _useState16[0],
+    setLoading = _useState16[1];
   var showLoading = useMinLoadingTime(loading);
 
   // ── Stats state ───────────────────────────────────────────────────────────
-  var _useState13 = (0,external_react_.useState)({
+  var _useState17 = (0,external_react_.useState)({
       total: 0,
       active: 0,
       inactive: 0,
       admin: 0,
       manager: 0
     }),
-    _useState14 = _slicedToArray(_useState13, 2),
-    stats = _useState14[0],
-    setStats = _useState14[1];
-  var _useState15 = (0,external_react_.useState)(true),
-    _useState16 = _slicedToArray(_useState15, 2),
-    statsLoading = _useState16[0],
-    setStatsLoading = _useState16[1];
-
-  // ── Detail slideout state ──────────────────────────────────────────────────
-  var _useState17 = (0,external_react_.useState)(null),
     _useState18 = _slicedToArray(_useState17, 2),
-    selectedAccount = _useState18[0],
-    setSelectedAccount = _useState18[1];
-  var _useState19 = (0,external_react_.useState)(false),
+    stats = _useState18[0],
+    setStats = _useState18[1];
+  var _useState19 = (0,external_react_.useState)(true),
     _useState20 = _slicedToArray(_useState19, 2),
-    detailOpen = _useState20[0],
-    setDetailOpen = _useState20[1];
+    statsLoading = _useState20[0],
+    setStatsLoading = _useState20[1];
+  /** From GET /admin/accounts/stats — caller is platform admin (linm-soft) */
   var _useState21 = (0,external_react_.useState)(false),
     _useState22 = _slicedToArray(_useState21, 2),
-    detailLoading = _useState22[0],
-    setDetailLoading = _useState22[1];
+    canViewPlatformAdmin = _useState22[0],
+    setCanViewPlatformAdmin = _useState22[1];
 
-  // ── Package assignment state ───────────────────────────────────────────────
-  var _useState23 = (0,external_react_.useState)([]),
+  // ── Detail slideout state ──────────────────────────────────────────────────
+  var _useState23 = (0,external_react_.useState)(null),
     _useState24 = _slicedToArray(_useState23, 2),
-    allPackages = _useState24[0],
-    setAllPackages = _useState24[1];
+    selectedAccount = _useState24[0],
+    setSelectedAccount = _useState24[1];
   var _useState25 = (0,external_react_.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    assignOpen = _useState26[0],
-    setAssignOpen = _useState26[1];
-  var _useState27 = (0,external_react_.useState)(''),
+    detailOpen = _useState26[0],
+    setDetailOpen = _useState26[1];
+  var _useState27 = (0,external_react_.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    assignPackageId = _useState28[0],
-    setAssignPackageId = _useState28[1];
-  var _useState29 = (0,external_react_.useState)(function () {
-      return new Date().toISOString().slice(0, 10);
-    }),
+    detailLoading = _useState28[0],
+    setDetailLoading = _useState28[1];
+
+  // ── Package assignment state ───────────────────────────────────────────────
+  var _useState29 = (0,external_react_.useState)([]),
     _useState30 = _slicedToArray(_useState29, 2),
-    assignStartDate = _useState30[0],
-    setAssignStartDate = _useState30[1];
-  var _useState31 = (0,external_react_.useState)(''),
+    allPackages = _useState30[0],
+    setAllPackages = _useState30[1];
+  var _useState31 = (0,external_react_.useState)(false),
     _useState32 = _slicedToArray(_useState31, 2),
-    assignExpiresAt = _useState32[0],
-    setAssignExpiresAt = _useState32[1];
+    assignOpen = _useState32[0],
+    setAssignOpen = _useState32[1];
   var _useState33 = (0,external_react_.useState)(''),
     _useState34 = _slicedToArray(_useState33, 2),
-    assignNotes = _useState34[0],
-    setAssignNotes = _useState34[1];
-  var _useState35 = (0,external_react_.useState)(false),
+    assignPackageId = _useState34[0],
+    setAssignPackageId = _useState34[1];
+  var _useState35 = (0,external_react_.useState)(function () {
+      return new Date().toISOString().slice(0, 10);
+    }),
     _useState36 = _slicedToArray(_useState35, 2),
-    assigning = _useState36[0],
-    setAssigning = _useState36[1];
-
-  // ── Status toggle state ────────────────────────────────────────────────────
-  var _useState37 = (0,external_react_.useState)(null),
+    assignStartDate = _useState36[0],
+    setAssignStartDate = _useState36[1];
+  var _useState37 = (0,external_react_.useState)(''),
     _useState38 = _slicedToArray(_useState37, 2),
-    statusTargetId = _useState38[0],
-    setStatusTargetId = _useState38[1];
-  var _useState39 = (0,external_react_.useState)(false),
+    assignExpiresAt = _useState38[0],
+    setAssignExpiresAt = _useState38[1];
+  var _useState39 = (0,external_react_.useState)(''),
     _useState40 = _slicedToArray(_useState39, 2),
-    statusTargetActive = _useState40[0],
-    setStatusTargetActive = _useState40[1];
+    assignNotes = _useState40[0],
+    setAssignNotes = _useState40[1];
   var _useState41 = (0,external_react_.useState)(false),
     _useState42 = _slicedToArray(_useState41, 2),
-    statusChanging = _useState42[0],
-    setStatusChanging = _useState42[1];
+    assigning = _useState42[0],
+    setAssigning = _useState42[1];
 
-  // ── Delete state ──────────────────────────────────────────────────────────
+  // ── Status toggle state ────────────────────────────────────────────────────
   var _useState43 = (0,external_react_.useState)(null),
     _useState44 = _slicedToArray(_useState43, 2),
-    deleteTarget = _useState44[0],
-    setDeleteTarget = _useState44[1];
+    statusTargetId = _useState44[0],
+    setStatusTargetId = _useState44[1];
   var _useState45 = (0,external_react_.useState)(false),
     _useState46 = _slicedToArray(_useState45, 2),
-    deleting = _useState46[0],
-    setDeleting = _useState46[1];
+    statusTargetActive = _useState46[0],
+    setStatusTargetActive = _useState46[1];
+  var _useState47 = (0,external_react_.useState)(false),
+    _useState48 = _slicedToArray(_useState47, 2),
+    statusChanging = _useState48[0],
+    setStatusChanging = _useState48[1];
+
+  // ── Delete state ──────────────────────────────────────────────────────────
+  var _useState49 = (0,external_react_.useState)(null),
+    _useState50 = _slicedToArray(_useState49, 2),
+    deleteTarget = _useState50[0],
+    setDeleteTarget = _useState50[1];
+  var _useState51 = (0,external_react_.useState)(false),
+    _useState52 = _slicedToArray(_useState51, 2),
+    deleting = _useState52[0],
+    setDeleting = _useState52[1];
 
   // ── Reset password state ───────────────────────────────────────────────────
-  var _useState47 = (0,external_react_.useState)(null),
-    _useState48 = _slicedToArray(_useState47, 2),
-    resetTargetAccount = _useState48[0],
-    setResetTargetAccount = _useState48[1];
-  var _useState49 = (0,external_react_.useState)(false),
-    _useState50 = _slicedToArray(_useState49, 2),
-    resetting = _useState50[0],
-    setResetting = _useState50[1];
-  var _useState51 = (0,external_react_.useState)(null),
-    _useState52 = _slicedToArray(_useState51, 2),
-    tempPassword = _useState52[0],
-    setTempPassword = _useState52[1];
-  var _useState53 = (0,external_react_.useState)(false),
+  var _useState53 = (0,external_react_.useState)(null),
     _useState54 = _slicedToArray(_useState53, 2),
-    copiedPassword = _useState54[0],
-    setCopiedPassword = _useState54[1];
+    resetTargetAccount = _useState54[0],
+    setResetTargetAccount = _useState54[1];
   var _useState55 = (0,external_react_.useState)(false),
     _useState56 = _slicedToArray(_useState55, 2),
-    copiedCreatePassword = _useState56[0],
-    setCopiedCreatePassword = _useState56[1];
-  var _useState57 = (0,external_react_.useState)(''),
+    resetting = _useState56[0],
+    setResetting = _useState56[1];
+  var _useState57 = (0,external_react_.useState)(null),
     _useState58 = _slicedToArray(_useState57, 2),
-    resetNewPassword = _useState58[0],
-    setResetNewPassword = _useState58[1];
-  var _useState59 = (0,external_react_.useState)(true),
+    tempPassword = _useState58[0],
+    setTempPassword = _useState58[1];
+  var _useState59 = (0,external_react_.useState)(false),
     _useState60 = _slicedToArray(_useState59, 2),
-    resetRequireChange = _useState60[0],
-    setResetRequireChange = _useState60[1];
-  var _useState61 = (0,external_react_.useState)(''),
+    copiedPassword = _useState60[0],
+    setCopiedPassword = _useState60[1];
+  var _useState61 = (0,external_react_.useState)(false),
     _useState62 = _slicedToArray(_useState61, 2),
-    resetPasswordError = _useState62[0],
-    setResetPasswordError = _useState62[1];
+    copiedCreatePassword = _useState62[0],
+    setCopiedCreatePassword = _useState62[1];
+  var _useState63 = (0,external_react_.useState)(''),
+    _useState64 = _slicedToArray(_useState63, 2),
+    resetNewPassword = _useState64[0],
+    setResetNewPassword = _useState64[1];
+  var _useState65 = (0,external_react_.useState)(true),
+    _useState66 = _slicedToArray(_useState65, 2),
+    resetRequireChange = _useState66[0],
+    setResetRequireChange = _useState66[1];
+  var _useState67 = (0,external_react_.useState)(''),
+    _useState68 = _slicedToArray(_useState67, 2),
+    resetPasswordError = _useState68[0],
+    setResetPasswordError = _useState68[1];
 
   // ── Edit user state ────────────────────────────────────────────────────────
-  var _useState63 = (0,external_react_.useState)(null),
-    _useState64 = _slicedToArray(_useState63, 2),
-    editTarget = _useState64[0],
-    setEditTarget = _useState64[1];
-  var _useState65 = (0,external_react_.useState)({}),
-    _useState66 = _slicedToArray(_useState65, 2),
-    editForm = _useState66[0],
-    setEditForm = _useState66[1];
-  var _useState67 = (0,external_react_.useState)([]),
-    _useState68 = _slicedToArray(_useState67, 2),
-    editAllowedCompanyCodes = _useState68[0],
-    setEditAllowedCompanyCodes = _useState68[1];
-  var _useState69 = (0,external_react_.useState)(false),
+  var _useState69 = (0,external_react_.useState)(null),
     _useState70 = _slicedToArray(_useState69, 2),
-    saving = _useState70[0],
-    setSaving = _useState70[1];
+    editTarget = _useState70[0],
+    setEditTarget = _useState70[1];
+  var _useState71 = (0,external_react_.useState)({}),
+    _useState72 = _slicedToArray(_useState71, 2),
+    editForm = _useState72[0],
+    setEditForm = _useState72[1];
+  var _useState73 = (0,external_react_.useState)([]),
+    _useState74 = _slicedToArray(_useState73, 2),
+    editAllowedCompanyCodes = _useState74[0],
+    setEditAllowedCompanyCodes = _useState74[1];
+  var _useState75 = (0,external_react_.useState)(false),
+    _useState76 = _slicedToArray(_useState75, 2),
+    saving = _useState76[0],
+    setSaving = _useState76[1];
 
   // ── Create account state (admin only) ─────────────────────────────────────
-  var _useState71 = (0,external_react_.useState)(false),
-    _useState72 = _slicedToArray(_useState71, 2),
-    createOpen = _useState72[0],
-    setCreateOpen = _useState72[1];
-  var _useState73 = (0,external_react_.useState)(false),
-    _useState74 = _slicedToArray(_useState73, 2),
-    creating = _useState74[0],
-    setCreating = _useState74[1];
-  var _useState75 = (0,external_react_.useState)({}),
-    _useState76 = _slicedToArray(_useState75, 2),
-    createFieldErrors = _useState76[0],
-    setCreateFieldErrors = _useState76[1];
-  var _useState77 = (0,external_react_.useState)([]),
+  var _useState77 = (0,external_react_.useState)(false),
     _useState78 = _slicedToArray(_useState77, 2),
-    companyOptions = _useState78[0],
-    setCompanyOptions = _useState78[1];
-  var _useState79 = (0,external_react_.useState)({
+    createOpen = _useState78[0],
+    setCreateOpen = _useState78[1];
+  var _useState79 = (0,external_react_.useState)(false),
+    _useState80 = _slicedToArray(_useState79, 2),
+    creating = _useState80[0],
+    setCreating = _useState80[1];
+  var _useState81 = (0,external_react_.useState)({}),
+    _useState82 = _slicedToArray(_useState81, 2),
+    createFieldErrors = _useState82[0],
+    setCreateFieldErrors = _useState82[1];
+  var _useState83 = (0,external_react_.useState)([]),
+    _useState84 = _slicedToArray(_useState83, 2),
+    companyOptions = _useState84[0],
+    setCompanyOptions = _useState84[1];
+  var _useState85 = (0,external_react_.useState)({
       fullName: '',
       username: '',
       email: '',
@@ -78110,9 +78379,9 @@ var AccountsManagementPage = function AccountsManagementPage() {
       departmentName: '',
       requirePasswordChange: true
     }),
-    _useState80 = _slicedToArray(_useState79, 2),
-    createForm = _useState80[0],
-    setCreateForm = _useState80[1];
+    _useState86 = _slicedToArray(_useState85, 2),
+    createForm = _useState86[0],
+    setCreateForm = _useState86[1];
 
   // ── Load stats ───────────────────────────────────────────────────────────
   // Inline effect with cancelled flag so React StrictMode's double-invoke
@@ -78123,13 +78392,15 @@ var AccountsManagementPage = function AccountsManagementPage() {
     var timer = setTimeout(function () {
       if (cancelled) return;
       adminService.getAccountStats().then(function (s) {
-        if (!cancelled) setStats({
+        if (cancelled) return;
+        setStats({
           total: s.total,
           active: s.active,
           inactive: s.inactive,
           admin: 0,
           manager: 0
         });
+        setCanViewPlatformAdmin(s.canViewPlatformAdmin === true);
       }).catch(function () {/* stats are non-critical */}).finally(function () {
         if (!cancelled) setStatsLoading(false);
       });
@@ -78143,25 +78414,31 @@ var AccountsManagementPage = function AccountsManagementPage() {
   // ── Load accounts ──────────────────────────────────────────────────────────
   // Monotonic sequence — discard stale responses when filters/page change faster than network.
   var loadSeqRef = (0,external_react_.useRef)(0);
+
+  /** Filters sent to GET /admin/accounts and /admin/accounts/export (no paging). */
+  var listQuery = (0,external_react_.useMemo)(function () {
+    return {
+      search: appliedSearch || undefined,
+      role: filters.role || undefined,
+      status: filters.statusFilter === 'active' ? 'Active' : filters.statusFilter === 'inactive' ? 'Inactive' : undefined,
+      companyCode: filters.companyCode || undefined,
+      showDeleted: filters.showDeleted || undefined,
+      showPlatformAdmin: filters.showPlatformAdmin || undefined
+    };
+  }, [appliedSearch, filters.role, filters.statusFilter, filters.companyCode, filters.showDeleted, filters.showPlatformAdmin]);
   var loadAccounts = (0,external_react_.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee() {
-    var seq, status, result, _t;
+    var seq, result, _t;
     return regenerator_default().wrap(function (_context) {
       while (1) switch (_context.prev = _context.next) {
         case 0:
           seq = ++loadSeqRef.current;
           setLoading(true);
           _context.prev = 1;
-          status = filters.statusFilter === 'active' ? 'Active' : filters.statusFilter === 'inactive' ? 'Inactive' : undefined;
           _context.next = 2;
-          return adminService.getAccounts({
-            search: appliedSearch || undefined,
-            role: filters.role || undefined,
-            status: status,
-            companyCode: filters.companyCode || undefined,
-            showDeleted: filters.showDeleted || undefined,
+          return adminService.getAccounts(AccountsManagementPage_objectSpread(AccountsManagementPage_objectSpread({}, listQuery), {}, {
             page: page,
             pageSize: PAGE_SIZE
-          });
+          }));
         case 2:
           result = _context.sent;
           if (!(seq !== loadSeqRef.current)) {
@@ -78187,7 +78464,53 @@ var AccountsManagementPage = function AccountsManagementPage() {
           return _context.stop();
       }
     }, _callee, null, [[1, 4, 5, 6]]);
-  })), [appliedSearch, filters.role, filters.statusFilter, filters.companyCode, filters.showDeleted, page, toast]);
+  })), [listQuery, page, toast]);
+
+  /** Server xlsx: current page (page + pageSize) or every row matching the filters. */
+  var runExport = (0,external_react_.useCallback)(/*#__PURE__*/function () {
+    var _ref3 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee2(currentPageOnly) {
+      var blob, _t2;
+      return regenerator_default().wrap(function (_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            setExporting(true);
+            _context2.prev = 1;
+            _context2.next = 2;
+            return adminService.exportAccounts(currentPageOnly ? AccountsManagementPage_objectSpread(AccountsManagementPage_objectSpread({}, listQuery), {}, {
+              page: page,
+              pageSize: PAGE_SIZE
+            }) : listQuery);
+          case 2:
+            blob = _context2.sent;
+            downloadBlob(blob, accountsExportFileName());
+            toast.success('Xuất Excel thành công');
+            _context2.next = 4;
+            break;
+          case 3:
+            _context2.prev = 3;
+            _t2 = _context2["catch"](1);
+            toast.fromError(_t2, 'Xuất Excel thất bại');
+          case 4:
+            _context2.prev = 4;
+            setExporting(false);
+            return _context2.finish(4);
+          case 5:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee2, null, [[1, 3, 4, 5]]);
+    }));
+    return function (_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }(), [listQuery, page, toast]);
+  var openAccountHistory = function openAccountHistory(acc) {
+    accountHistory.openHistory({
+      documentType: ACCOUNT_HISTORY_DOCUMENT_TYPE,
+      documentId: acc.id,
+      documentCode: acc.fullName || acc.username
+    });
+  };
   var commitSearch = (0,external_react_.useCallback)(function () {
     setAppliedSearch(searchQuery.trim());
     setPage(1);
@@ -78292,16 +78615,16 @@ var AccountsManagementPage = function AccountsManagementPage() {
     });
   };
   var handleCreateAccount = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee2() {
-      var errors, message, _t2;
-      return regenerator_default().wrap(function (_context2) {
-        while (1) switch (_context2.prev = _context2.next) {
+    var _ref4 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee3() {
+      var errors, message, _t3;
+      return regenerator_default().wrap(function (_context3) {
+        while (1) switch (_context3.prev = _context3.next) {
           case 0:
             if (canWrite) {
-              _context2.next = 1;
+              _context3.next = 1;
               break;
             }
-            return _context2.abrupt("return");
+            return _context3.abrupt("return");
           case 1:
             errors = {};
             if (!createForm.fullName.trim()) errors.fullName = 'Họ tên không được để trống';
@@ -78309,16 +78632,16 @@ var AccountsManagementPage = function AccountsManagementPage() {
             if (!createForm.password.trim()) errors.password = 'Mật khẩu không được để trống';else if (createForm.password.length < 6) errors.password = 'Mật khẩu tối thiểu 6 ký tự';
             if (!createForm.companyCode) errors.companyCode = 'Vui lòng chọn công ty cho tài khoản';
             if (!(Object.keys(errors).length > 0)) {
-              _context2.next = 2;
+              _context3.next = 2;
               break;
             }
             setCreateFieldErrors(errors);
-            return _context2.abrupt("return");
+            return _context3.abrupt("return");
           case 2:
             setCreating(true);
             setCreateFieldErrors({});
-            _context2.prev = 3;
-            _context2.next = 4;
+            _context3.prev = 3;
+            _context3.next = 4;
             return adminService.createAccount({
               fullName: createForm.fullName.trim(),
               username: createForm.username.trim(),
@@ -78334,7 +78657,7 @@ var AccountsManagementPage = function AccountsManagementPage() {
             });
           case 4:
             toast.success('Tạo tài khoản thành công');
-            _context2.next = 5;
+            _context3.next = 5;
             return loadAccounts();
           case 5:
             setStatsLoading(true);
@@ -78350,66 +78673,66 @@ var AccountsManagementPage = function AccountsManagementPage() {
               return setStatsLoading(false);
             });
             setCreateOpen(false);
-            _context2.next = 7;
+            _context3.next = 7;
             break;
           case 6:
-            _context2.prev = 6;
-            _t2 = _context2["catch"](3);
-            message = (_t2 === null || _t2 === void 0 ? void 0 : _t2.message) || 'Không thể tạo tài khoản';
+            _context3.prev = 6;
+            _t3 = _context3["catch"](3);
+            message = (_t3 === null || _t3 === void 0 ? void 0 : _t3.message) || 'Không thể tạo tài khoản';
             setCreateFieldErrors({
               _general: message
             });
-            toast.fromError(_t2, 'Không thể tạo tài khoản');
+            toast.fromError(_t3, 'Không thể tạo tài khoản');
           case 7:
-            _context2.prev = 7;
+            _context3.prev = 7;
             setCreating(false);
-            return _context2.finish(7);
+            return _context3.finish(7);
           case 8:
           case "end":
-            return _context2.stop();
+            return _context3.stop();
         }
-      }, _callee2, null, [[3, 6, 7, 8]]);
+      }, _callee3, null, [[3, 6, 7, 8]]);
     }));
     return function handleCreateAccount() {
-      return _ref3.apply(this, arguments);
+      return _ref4.apply(this, arguments);
     };
   }();
 
   // ── Open detail ────────────────────────────────────────────────────────────
   var openDetail = (0,external_react_.useCallback)(/*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee3(account) {
-      var detail, _t3;
-      return regenerator_default().wrap(function (_context3) {
-        while (1) switch (_context3.prev = _context3.next) {
+    var _ref5 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee4(account) {
+      var detail, _t4;
+      return regenerator_default().wrap(function (_context4) {
+        while (1) switch (_context4.prev = _context4.next) {
           case 0:
             setDetailOpen(true);
             setDetailLoading(true);
             setSelectedAccount(null);
-            _context3.prev = 1;
-            _context3.next = 2;
+            _context4.prev = 1;
+            _context4.next = 2;
             return adminService.getAccountDetail(account.id);
           case 2:
-            detail = _context3.sent;
+            detail = _context4.sent;
             setSelectedAccount(detail);
-            _context3.next = 4;
+            _context4.next = 4;
             break;
           case 3:
-            _context3.prev = 3;
-            _t3 = _context3["catch"](1);
+            _context4.prev = 3;
+            _t4 = _context4["catch"](1);
             toast.error('Không thể tải thông tin tài khoản');
             setDetailOpen(false);
           case 4:
-            _context3.prev = 4;
+            _context4.prev = 4;
             setDetailLoading(false);
-            return _context3.finish(4);
+            return _context4.finish(4);
           case 5:
           case "end":
-            return _context3.stop();
+            return _context4.stop();
         }
-      }, _callee3, null, [[1, 3, 4, 5]]);
+      }, _callee4, null, [[1, 3, 4, 5]]);
     }));
-    return function (_x) {
-      return _ref4.apply(this, arguments);
+    return function (_x2) {
+      return _ref5.apply(this, arguments);
     };
   }(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -78428,27 +78751,27 @@ var AccountsManagementPage = function AccountsManagementPage() {
     setAssignNotes('');
   };
   var handleAssignPackage = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee4() {
-      var assignment, _t4;
-      return regenerator_default().wrap(function (_context4) {
-        while (1) switch (_context4.prev = _context4.next) {
+    var _ref6 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee5() {
+      var assignment, _t5;
+      return regenerator_default().wrap(function (_context5) {
+        while (1) switch (_context5.prev = _context5.next) {
           case 0:
             if (!(!selectedAccount || !assignPackageId)) {
-              _context4.next = 1;
+              _context5.next = 1;
               break;
             }
-            return _context4.abrupt("return");
+            return _context5.abrupt("return");
           case 1:
             setAssigning(true);
-            _context4.prev = 2;
-            _context4.next = 3;
+            _context5.prev = 2;
+            _context5.next = 3;
             return adminService.assignPackage(selectedAccount.id, {
               packageId: assignPackageId,
               expiresAt: assignExpiresAt ? new Date(assignExpiresAt).toISOString() : null,
               notes: assignNotes || undefined
             });
           case 3:
-            assignment = _context4.sent;
+            assignment = _context5.sent;
             setSelectedAccount(function (prev) {
               return prev ? AccountsManagementPage_objectSpread(AccountsManagementPage_objectSpread({}, prev), {}, {
                 packages: [].concat((0,toConsumableArray/* default */.A)(prev.packages), [assignment])
@@ -78464,42 +78787,42 @@ var AccountsManagementPage = function AccountsManagementPage() {
             toast.success('Đã gán gói quyền thành công');
             setAssignOpen(false);
             resetAssignForm();
-            _context4.next = 5;
+            _context5.next = 5;
             break;
           case 4:
-            _context4.prev = 4;
-            _t4 = _context4["catch"](2);
+            _context5.prev = 4;
+            _t5 = _context5["catch"](2);
             toast.error('Không thể gán gói quyền');
           case 5:
-            _context4.prev = 5;
+            _context5.prev = 5;
             setAssigning(false);
-            return _context4.finish(5);
+            return _context5.finish(5);
           case 6:
           case "end":
-            return _context4.stop();
+            return _context5.stop();
         }
-      }, _callee4, null, [[2, 4, 5, 6]]);
+      }, _callee5, null, [[2, 4, 5, 6]]);
     }));
     return function handleAssignPackage() {
-      return _ref5.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
 
   // ── Remove package ─────────────────────────────────────────────────────────
   var handleRemovePackage = /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee5(assignmentId) {
-      var _t5;
-      return regenerator_default().wrap(function (_context5) {
-        while (1) switch (_context5.prev = _context5.next) {
+    var _ref7 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee6(assignmentId) {
+      var _t6;
+      return regenerator_default().wrap(function (_context6) {
+        while (1) switch (_context6.prev = _context6.next) {
           case 0:
             if (selectedAccount) {
-              _context5.next = 1;
+              _context6.next = 1;
               break;
             }
-            return _context5.abrupt("return");
+            return _context6.abrupt("return");
           case 1:
-            _context5.prev = 1;
-            _context5.next = 2;
+            _context6.prev = 1;
+            _context6.next = 2;
             return adminService.removePackage(selectedAccount.id, assignmentId);
           case 2:
             setSelectedAccount(function (prev) {
@@ -78517,20 +78840,20 @@ var AccountsManagementPage = function AccountsManagementPage() {
               });
             });
             toast.success('Đã xóa gói quyền');
-            _context5.next = 4;
+            _context6.next = 4;
             break;
           case 3:
-            _context5.prev = 3;
-            _t5 = _context5["catch"](1);
+            _context6.prev = 3;
+            _t6 = _context6["catch"](1);
             toast.error('Không thể xóa gói quyền');
           case 4:
           case "end":
-            return _context5.stop();
+            return _context6.stop();
         }
-      }, _callee5, null, [[1, 3]]);
+      }, _callee6, null, [[1, 3]]);
     }));
-    return function handleRemovePackage(_x2) {
-      return _ref6.apply(this, arguments);
+    return function handleRemovePackage(_x3) {
+      return _ref7.apply(this, arguments);
     };
   }();
 
@@ -78540,21 +78863,21 @@ var AccountsManagementPage = function AccountsManagementPage() {
     setStatusTargetActive(currentActive);
   };
   var handleStatusChange = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee6() {
-      var newStatus, _t6;
-      return regenerator_default().wrap(function (_context6) {
-        while (1) switch (_context6.prev = _context6.next) {
+    var _ref8 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee7() {
+      var newStatus, _t7;
+      return regenerator_default().wrap(function (_context7) {
+        while (1) switch (_context7.prev = _context7.next) {
           case 0:
             if (statusTargetId) {
-              _context6.next = 1;
+              _context7.next = 1;
               break;
             }
-            return _context6.abrupt("return");
+            return _context7.abrupt("return");
           case 1:
             setStatusChanging(true);
             newStatus = !statusTargetActive;
-            _context6.prev = 2;
-            _context6.next = 3;
+            _context7.prev = 2;
+            _context7.next = 3;
             return adminService.setAccountStatus(statusTargetId, {
               isActive: newStatus
             });
@@ -78575,54 +78898,54 @@ var AccountsManagementPage = function AccountsManagementPage() {
             }
             toast.success(newStatus ? 'Đã kích hoạt tài khoản' : 'Đã vô hiệu hóa tài khoản');
             setStatusTargetId(null);
-            _context6.next = 5;
+            _context7.next = 5;
             break;
           case 4:
-            _context6.prev = 4;
-            _t6 = _context6["catch"](2);
-            toast.fromError(_t6, 'Không thể thay đổi trạng thái tài khoản');
+            _context7.prev = 4;
+            _t7 = _context7["catch"](2);
+            toast.fromError(_t7, 'Không thể thay đổi trạng thái tài khoản');
           case 5:
-            _context6.prev = 5;
+            _context7.prev = 5;
             setStatusChanging(false);
-            return _context6.finish(5);
+            return _context7.finish(5);
           case 6:
           case "end":
-            return _context6.stop();
+            return _context7.stop();
         }
-      }, _callee6, null, [[2, 4, 5, 6]]);
+      }, _callee7, null, [[2, 4, 5, 6]]);
     }));
     return function handleStatusChange() {
-      return _ref7.apply(this, arguments);
+      return _ref8.apply(this, arguments);
     };
   }();
 
   // ── Delete ─────────────────────────────────────────────────────────────────
   var handleDelete = /*#__PURE__*/function () {
-    var _ref8 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee7(type) {
-      var _t7;
-      return regenerator_default().wrap(function (_context7) {
-        while (1) switch (_context7.prev = _context7.next) {
+    var _ref9 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee8(type) {
+      var _t8;
+      return regenerator_default().wrap(function (_context8) {
+        while (1) switch (_context8.prev = _context8.next) {
           case 0:
             if (deleteTarget) {
-              _context7.next = 1;
+              _context8.next = 1;
               break;
             }
-            return _context7.abrupt("return");
+            return _context8.abrupt("return");
           case 1:
             setDeleting(true);
-            _context7.prev = 2;
+            _context8.prev = 2;
             if (!(type === 'soft')) {
-              _context7.next = 4;
+              _context8.next = 4;
               break;
             }
-            _context7.next = 3;
+            _context8.next = 3;
             return adminService.softDeleteAccount(deleteTarget.id);
           case 3:
             toast.success('Đã khóa tài khoản');
-            _context7.next = 6;
+            _context8.next = 6;
             break;
           case 4:
-            _context7.next = 5;
+            _context8.next = 5;
             return adminService.hardDeleteAccount(deleteTarget.id);
           case 5:
             toast.success('Đã xóa vĩnh viễn tài khoản');
@@ -78640,24 +78963,24 @@ var AccountsManagementPage = function AccountsManagementPage() {
               setSelectedAccount(null);
             }
             setDeleteTarget(null);
-            _context7.next = 8;
+            _context8.next = 8;
             break;
           case 7:
-            _context7.prev = 7;
-            _t7 = _context7["catch"](2);
-            toast.fromError(_t7, 'Không thể xóa tài khoản');
+            _context8.prev = 7;
+            _t8 = _context8["catch"](2);
+            toast.fromError(_t8, 'Không thể xóa tài khoản');
           case 8:
-            _context7.prev = 8;
+            _context8.prev = 8;
             setDeleting(false);
-            return _context7.finish(8);
+            return _context8.finish(8);
           case 9:
           case "end":
-            return _context7.stop();
+            return _context8.stop();
         }
-      }, _callee7, null, [[2, 7, 8, 9]]);
+      }, _callee8, null, [[2, 7, 8, 9]]);
     }));
-    return function handleDelete(_x3) {
-      return _ref8.apply(this, arguments);
+    return function handleDelete(_x4) {
+      return _ref9.apply(this, arguments);
     };
   }();
 
@@ -78673,7 +78996,8 @@ var AccountsManagementPage = function AccountsManagementPage() {
       role: '',
       statusFilter: 'all',
       companyCode: '',
-      showDeleted: false
+      showDeleted: false,
+      showPlatformAdmin: false
     });
     setPage(1);
   };
@@ -78698,83 +79022,83 @@ var AccountsManagementPage = function AccountsManagementPage() {
     }
   };
   var handleResetPassword = /*#__PURE__*/function () {
-    var _ref9 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee8() {
-      var password, result, _t8;
-      return regenerator_default().wrap(function (_context8) {
-        while (1) switch (_context8.prev = _context8.next) {
+    var _ref0 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee9() {
+      var password, result, _t9;
+      return regenerator_default().wrap(function (_context9) {
+        while (1) switch (_context9.prev = _context9.next) {
           case 0:
             if (resetTargetAccount) {
-              _context8.next = 1;
+              _context9.next = 1;
               break;
             }
-            return _context8.abrupt("return");
+            return _context9.abrupt("return");
           case 1:
             password = resetNewPassword.trim();
             if (password) {
-              _context8.next = 2;
+              _context9.next = 2;
               break;
             }
             setResetPasswordError('Mật khẩu không được để trống');
-            return _context8.abrupt("return");
+            return _context9.abrupt("return");
           case 2:
             if (!(password.length < 6)) {
-              _context8.next = 3;
+              _context9.next = 3;
               break;
             }
             setResetPasswordError('Mật khẩu tối thiểu 6 ký tự');
-            return _context8.abrupt("return");
+            return _context9.abrupt("return");
           case 3:
             setResetPasswordError('');
             setResetting(true);
-            _context8.prev = 4;
-            _context8.next = 5;
+            _context9.prev = 4;
+            _context9.next = 5;
             return adminService.resetPassword(resetTargetAccount.id, {
               newPassword: password,
               requirePasswordChange: resetRequireChange
             });
           case 5:
-            result = _context8.sent;
+            result = _context9.sent;
             setTempPassword(result.temporaryPassword);
             setCopiedPassword(false);
             if (typeof result.requirePasswordChange === 'boolean') {
               setResetRequireChange(result.requirePasswordChange);
             }
             toast.success('Đã reset mật khẩu thành công');
-            _context8.next = 7;
+            _context9.next = 7;
             break;
           case 6:
-            _context8.prev = 6;
-            _t8 = _context8["catch"](4);
-            toast.fromError(_t8, 'Không thể reset mật khẩu');
+            _context9.prev = 6;
+            _t9 = _context9["catch"](4);
+            toast.fromError(_t9, 'Không thể reset mật khẩu');
           case 7:
-            _context8.prev = 7;
+            _context9.prev = 7;
             setResetting(false);
-            return _context8.finish(7);
+            return _context9.finish(7);
           case 8:
           case "end":
-            return _context8.stop();
+            return _context9.stop();
         }
-      }, _callee8, null, [[4, 6, 7, 8]]);
+      }, _callee9, null, [[4, 6, 7, 8]]);
     }));
     return function handleResetPassword() {
-      return _ref9.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }();
   var copyPasswordText = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee9(text, markCopied) {
-      var value, _t9;
-      return regenerator_default().wrap(function (_context9) {
-        while (1) switch (_context9.prev = _context9.next) {
+    var _ref1 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee0(text, markCopied) {
+      var value, _t0;
+      return regenerator_default().wrap(function (_context0) {
+        while (1) switch (_context0.prev = _context0.next) {
           case 0:
             value = text.trim();
             if (value) {
-              _context9.next = 1;
+              _context0.next = 1;
               break;
             }
-            return _context9.abrupt("return");
+            return _context0.abrupt("return");
           case 1:
-            _context9.prev = 1;
-            _context9.next = 2;
+            _context0.prev = 1;
+            _context0.next = 2;
             return navigator.clipboard.writeText(value);
           case 2:
             markCopied(true);
@@ -78782,20 +79106,20 @@ var AccountsManagementPage = function AccountsManagementPage() {
             setTimeout(function () {
               return markCopied(false);
             }, 3000);
-            _context9.next = 4;
+            _context0.next = 4;
             break;
           case 3:
-            _context9.prev = 3;
-            _t9 = _context9["catch"](1);
+            _context0.prev = 3;
+            _t0 = _context0["catch"](1);
             toast.error('Không thể sao chép');
           case 4:
           case "end":
-            return _context9.stop();
+            return _context0.stop();
         }
-      }, _callee9, null, [[1, 3]]);
+      }, _callee0, null, [[1, 3]]);
     }));
-    return function copyPasswordText(_x4, _x5) {
-      return _ref0.apply(this, arguments);
+    return function copyPasswordText(_x5, _x6) {
+      return _ref1.apply(this, arguments);
     };
   }();
   var handleCopyPassword = function handleCopyPassword() {
@@ -78859,23 +79183,23 @@ var AccountsManagementPage = function AccountsManagementPage() {
     return match !== null && match !== void 0 && match.label ? String(match.label) : departmentId;
   };
   var handleSaveEdit = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee0() {
-      var _editForm$defaultMenu, _editForm$departmentI, _editForm$departmentI2, _editForm$departmentN, _editForm$employeeId, payload, refreshed, _t0;
-      return regenerator_default().wrap(function (_context0) {
-        while (1) switch (_context0.prev = _context0.next) {
+    var _ref10 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee1() {
+      var _editForm$phoneNumber, _editForm$defaultMenu, _editForm$departmentI, _editForm$departmentI2, _editForm$departmentN, _editForm$employeeId, payload, refreshed, _t1;
+      return regenerator_default().wrap(function (_context1) {
+        while (1) switch (_context1.prev = _context1.next) {
           case 0:
             if (editTarget) {
-              _context0.next = 1;
+              _context1.next = 1;
               break;
             }
-            return _context0.abrupt("return");
+            return _context1.abrupt("return");
           case 1:
             setSaving(true);
-            _context0.prev = 2;
+            _context1.prev = 2;
             payload = {
               fullName: editForm.fullName || undefined,
               email: editForm.email || undefined,
-              phoneNumber: editForm.phoneNumber || undefined,
+              phoneNumber: ((_editForm$phoneNumber = editForm.phoneNumber) === null || _editForm$phoneNumber === void 0 ? void 0 : _editForm$phoneNumber.trim()) || undefined,
               role: editForm.role || undefined,
               gender: editForm.gender || undefined,
               dateOfBirth: editForm.dateOfBirth || null,
@@ -78887,16 +79211,16 @@ var AccountsManagementPage = function AccountsManagementPage() {
               departmentName: (_editForm$departmentI2 = editForm.departmentId) !== null && _editForm$departmentI2 !== void 0 && _editForm$departmentI2.trim() ? ((_editForm$departmentN = editForm.departmentName) === null || _editForm$departmentN === void 0 ? void 0 : _editForm$departmentN.trim()) || undefined : '',
               employeeId: ((_editForm$employeeId = editForm.employeeId) === null || _editForm$employeeId === void 0 ? void 0 : _editForm$employeeId.trim()) || ''
             };
-            _context0.next = 3;
+            _context1.next = 3;
             return adminService.updateAccount(editTarget.id, payload);
           case 3:
-            _context0.next = 4;
+            _context1.next = 4;
             return syncAccountCompanyScope(editTarget, editAllowedCompanyCodes, allPackages);
           case 4:
-            _context0.next = 5;
+            _context1.next = 5;
             return adminService.getAccountDetail(editTarget.id);
           case 5:
-            refreshed = _context0.sent;
+            refreshed = _context1.sent;
             setSelectedAccount(refreshed);
             // Update name in list if changed
             if (payload.fullName) {
@@ -78920,24 +79244,24 @@ var AccountsManagementPage = function AccountsManagementPage() {
             toast.success('Đã cập nhật thông tin thành công');
             setEditTarget(null);
             setEditForm({});
-            _context0.next = 7;
+            _context1.next = 7;
             break;
           case 6:
-            _context0.prev = 6;
-            _t0 = _context0["catch"](2);
-            toast.fromError(_t0, 'Không thể cập nhật thông tin');
+            _context1.prev = 6;
+            _t1 = _context1["catch"](2);
+            toast.fromError(_t1, 'Không thể cập nhật thông tin');
           case 7:
-            _context0.prev = 7;
+            _context1.prev = 7;
             setSaving(false);
-            return _context0.finish(7);
+            return _context1.finish(7);
           case 8:
           case "end":
-            return _context0.stop();
+            return _context1.stop();
         }
-      }, _callee0, null, [[2, 6, 7, 8]]);
+      }, _callee1, null, [[2, 6, 7, 8]]);
     }));
     return function handleSaveEdit() {
-      return _ref1.apply(this, arguments);
+      return _ref10.apply(this, arguments);
     };
   }();
   var totalPages = Math.ceil(totalCount / PAGE_SIZE);
@@ -78954,12 +79278,23 @@ var AccountsManagementPage = function AccountsManagementPage() {
     className: AccountsManagementPage_AccountsManagementPage_module.title
   }, /*#__PURE__*/external_react_["default"].createElement("i", {
     className: "fas fa-users-cog"
-  }), "Qu\u1EA3n l\xFD t\xE0i kho\u1EA3n"), canWrite && /*#__PURE__*/external_react_["default"].createElement("button", {
+  }), "Qu\u1EA3n l\xFD t\xE0i kho\u1EA3n"), /*#__PURE__*/external_react_["default"].createElement("div", {
+    className: AccountsManagementPage_AccountsManagementPage_module.headerActions
+  }, canRead && /*#__PURE__*/external_react_["default"].createElement("button", {
+    className: AccountsManagementPage_AccountsManagementPage_module.exportBtn,
+    onClick: function onClick() {
+      return setExportOpen(true);
+    },
+    disabled: exporting || showLoading || totalCount === 0,
+    title: "Xu\u1EA5t Excel"
+  }, /*#__PURE__*/external_react_["default"].createElement("i", {
+    className: exporting ? 'fas fa-spinner fa-spin' : 'fas fa-file-excel'
+  }), " Xu\u1EA5t Excel"), canWrite && /*#__PURE__*/external_react_["default"].createElement("button", {
     className: AccountsManagementPage_AccountsManagementPage_module.createAccountBtn,
     onClick: openCreateAccount
   }, /*#__PURE__*/external_react_["default"].createElement("i", {
     className: "fas fa-user-plus"
-  }), " Th\xEAm t\xE0i kho\u1EA3n")), /*#__PURE__*/external_react_["default"].createElement(AccountsStatsCards, {
+  }), " Th\xEAm t\xE0i kho\u1EA3n"))), /*#__PURE__*/external_react_["default"].createElement(AccountsStatsCards, {
     stats: stats,
     loading: statsLoading
   }), /*#__PURE__*/external_react_["default"].createElement(dist/* TableCard */.Lje, {
@@ -78971,7 +79306,8 @@ var AccountsManagementPage = function AccountsManagementPage() {
       onSearchCommit: commitSearch,
       onChange: handleFilterChange,
       onClearAll: handleClearAllFilters,
-      companies: companyOptions
+      companies: companyOptions,
+      canViewPlatformAdmin: canViewPlatformAdmin
     }),
     footer: !showLoading && accounts.length > 0 ? /*#__PURE__*/external_react_["default"].createElement(dist/* Pagination */.dKS, {
       currentPage: page,
@@ -79031,6 +79367,14 @@ var AccountsManagementPage = function AccountsManagementPage() {
       title: "Xem chi ti\u1EBFt"
     }, /*#__PURE__*/external_react_["default"].createElement("i", {
       className: "fas fa-eye"
+    })), canRead && /*#__PURE__*/external_react_["default"].createElement("button", {
+      className: AccountsManagementPage_AccountsManagementPage_module.viewBtn,
+      onClick: function onClick() {
+        return openAccountHistory(acc);
+      },
+      title: "L\u1ECBch s\u1EED thay \u0111\u1ED5i"
+    }, /*#__PURE__*/external_react_["default"].createElement("i", {
+      className: "fas fa-history"
     })), !acc.isDeleted && canWrite && /*#__PURE__*/external_react_["default"].createElement(external_react_["default"].Fragment, null, /*#__PURE__*/external_react_["default"].createElement("button", {
       className: AccountsManagementPage_AccountsManagementPage_module.resetPwdBtn,
       onClick: function onClick() {
@@ -79094,7 +79438,7 @@ var AccountsManagementPage = function AccountsManagementPage() {
     className: AccountsManagementPage_AccountsManagementPage_module.detailName
   }, selectedAccount.fullName), /*#__PURE__*/external_react_["default"].createElement("div", {
     className: AccountsManagementPage_AccountsManagementPage_module.detailEmail
-  }, (_ref10 = (_selectedAccount$emai = selectedAccount.email) !== null && _selectedAccount$emai !== void 0 ? _selectedAccount$emai : selectedAccount.phone) !== null && _ref10 !== void 0 ? _ref10 : "@".concat(selectedAccount.username)), /*#__PURE__*/external_react_["default"].createElement("div", {
+  }, (_ref11 = (_selectedAccount$emai = selectedAccount.email) !== null && _selectedAccount$emai !== void 0 ? _selectedAccount$emai : selectedAccount.phone) !== null && _ref11 !== void 0 ? _ref11 : "@".concat(selectedAccount.username)), /*#__PURE__*/external_react_["default"].createElement("div", {
     className: AccountsManagementPage_AccountsManagementPage_module.detailMeta
   }, ((_selectedAccount$role = selectedAccount.roles) !== null && _selectedAccount$role !== void 0 && _selectedAccount$role.length ? selectedAccount.roles : [selectedAccount.role]).map(function (r) {
     return /*#__PURE__*/external_react_["default"].createElement("span", {
@@ -79103,7 +79447,15 @@ var AccountsManagementPage = function AccountsManagementPage() {
     }, getRoleLabel(r));
   }), /*#__PURE__*/external_react_["default"].createElement("span", {
     className: "".concat(AccountsManagementPage_AccountsManagementPage_module.statusBadge, " ").concat(selectedAccount.isActive ? AccountsManagementPage_AccountsManagementPage_module.active : AccountsManagementPage_AccountsManagementPage_module.inactive)
-  }, selectedAccount.isActive ? 'Hoạt động' : 'Không hoạt động'))), canWrite && /*#__PURE__*/external_react_["default"].createElement("button", {
+  }, selectedAccount.isActive ? 'Hoạt động' : 'Không hoạt động'))), canRead && /*#__PURE__*/external_react_["default"].createElement("button", {
+    className: AccountsManagementPage_AccountsManagementPage_module.editInfoBtn,
+    onClick: function onClick() {
+      return openAccountHistory(selectedAccount);
+    },
+    title: "L\u1ECBch s\u1EED thay \u0111\u1ED5i"
+  }, /*#__PURE__*/external_react_["default"].createElement("i", {
+    className: "fas fa-history"
+  }), " L\u1ECBch s\u1EED"), canWrite && /*#__PURE__*/external_react_["default"].createElement("button", {
     className: AccountsManagementPage_AccountsManagementPage_module.editInfoBtn,
     onClick: function onClick() {
       return openEdit(selectedAccount);
@@ -79169,9 +79521,9 @@ var AccountsManagementPage = function AccountsManagementPage() {
     className: "fas fa-venus-mars"
   }), " Gi\u1EDBi t\xEDnh"), /*#__PURE__*/external_react_["default"].createElement("span", {
     className: AccountsManagementPage_AccountsManagementPage_module.infoValue
-  }, (_ref11 = (_accountGenderOptions = (_accountGenderOptions2 = accountGenderOptions.find(function (o) {
+  }, (_ref12 = (_accountGenderOptions = (_accountGenderOptions2 = accountGenderOptions.find(function (o) {
     return o.value === selectedAccount.gender;
-  })) === null || _accountGenderOptions2 === void 0 ? void 0 : _accountGenderOptions2.label) !== null && _accountGenderOptions !== void 0 ? _accountGenderOptions : selectedAccount.gender) !== null && _ref11 !== void 0 ? _ref11 : '—')), /*#__PURE__*/external_react_["default"].createElement("div", {
+  })) === null || _accountGenderOptions2 === void 0 ? void 0 : _accountGenderOptions2.label) !== null && _accountGenderOptions !== void 0 ? _accountGenderOptions : selectedAccount.gender) !== null && _ref12 !== void 0 ? _ref12 : '—')), /*#__PURE__*/external_react_["default"].createElement("div", {
     className: AccountsManagementPage_AccountsManagementPage_module.infoItem
   }, /*#__PURE__*/external_react_["default"].createElement("span", {
     className: AccountsManagementPage_AccountsManagementPage_module.infoLabel
@@ -79666,7 +80018,7 @@ var AccountsManagementPage = function AccountsManagementPage() {
   }, "S\u1ED1 \u0111i\u1EC7n tho\u1EA1i"), /*#__PURE__*/external_react_["default"].createElement("input", {
     type: "tel",
     className: AccountsManagementPage_AccountsManagementPage_module.input,
-    value: (_editForm$phoneNumber = editForm.phoneNumber) !== null && _editForm$phoneNumber !== void 0 ? _editForm$phoneNumber : '',
+    value: (_editForm$phoneNumber2 = editForm.phoneNumber) !== null && _editForm$phoneNumber2 !== void 0 ? _editForm$phoneNumber2 : '',
     onChange: function onChange(e) {
       return handleEditField('phoneNumber', e.target.value);
     },
@@ -80052,7 +80404,26 @@ var AccountsManagementPage = function AccountsManagementPage() {
     maxLength: 50
   }))), createFieldErrors._general && /*#__PURE__*/external_react_["default"].createElement("div", {
     className: AccountsManagementPage_AccountsManagementPage_module.formErrorText
-  }, createFieldErrors._general))));
+  }, createFieldErrors._general))), accountHistory.modalProps ? /*#__PURE__*/external_react_["default"].createElement(dist/* LinCatalogHistoryModal */.s6Z, extends_extends({}, accountHistory.modalProps, {
+    testIdPrefix: ACCOUNT_HISTORY_TEST_ID,
+    stacked: detailOpen,
+    onError: function onError(message) {
+      return toast.error(message);
+    }
+  })) : null, /*#__PURE__*/external_react_["default"].createElement(dist/* ExportConfirmModal */.uP6, {
+    isOpen: exportOpen,
+    onClose: function onClose() {
+      return setExportOpen(false);
+    },
+    currentPageCount: accounts.length,
+    totalCount: totalCount,
+    onExportCurrent: function onExportCurrent() {
+      void runExport(true);
+    },
+    onExportAll: function onExportAll() {
+      return runExport(false);
+    }
+  }));
 };
 /* harmony default export */ const AccountsManagementPage_AccountsManagementPage = (AccountsManagementPage);
 ;// ./src/pages/AccountsManagementPage/index.tsx
@@ -94087,9 +94458,9 @@ var appSettings = {
    */
   build: {
     /** Semantic version from package.json, auto-bumped on each merge to main. e.g. "1.0.42" */
-    version: "1.15.0" || 0,
+    version: "1.17.0" || 0,
     /** GitHub Actions run number — monotonically increasing. e.g. "137" */
-    number: "123" || 0,
+    number: "125" || 0,
     /** Short git commit SHA. e.g. "a1b2c3d" */
     sha: undefined || 'dev',
     /** ISO 8601 build timestamp. e.g. "2026-04-12T08:00:00Z" */
@@ -97129,7 +97500,7 @@ var scheduleLabel = function scheduleLabel(row) {
   return '—';
 };
 var JobScheduleConfigPage = function JobScheduleConfigPage() {
-  var _formatJobDate, _editing$runtimeStatu, _form$scheduleOptions2, _form$scheduleOptions3, _form$scheduleOptions4, _form$scheduleOptions5, _form$scheduleOptions6;
+  var _formatJobDate, _form$scheduleOptions2, _form$scheduleOptions3, _form$scheduleOptions4, _form$scheduleOptions5, _form$scheduleOptions6;
   (0,dist/* useNavTitle */.pSS)('Cấu hình job / lịch chạy');
   var toast = (0,dist/* useAppToast */.Sf6)();
   var navigate = (0,react_router_dist/* useNavigate */.Zp)();
@@ -97199,7 +97570,7 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
     load();
   }, [load]);
   var hasRunningJobs = rows.some(function (r) {
-    return r.runtimeStatus === 'Running';
+    return statusOf(r) === 'Running';
   });
   external_react_["default"].useEffect(function () {
     if (!hasRunningJobs) return undefined;
@@ -97220,8 +97591,14 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
   var isExternalJob = function isExternalJob(eventType) {
     return eventType === EXTERNAL_INIT || eventType === EXTERNAL_FINALIZE;
   };
-  var isRunnable = function isRunnable(eventType) {
-    return RUNNABLE_EVENT_TYPES.has(eventType);
+  /** Host flag first (`manualRun`), else the built-in seed / external-sync event types. */
+  var isRunnable = function isRunnable(row) {
+    return row.manualRun === true || RUNNABLE_EVENT_TYPES.has(row.eventType);
+  };
+  /** Hosts that send no runtimeStatus: derive it from `enabled`, same as the status badge. */
+  var statusOf = function statusOf(row) {
+    var _row$runtimeStatus;
+    return (_row$runtimeStatus = row.runtimeStatus) !== null && _row$runtimeStatus !== void 0 ? _row$runtimeStatus : row.enabled ? 'Sleep' : 'Stopped';
   };
   var startEdit = function startEdit(row) {
     var _row$scheduleCron, _row$scheduleInterval, _row$optionsJson;
@@ -97534,7 +97911,6 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
   }, "L\u1EA7n ch\u1EA1y cu\u1ED1i"), /*#__PURE__*/external_react_["default"].createElement("th", {
     align: "left"
   }, "Thao t\xE1c"))), /*#__PURE__*/external_react_["default"].createElement("tbody", null, filteredRows.map(function (r) {
-    var _r$runtimeStatus2;
     return /*#__PURE__*/external_react_["default"].createElement("tr", {
       key: r.jobKey,
       "data-testid": "job-schedule-row-".concat(r.jobKey)
@@ -97548,7 +97924,7 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
         fontFamily: 'inherit'
       }
     }, getJobEventDescription(r.eventType)) : null), /*#__PURE__*/external_react_["default"].createElement("td", null, directionLabel(r.direction)), /*#__PURE__*/external_react_["default"].createElement("td", null, /*#__PURE__*/external_react_["default"].createElement(JobsMonitoring_JobScheduleStatusBadge, {
-      status: (_r$runtimeStatus2 = r.runtimeStatus) !== null && _r$runtimeStatus2 !== void 0 ? _r$runtimeStatus2 : r.enabled ? 'Sleep' : 'Stopped',
+      status: statusOf(r),
       label: r.runtimeStatusLabel,
       message: r.runtimeMessage,
       activeCount: r.activeWorkCount
@@ -97567,14 +97943,14 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
         gap: 6,
         flexWrap: 'wrap'
       }
-    }, r.runtimeStatus === 'Running' ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
+    }, statusOf(r) === 'Running' ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
       type: "button",
       variant: "secondary",
       "data-testid": "job-schedule-progress-".concat(r.jobKey),
       onClick: function onClick() {
         return (0,navigateInAppPath/* navigateInAppPath */.l)(progressHref(r), navigate);
       }
-    }, "Xem ti\u1EBFn \u0111\u1ED9") : null, r.runtimeStatus === 'Stopped' ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
+    }, "Xem ti\u1EBFn \u0111\u1ED9") : null, statusOf(r) === 'Stopped' ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
       type: "button",
       onClick: function onClick() {
         return startJob(r);
@@ -97589,12 +97965,12 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
       },
       disabled: actionKey === "".concat(r.jobKey, "-stop"),
       "data-testid": "job-schedule-stop-".concat(r.jobKey)
-    }, actionKey === "".concat(r.jobKey, "-stop") ? 'Đang dừng…' : 'Dừng'), r.runtimeStatus !== 'Running' && isRunnable(r.eventType) ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
+    }, actionKey === "".concat(r.jobKey, "-stop") ? 'Đang dừng…' : 'Dừng'), statusOf(r) !== 'Running' && isRunnable(r) ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
       type: "button",
       onClick: function onClick() {
         return runJob(r);
       },
-      disabled: runningKey === r.jobKey || r.runtimeStatus === 'Stopped',
+      disabled: runningKey === r.jobKey || statusOf(r) === 'Stopped',
       "data-testid": "job-schedule-run-".concat(r.jobKey)
     }, runningKey === r.jobKey ? 'Đang chạy…' : 'Chạy ngay') : null, /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
       type: "button",
@@ -97619,7 +97995,7 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
       type: "button",
       onClick: save,
       disabled: saving
-    }, "L\u01B0u"), editing && isRunnable(editing.eventType) && editing.runtimeStatus !== 'Running' && editing.runtimeStatus !== 'Stopped' ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
+    }, "L\u01B0u"), editing && isRunnable(editing) && statusOf(editing) !== 'Running' && statusOf(editing) !== 'Stopped' ? /*#__PURE__*/external_react_["default"].createElement(dist/* Button */.$nd, {
       type: "button",
       variant: "secondary",
       disabled: runningKey === editing.jobKey || saving,
@@ -97703,7 +98079,7 @@ var JobScheduleConfigPage = function JobScheduleConfigPage() {
       marginBottom: 16
     }
   }, /*#__PURE__*/external_react_["default"].createElement(JobsMonitoring_JobScheduleStatusBadge, {
-    status: (_editing$runtimeStatu = editing.runtimeStatus) !== null && _editing$runtimeStatu !== void 0 ? _editing$runtimeStatu : editing.enabled ? 'Sleep' : 'Stopped',
+    status: statusOf(editing),
     label: editing.runtimeStatusLabel,
     message: editing.runtimeMessage,
     activeCount: editing.activeWorkCount
@@ -99148,17 +99524,6 @@ var JobInternalPage = function JobInternalPage() {
   }))));
 };
 /* harmony default export */ const JobsMonitoring_JobInternalPage = (JobInternalPage);
-;// ./node_modules/@babel/runtime/helpers/esm/extends.js
-function extends_extends() {
-  return extends_extends = Object.assign ? Object.assign.bind() : function (n) {
-    for (var e = 1; e < arguments.length; e++) {
-      var t = arguments[e];
-      for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-    }
-    return n;
-  }, extends_extends.apply(null, arguments);
-}
-
 ;// ./node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
 function objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(r, e) {
   if (null == r) return {};
@@ -111448,4 +111813,4 @@ var bootstrap = lifecycles.bootstrap,
 		}
 	};
 });
-//# sourceMappingURL=linm-admin.ccc4b027.js.map
+//# sourceMappingURL=linm-admin.a5266583.js.map
