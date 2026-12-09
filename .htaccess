@@ -48,6 +48,18 @@ DirectoryIndex disabled
   RewriteRule ^(hdsd/(?:.*/)?)$ $1index.html [L]
   RewriteRule ^hdsd/ - [L]
 
+  # Other static public pages — generated at build from VITE_PUBLIC_PREFIXES
+  # (scripts/static-public-pages.cjs). Same behaviour as /hdsd, only when the folder exists.
+  # /scyk/bao-su-co - static page folder when it exists on the server
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^scyk/bao-su-co$ /scyk/bao-su-co/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(scyk/bao-su-co/.*[^/])$ /$1/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(scyk/bao-su-co/(?:.*/)?)$ $1index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/scyk/bao-su-co -d
+  RewriteRule ^scyk/bao-su-co/ - [L]
+
   # Existing files (hashed MFE JS under /admin/<ver>/…) — serve as-is
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
