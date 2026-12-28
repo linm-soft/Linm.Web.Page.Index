@@ -28,6 +28,12 @@ DirectoryIndex disabled
   RewriteEngine On
   RewriteBase /
 
+  # One address per site — generated at build (scripts/canonical-host.cjs).
+  # Default: www.<host> -> <host>. VITE_CANONICAL_HOST names another host to keep. Runs first so http + other host reaches the kept host in one hop.
+  # One address per site: www.<host> -> <host> (default; VITE_CANONICAL_HOST overrides)
+  RewriteCond %{HTTP_HOST} ^www\.([^:]+) [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
   # HTTP → HTTPS before SPA fallback. Skip local dev and TLS already terminated upstream.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]

@@ -27,7 +27,7 @@ System.register(["single-spa"], function(__WEBPACK_DYNAMIC_EXPORT__, __system_co
 
 var style = document.createElement('style');
 style.setAttribute('data-linm-css', 'root');
-style.innerHTML = "\n  * { box-sizing: border-box; }\n  body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }\n  #app-root { display: flex; flex-direction: column; min-height: 100vh; }\n  #navigation { position: sticky; top: 0; z-index: 1000; background: #fff; }\n  #main-content {\n    flex: 1;\n    min-height: 0;\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n  }\n  .root-loader {\n    position: fixed; inset: 0; display: flex;\n    align-items: center; justify-content: center;\n    background: #fff; z-index: 9999;\n  }\n  .root-loader__spinner {\n    width: 48px; height: 48px;\n    border: 4px solid #e0e0e0; border-top-color: #1976d2;\n    border-radius: 50%; animation: spin 0.8s linear infinite;\n  }\n  @keyframes spin { to { transform: rotate(360deg); } }\n\n  /* Navigation transition overlay \u2014 covers the unmount/mount gap between apps */\n  #spa-nav-overlay {\n    position: fixed; inset: 0;\n    background: rgba(255, 255, 255, 0.45);\n    z-index: 9998;\n    pointer-events: none;\n    opacity: 0;\n    transition: opacity 0.12s ease;\n  }\n  #spa-nav-overlay.visible { opacity: 1; }\n\n  /* Permission bootstrap \u2014 full page until @linm/nav resolves menu/allow-list */\n  #linm-perm-bootstrap {\n    position: fixed; inset: 0;\n    display: flex; flex-direction: column;\n    align-items: center; justify-content: center;\n    gap: 16px;\n    background: #fff;\n    z-index: 10000;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.15s ease;\n  }\n  #linm-perm-bootstrap.visible {\n    opacity: 1;\n    pointer-events: auto;\n  }\n  .linm-perm-bootstrap__stage {\n    perspective: 520px;\n    width: calc(var(--linm-loading-logo-size, 64px) + 16px);\n    height: calc(var(--linm-loading-logo-size, 64px) + 16px);\n    display: flex; align-items: center; justify-content: center;\n  }\n  .linm-perm-bootstrap__logo {\n    width: var(--linm-loading-logo-size, 64px);\n    height: var(--linm-loading-logo-size, 64px);\n    object-fit: contain;\n    transform-style: preserve-3d;\n    backface-visibility: visible;\n    animation: linm-logo-3d-spin 1.8s linear infinite;\n    will-change: transform;\n  }\n  @keyframes linm-logo-3d-spin {\n    from { transform: rotateY(0deg); }\n    to { transform: rotateY(360deg); }\n  }\n  .linm-perm-bootstrap__label {\n    margin: 0;\n    color: #666;\n    font-size: 14px;\n    letter-spacing: 0.02em;\n    font-family: 'Roboto', sans-serif;\n    animation: linm-loading-pulse 1.6s ease-in-out infinite;\n  }\n  @keyframes linm-loading-pulse {\n    0%, 100% { opacity: 0.5; }\n    50% { opacity: 1; }\n  }\n\n  .linm-mfe-error {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 12px;\n    min-height: 240px;\n    padding: 32px 24px;\n    text-align: center;\n    font-family: 'Roboto', sans-serif;\n    color: #4a4a4a;\n  }\n  .linm-mfe-error__icon {\n    width: 40px; height: 40px;\n    border-radius: 50%;\n    background: #fff4e5;\n    color: #c33a00;\n    font-size: 22px;\n    font-weight: 700;\n    line-height: 40px;\n  }\n  .linm-mfe-error__title {\n    margin: 0;\n    font-size: 16px;\n    font-weight: 600;\n    color: #1a1a1a;\n  }\n  .linm-mfe-error__body {\n    margin: 0;\n    max-width: 420px;\n    font-size: 14px;\n    line-height: 1.5;\n    color: #6d6d6d;\n  }\n  .linm-mfe-error__retry {\n    margin-top: 8px;\n    padding: 8px 20px;\n    border: none;\n    border-radius: 6px;\n    background: #2563eb;\n    color: #fff;\n    font-size: 14px;\n    font-weight: 500;\n    cursor: pointer;\n  }\n  .linm-mfe-error__retry:hover { background: #1d4ed8; }\n";
+style.innerHTML = "\n  * { box-sizing: border-box; }\n  body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }\n  #app-root { display: flex; flex-direction: column; min-height: 100vh; }\n  #navigation { position: sticky; top: 0; z-index: 1000; background: #fff; }\n  #main-content {\n    flex: 1;\n    min-height: 0;\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n  }\n  .root-loader {\n    position: fixed; inset: 0; display: flex;\n    align-items: center; justify-content: center;\n    background: #fff; z-index: 9999;\n  }\n  .root-loader__spinner {\n    width: 48px; height: 48px;\n    border: 4px solid #e0e0e0; border-top-color: #1976d2;\n    border-radius: 50%; animation: spin 0.8s linear infinite;\n  }\n  @keyframes spin { to { transform: rotate(360deg); } }\n\n  /* Navigation transition overlay \u2014 covers the unmount/mount gap between apps */\n  #spa-nav-overlay {\n    position: fixed; inset: 0;\n    background: rgba(255, 255, 255, 0.45);\n    z-index: 9998;\n    pointer-events: none;\n    opacity: 0;\n    transition: opacity 0.12s ease;\n  }\n  #spa-nav-overlay.visible { opacity: 1; }\n\n  /* Permission bootstrap \u2014 full page until @linm/nav resolves menu/allow-list */\n  #linm-perm-bootstrap {\n    position: fixed; inset: 0;\n    display: flex; flex-direction: column;\n    align-items: center; justify-content: center;\n    gap: 16px;\n    background: #fff;\n    z-index: 10000;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.15s ease;\n  }\n  #linm-perm-bootstrap.visible {\n    opacity: 1;\n    pointer-events: auto;\n  }\n  .linm-perm-bootstrap__stage {\n    perspective: 520px;\n    width: calc(var(--linm-loading-logo-size, 64px) + 16px);\n    height: calc(var(--linm-loading-logo-size, 64px) + 16px);\n    display: flex; align-items: center; justify-content: center;\n  }\n  .linm-perm-bootstrap__logo {\n    width: var(--linm-loading-logo-size, 64px);\n    height: var(--linm-loading-logo-size, 64px);\n    object-fit: contain;\n    transform-style: preserve-3d;\n    backface-visibility: visible;\n    animation: linm-logo-3d-spin 1.8s linear infinite;\n    will-change: transform;\n  }\n  @keyframes linm-logo-3d-spin {\n    from { transform: rotateY(0deg); }\n    to { transform: rotateY(360deg); }\n  }\n  .linm-perm-bootstrap__label {\n    margin: 0;\n    color: #666;\n    font-size: 14px;\n    letter-spacing: 0.02em;\n    font-family: 'Roboto', sans-serif;\n    animation: linm-loading-pulse 1.6s ease-in-out infinite;\n  }\n  @keyframes linm-loading-pulse {\n    0%, 100% { opacity: 0.5; }\n    50% { opacity: 1; }\n  }\n\n  .linm-mfe-error {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 12px;\n    min-height: 240px;\n    padding: 32px 24px;\n    text-align: center;\n    font-family: 'Roboto', sans-serif;\n    color: #4a4a4a;\n  }\n  .linm-mfe-error__icon {\n    width: 40px; height: 40px;\n    border-radius: 50%;\n    background: #fff4e5;\n    color: #c33a00;\n    font-size: 22px;\n    font-weight: 700;\n    line-height: 40px;\n  }\n  .linm-mfe-error__title {\n    margin: 0;\n    font-size: 16px;\n    font-weight: 600;\n    color: #1a1a1a;\n  }\n  .linm-mfe-error__body {\n    margin: 0;\n    max-width: 420px;\n    font-size: 14px;\n    line-height: 1.5;\n    color: #6d6d6d;\n  }\n  .linm-mfe-error__retry {\n    margin-top: 8px;\n    padding: 8px 20px;\n    border: none;\n    border-radius: 6px;\n    background: #2563eb;\n    color: #fff;\n    font-size: 14px;\n    font-weight: 500;\n    cursor: pointer;\n  }\n  .linm-mfe-error__retry:hover { background: #1d4ed8; }\n\n  /* Maintenance \u2014 covers everything, the permission bootstrap (10000) included; sizes follow ErrorPage */\n  #linm-maintenance {\n    position: fixed; inset: 0;\n    display: flex;\n    overflow-y: auto;\n    overscroll-behavior: contain;\n    background: var(--ds-color-bg-subtle, #f6f6f6);\n    z-index: 2147483000;\n    font-family: 'Roboto', sans-serif;\n    text-align: center;\n  }\n  .linm-maintenance__card {\n    width: calc(100% - 32px);\n    max-width: 480px;\n    margin: auto; /* centres, and still scrolls from the top when the screen is short */\n    padding: 48px 32px;\n    background: #fff;\n    border-radius: 16px;\n    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);\n  }\n  .linm-maintenance__logo {\n    display: block;\n    margin: -24px auto 16px;\n    object-fit: contain;\n  }\n  .linm-maintenance__title {\n    margin: 0 0 16px;\n    font-size: 24px;\n    font-weight: 600;\n    line-height: 1.3;\n    text-wrap: balance;\n    color: var(--ds-color-text-heading, #1a1a1a);\n  }\n  .linm-maintenance__sub {\n    margin: 0 0 8px;\n    text-wrap: balance;\n    font-size: 16px;\n    line-height: 1.6;\n    color: var(--ds-color-text-secondary, #4a4a4a);\n  }\n  .linm-maintenance__ends-at { color: var(--ds-color-text-heading, #1a1a1a); }\n  .linm-maintenance__past-time { font-weight: 600; white-space: nowrap; }\n  .linm-maintenance__time {\n    display: block;\n    font-size: clamp(56px, 18vw, 72px);\n    font-weight: 800;\n    line-height: 1.1;\n    font-variant-numeric: tabular-nums;\n    color: var(--ds-color-primary, #2563eb);\n  }\n  .linm-maintenance__date {\n    display: block;\n    margin-top: 4px;\n    font-size: 18px;\n    font-weight: 600;\n  }\n  .linm-maintenance__auto {\n    margin: 24px 0;\n    font-size: 16px;\n    line-height: 1.6;\n    text-wrap: balance;\n    color: var(--ds-color-text-secondary, #4a4a4a);\n  }\n  .linm-maintenance__recheck {\n    min-height: 44px;\n    padding: 10px 24px;\n    border: none;\n    border-radius: 8px;\n    background: var(--ds-color-primary, #2563eb);\n    color: #fff;\n    font: inherit;\n    font-size: 15px;\n    font-weight: 500;\n    cursor: pointer;\n  }\n  .linm-maintenance__recheck:hover { background: var(--ds-color-primary-dark, #1e40af); }\n  .linm-maintenance__recheck:disabled { opacity: 0.6; cursor: default; }\n  .linm-maintenance__status {\n    min-height: 21px; /* reserved, so the card does not jump */\n    margin: 16px 0 0;\n    font-size: 14px;\n    line-height: 1.5;\n    text-wrap: balance;\n    color: var(--ds-color-text-secondary, #4a4a4a);\n  }\n  /* Narrow phone: the status takes two lines */\n  @media (max-width: 389px) {\n    .linm-maintenance__status { min-height: 42px; }\n  }\n  /* Phone held sideways: keep the reopen time on the first screenful */\n  @media (max-height: 500px) {\n    .linm-maintenance__card { padding-top: 16px; padding-bottom: 16px; }\n    .linm-maintenance__logo { margin: 0 auto; }\n    .linm-maintenance__title { margin-bottom: 4px; }\n    .linm-maintenance__sub { margin-bottom: 0; }\n    .linm-maintenance__auto { margin: 8px 0 12px; }\n    .linm-maintenance__status { margin-top: 8px; }\n  }\n";
 document.head.appendChild(style);
 
 /***/ },
@@ -7007,17 +7007,382 @@ function getOrCreateBrowserDeviceId() {
 ;// ./src/libs/auth/refreshOutcome.ts
 /** Pure decisions for the token-refresh path (no I/O). */
 
-/** thrown fetch → 'network'; response.ok → 'ok'; any other response → 'rejected'. */
+/** maintenance answer → 'maintenance'; thrown fetch → 'network'; response.ok → 'ok'; any other response → 'rejected'. */
 function classifyRefresh(r) {
+  if (r.maintenance) return 'maintenance';
   if (r.thrown) return 'network';
   return r.ok ? 'ok' : 'rejected';
 }
 
-/** What the 401 handler does next. Outside offline scopes 'network' behaves like 'rejected' (today's behaviour). */
+/** What the 401 handler does next. 'maintenance' never ends the session. Outside offline scopes 'network' behaves like 'rejected' (today's behaviour). */
 function afterRefresh(result, inOfflineScope) {
   if (result === 'ok') return 'retry';
+  if (result === 'maintenance') return 'keep-session';
   if (result === 'network' && inOfflineScope) return 'keep-session';
   return 'end-session';
+}
+;// ./src/libs/maintenance/maintenanceState.ts
+
+
+function maintenanceState_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function maintenanceState_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? maintenanceState_ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : maintenanceState_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+
+/**
+ * "Is the server under maintenance?" The API answers 503 + SYSTEM_MAINTENANCE while it is moved;
+ * the shell remembers that (with the reopen time) and keeps saying so when no server answers.
+ * Only an API answer below 500 from the reporting source ends it.
+ */
+
+var MAINTENANCE_EVENT = 'linm:maintenance:changed'; // CustomEvent<MaintenanceState | null>
+var MAINTENANCE_STORAGE_KEY = 'linm.maintenance.v1';
+var RECHECK_MS = 60000;
+/** A server that was switched off may never answer; give up on a status check after this. */
+var RECHECK_TIMEOUT_MS = 10000;
+var ERROR_CODE = 'SYSTEM_MAINTENANCE';
+var state = null;
+var checkFetch = null;
+var timer = null;
+var apiSucceeded = false;
+var checking = null;
+
+// Requests are numbered at start, so a late answer cannot undo something newer than itself.
+var sequence = 0;
+var reportedAt = 0; // last request started when maintenance was last reported
+var clearedAt = 0; // last request started when maintenance was last cleared
+var stateFrom = 0; // the request whose answer set the current state
+
+function getMaintenance() {
+  return state;
+}
+function hadApiSuccess() {
+  return apiSucceeded;
+}
+
+/** Null when `url` is not an API call (no '/api/v1') or is a health check. */
+function apiSourceOf(url) {
+  var _match$;
+  var parsed;
+  try {
+    parsed = new URL(url, window.location.href);
+  } catch (_unused) {
+    return null;
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+  var match = /^(.*?\/api\/v1)(\/.*)?$/.exec(parsed.pathname);
+  if (!match || /^\/health(\/|$)/.test((_match$ = match[2]) !== null && _match$ !== void 0 ? _match$ : '')) return null;
+  return parsed.origin + match[1];
+}
+function isPast(endsAtUtc) {
+  return endsAtUtc !== null && Date.parse(endsAtUtc) <= Date.now();
+}
+function save(next) {
+  try {
+    if (next) {
+      localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify({
+        source: next.source,
+        endsAtUtc: next.endsAtUtc
+      }));
+    } else {
+      localStorage.removeItem(MAINTENANCE_STORAGE_KEY);
+    }
+  } catch (_unused2) {
+    // Storage blocked or full: the state still holds for this page.
+  }
+}
+
+/** Assign the window copy and store, then announce; nothing happens when nothing changed. */
+function publish(next) {
+  var unchanged = next === null ? state === null : state !== null && state.source === next.source && state.endsAtUtc === next.endsAtUtc && state.overdue === next.overdue;
+  if (unchanged) return;
+  state = next;
+  window.__LINM_MAINTENANCE__ = next;
+  save(next);
+  if (next && timer === null) {
+    timer = setInterval(function () {
+      return void recheckMaintenance();
+    }, RECHECK_MS);
+  } else if (!next && timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+  window.dispatchEvent(new CustomEvent(MAINTENANCE_EVENT, {
+    detail: next
+  }));
+}
+function report(source, endsAtUtc, startedAt) {
+  reportedAt = sequence;
+  // A late answer to an older request must not replace a newer reopen time.
+  if (state && startedAt < stateFrom) return;
+  stateFrom = startedAt;
+  publish({
+    source: source,
+    endsAtUtc: endsAtUtc,
+    overdue: isPast(endsAtUtc)
+  });
+}
+
+/** The reopen time of a maintenance answer, or undefined when the 503 is something else. */
+function readMaintenance(_x) {
+  return _readMaintenance.apply(this, arguments);
+}
+/** True when this very answer says the server is under maintenance, whatever the current state is. */
+function _readMaintenance() {
+  _readMaintenance = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee2(response) {
+    var _body$error, _body$data, body, endsAt, _t;
+    return regenerator_default().wrap(function (_context2) {
+      while (1) switch (_context2.prev = _context2.next) {
+        case 0:
+          if (!(response.status !== 503)) {
+            _context2.next = 1;
+            break;
+          }
+          return _context2.abrupt("return", undefined);
+        case 1:
+          _context2.prev = 1;
+          _context2.next = 2;
+          return response.clone().json();
+        case 2:
+          body = _context2.sent;
+          if (!((body === null || body === void 0 || (_body$error = body.error) === null || _body$error === void 0 ? void 0 : _body$error.errorCode) !== ERROR_CODE)) {
+            _context2.next = 3;
+            break;
+          }
+          return _context2.abrupt("return", undefined);
+        case 3:
+          endsAt = (_body$data = body.data) === null || _body$data === void 0 ? void 0 : _body$data.endsAtUtc;
+          return _context2.abrupt("return", {
+            endsAtUtc: typeof endsAt === 'string' && !Number.isNaN(Date.parse(endsAt)) ? endsAt : null
+          });
+        case 4:
+          _context2.prev = 4;
+          _t = _context2["catch"](1);
+          return _context2.abrupt("return", undefined);
+        case 5:
+        case "end":
+          return _context2.stop();
+      }
+    }, _callee2, null, [[1, 4]]);
+  }));
+  return _readMaintenance.apply(this, arguments);
+}
+function isMaintenanceResponse(_x2) {
+  return _isMaintenanceResponse.apply(this, arguments);
+}
+
+/** True for the error thrown in place of a maintenance answer inside an offline scope. */
+function _isMaintenanceResponse() {
+  _isMaintenanceResponse = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee3(response) {
+    var _t2, _t3;
+    return regenerator_default().wrap(function (_context3) {
+      while (1) switch (_context3.prev = _context3.next) {
+        case 0:
+          _context3.next = 1;
+          return readMaintenance(response);
+        case 1:
+          _t2 = _context3.sent;
+          _t3 = undefined;
+          return _context3.abrupt("return", _t2 !== _t3);
+        case 2:
+        case "end":
+          return _context3.stop();
+      }
+    }, _callee3);
+  }));
+  return _isMaintenanceResponse.apply(this, arguments);
+}
+function isMaintenanceError(error) {
+  return (error === null || error === void 0 ? void 0 : error.code) === ERROR_CODE;
+}
+
+/** Apply one answer to the state. True when it is a maintenance answer. */
+function apply(_x3, _x4, _x5) {
+  return _apply.apply(this, arguments);
+}
+function _apply() {
+  _apply = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee4(source, response, startedAt) {
+    var _state, maintenance;
+    return regenerator_default().wrap(function (_context4) {
+      while (1) switch (_context4.prev = _context4.next) {
+        case 0:
+          if (!(response.status < 500)) {
+            _context4.next = 1;
+            break;
+          }
+          if (((_state = state) === null || _state === void 0 ? void 0 : _state.source) === source && startedAt > reportedAt) {
+            clearedAt = sequence;
+            publish(null);
+          }
+          return _context4.abrupt("return", false);
+        case 1:
+          _context4.next = 2;
+          return readMaintenance(response);
+        case 2:
+          maintenance = _context4.sent;
+          if (maintenance) {
+            _context4.next = 3;
+            break;
+          }
+          return _context4.abrupt("return", false);
+        case 3:
+          if (startedAt > clearedAt) report(source, maintenance.endsAtUtc, startedAt);
+          return _context4.abrupt("return", true);
+        case 4:
+        case "end":
+          return _context4.stop();
+      }
+    }, _callee4);
+  }));
+  return _apply.apply(this, arguments);
+}
+function observeFetch(native) {
+  checkFetch = checkFetch !== null && checkFetch !== void 0 ? checkFetch : native;
+  return /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee(input, init) {
+      var url, source, startedAt, response, _window$__LINM_OFFLIN, inOfflineScope;
+      return regenerator_default().wrap(function (_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+            source = apiSourceOf(url);
+            if (!(source === null)) {
+              _context.next = 1;
+              break;
+            }
+            return _context.abrupt("return", native(input, init));
+          case 1:
+            startedAt = ++sequence;
+            _context.next = 2;
+            return native(input, init);
+          case 2:
+            response = _context.sent;
+            if (response.status < 500) apiSucceeded = true;
+            _context.next = 3;
+            return apply(source, response, startedAt);
+          case 3:
+            if (!_context.sent) {
+              _context.next = 4;
+              break;
+            }
+            inOfflineScope = loadedOfflineScope(window.__LINM_DOC_OFFLINE_SCOPE__, window.location.pathname, (_window$__LINM_OFFLIN = window.__LINM_OFFLINE_SCOPES__) !== null && _window$__LINM_OFFLIN !== void 0 ? _window$__LINM_OFFLIN : []) !== null; // Offline-capable pages already handle a lost network; give them exactly that.
+            if (!inOfflineScope) {
+              _context.next = 4;
+              break;
+            }
+            throw Object.assign(new TypeError('Failed to fetch'), {
+              code: ERROR_CODE
+            });
+          case 4:
+            return _context.abrupt("return", response);
+          case 5:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return function (_x6, _x7) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+}
+
+/** Ask the reporting source whether it is open again. Does not count as an API success of the page. */
+function recheckMaintenance() {
+  // One request at a time: the timer and the button share it.
+  checking = checking !== null && checking !== void 0 ? checking : check().finally(function () {
+    checking = null;
+  });
+  return checking;
+}
+function check() {
+  return _check.apply(this, arguments);
+}
+/** A stored state is only trusted while its reopen time is still ahead. */
+function _check() {
+  _check = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee5() {
+    var _state2, source, startedAt, abort, timeout, response, _t4;
+    return regenerator_default().wrap(function (_context5) {
+      while (1) switch (_context5.prev = _context5.next) {
+        case 0:
+          if (state) {
+            _context5.next = 1;
+            break;
+          }
+          return _context5.abrupt("return", 'open');
+        case 1:
+          if (checkFetch) {
+            _context5.next = 2;
+            break;
+          }
+          return _context5.abrupt("return", 'closed');
+        case 2:
+          _state2 = state, source = _state2.source;
+          startedAt = ++sequence;
+          abort = new AbortController();
+          timeout = setTimeout(function () {
+            return abort.abort();
+          }, RECHECK_TIMEOUT_MS);
+          _context5.prev = 3;
+          _context5.next = 4;
+          return checkFetch("".concat(source, "/system-status"), {
+            cache: 'no-store',
+            signal: abort.signal
+          });
+        case 4:
+          response = _context5.sent;
+          _context5.next = 5;
+          return apply(source, response, startedAt);
+        case 5:
+          if (!(response.status < 500 && !state)) {
+            _context5.next = 6;
+            break;
+          }
+          return _context5.abrupt("return", 'open');
+        case 6:
+          _context5.next = 8;
+          break;
+        case 7:
+          _context5.prev = 7;
+          _t4 = _context5["catch"](3);
+        case 8:
+          _context5.prev = 8;
+          clearTimeout(timeout);
+          return _context5.finish(8);
+        case 9:
+          if (state) publish(maintenanceState_objectSpread(maintenanceState_objectSpread({}, state), {}, {
+            overdue: isPast(state.endsAtUtc)
+          }));
+          return _context5.abrupt("return", 'closed');
+        case 10:
+        case "end":
+          return _context5.stop();
+      }
+    }, _callee5, null, [[3, 7, 8, 9]]);
+  }));
+  return _check.apply(this, arguments);
+}
+function restore() {
+  try {
+    var _JSON$parse;
+    var raw = localStorage.getItem(MAINTENANCE_STORAGE_KEY);
+    if (!raw) return;
+    var _ref2 = (_JSON$parse = JSON.parse(raw)) !== null && _JSON$parse !== void 0 ? _JSON$parse : {},
+      source = _ref2.source,
+      endsAtUtc = _ref2.endsAtUtc;
+    if (typeof source === 'string' && typeof endsAtUtc === 'string' && Date.parse(endsAtUtc) > Date.now()) {
+      report(source, endsAtUtc, 0);
+    } else {
+      localStorage.removeItem(MAINTENANCE_STORAGE_KEY);
+    }
+  } catch (_unused3) {
+    // Unreadable storage or value: start as open.
+  }
+}
+
+/** `native` is the unwrapped fetch, used for the status checks. */
+function startMaintenanceWatch(native) {
+  checkFetch = native;
+  if (!state) restore();
+  if (state) void recheckMaintenance();
 }
 ;// ./src/libs/auth/authTokenRefresh.ts
 
@@ -7032,7 +7397,9 @@ function authTokenRefresh_arrayLikeToArray(r, a) { (null == a || a > r.length) &
  * SSOT: @linm-soft-org/linm-web-common-components/src/services/authTokenRefresh.ts
  * Root bundles this copy — keep in sync on common-components publish.
  * Root-only: network-failed refresh keeps the session inside offline scopes (2026-11-28) — carry to common-components at the next sync.
+ * Root-only: a refresh answered with maintenance never ends the session — carry at the same sync.
  */
+
 
 
 
@@ -7167,7 +7534,7 @@ function lastRefreshResult() {
 function tryRefreshToken() {
   if (refreshPromise) return refreshPromise;
   refreshPromise = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee() {
-    var outcome, rt, _parseRefreshTokenFro, res, data, accessToken, newRefreshToken, prev, nextUser, _t, _t2;
+    var outcome, rt, _parseRefreshTokenFro, res, data, accessToken, newRefreshToken, prev, nextUser, _t, _t2, _t3, _t4, _t5, _t6;
     return regenerator_default().wrap(function (_context) {
       while (1) switch (_context.prev = _context.next) {
         case 0:
@@ -7201,41 +7568,56 @@ function tryRefreshToken() {
           _context.prev = 5;
           _t = _context["catch"](3);
           outcome = classifyRefresh({
-            thrown: true
+            thrown: true,
+            maintenance: isMaintenanceError(_t)
           });
           throw _t;
         case 6:
-          outcome = classifyRefresh({
+          _t2 = classifyRefresh;
+          _t3 = res.ok;
+          _t4 = res.status === 503;
+          if (!_t4) {
+            _context.next = 8;
+            break;
+          }
+          _context.next = 7;
+          return isMaintenanceResponse(res);
+        case 7:
+          _t4 = _context.sent;
+        case 8:
+          _t5 = _t4;
+          outcome = _t2({
             thrown: false,
-            ok: res.ok
+            ok: _t3,
+            maintenance: _t5
           });
           if (res.ok) {
-            _context.next = 7;
+            _context.next = 9;
             break;
           }
           return _context.abrupt("return", false);
-        case 7:
-          _context.next = 8;
+        case 9:
+          _context.next = 10;
           return res.json();
-        case 8:
+        case 10:
           data = _context.sent;
           accessToken = parseAccessTokenFromAuthResponse(data);
           if (accessToken) {
-            _context.next = 9;
+            _context.next = 11;
             break;
           }
           console.error('[auth] Refresh response missing access token');
           outcome = 'rejected';
           return _context.abrupt("return", false);
-        case 9:
+        case 11:
           if (!(getCrossTabTokenVersion() !== _preRefreshVersion)) {
-            _context.next = 10;
+            _context.next = 12;
             break;
           }
           console.info('[auth] Cross-tab token update detected during refresh — using peer tokens');
           outcome = getAuthToken() !== null ? 'ok' : 'rejected';
           return _context.abrupt("return", getAuthToken() !== null);
-        case 10:
+        case 12:
           setAuthTokens({
             accessToken: accessToken,
             refreshToken: (_parseRefreshTokenFro = parseRefreshTokenFromAuthResponse(data)) !== null && _parseRefreshTokenFro !== void 0 ? _parseRefreshTokenFro : undefined
@@ -7257,22 +7639,22 @@ function tryRefreshToken() {
           // Same access string is still a success — a false return hard-reloads /m/dang-nhap.
           outcome = getAuthToken() !== null ? 'ok' : 'rejected';
           return _context.abrupt("return", getAuthToken() !== null);
-        case 11:
-          _context.prev = 11;
-          _t2 = _context["catch"](2);
+        case 13:
+          _context.prev = 13;
+          _t6 = _context["catch"](2);
           // A body-read/parse failure after the server answered stays 'rejected'; only a thrown fetch is 'network'.
           if (outcome === 'ok') outcome = 'rejected';
           return _context.abrupt("return", false);
-        case 12:
-          _context.prev = 12;
+        case 14:
+          _context.prev = 14;
           lastResult = outcome;
           refreshPromise = null;
-          return _context.finish(12);
-        case 13:
+          return _context.finish(14);
+        case 15:
         case "end":
           return _context.stop();
       }
-    }, _callee, null, [[2, 11, 12, 13], [3, 5]]);
+    }, _callee, null, [[2, 13, 14, 15], [3, 5]]);
   }))();
   return refreshPromise;
 }
@@ -7345,6 +7727,7 @@ function authFetchInterceptor_objectSpread(e) { for (var r = 1; r < arguments.le
 
 
 
+
 function resolveRequestUrl(input) {
   if (typeof input === 'string') return input;
   if (input instanceof URL) return input.href;
@@ -7401,8 +7784,11 @@ function shouldAttachDeviceHeader(url) {
 function installAuthFetchInterceptor() {
   if (typeof window === 'undefined') return;
   if (window.__LINM_AUTH_FETCH_PATCHED__) return;
-  var nativeFetch = window.fetch.bind(window);
+  var rawFetch = window.fetch.bind(window);
+  // Every branch below, the token refresh included, reports maintenance answers.
+  var nativeFetch = observeFetch(rawFetch);
   setAuthRefreshNativeFetch(nativeFetch);
+  startMaintenanceWatch(rawFetch);
   window.__LINM_AUTH_FETCH_PATCHED__ = true;
   window.fetch = /*#__PURE__*/function () {
     var _ref = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee(input, init) {
@@ -7470,30 +7856,36 @@ function installAuthFetchInterceptor() {
           case 6:
             refreshed = _context.sent;
             if (refreshed) {
-              _context.next = 8;
+              _context.next = 9;
               break;
             }
-            // Applies to a document LOADED inside an offline scope (wherever it navigated since).
-            inOfflineScope = loadedOfflineScope(window.__LINM_DOC_OFFLINE_SCOPE__, window.location.pathname, (_window$__LINM_OFFLIN = window.__LINM_OFFLINE_SCOPES__) !== null && _window$__LINM_OFFLIN !== void 0 ? _window$__LINM_OFFLIN : []) !== null;
-            if (!(afterRefresh((_lastRefreshResult = lastRefreshResult()) !== null && _lastRefreshResult !== void 0 ? _lastRefreshResult : 'rejected', inOfflineScope) === 'keep-session')) {
+            if (!(getMaintenance() !== null)) {
               _context.next = 7;
               break;
             }
             return _context.abrupt("return", response);
           case 7:
-            redirectToLoginAfterAuthFailure();
+            // Applies to a document LOADED inside an offline scope (wherever it navigated since).
+            inOfflineScope = loadedOfflineScope(window.__LINM_DOC_OFFLINE_SCOPE__, window.location.pathname, (_window$__LINM_OFFLIN = window.__LINM_OFFLINE_SCOPES__) !== null && _window$__LINM_OFFLIN !== void 0 ? _window$__LINM_OFFLIN : []) !== null;
+            if (!(afterRefresh((_lastRefreshResult = lastRefreshResult()) !== null && _lastRefreshResult !== void 0 ? _lastRefreshResult : 'rejected', inOfflineScope) === 'keep-session')) {
+              _context.next = 8;
+              break;
+            }
             return _context.abrupt("return", response);
           case 8:
+            redirectToLoginAfterAuthFailure();
+            return _context.abrupt("return", response);
+          case 9:
             newToken = getAuthTokenForRetry();
             if (newToken) {
-              _context.next = 9;
+              _context.next = 10;
               break;
             }
             redirectToLoginAfterAuthFailure();
             return _context.abrupt("return", response);
-          case 9:
+          case 10:
             if (!(input instanceof Request)) {
-              _context.next = 11;
+              _context.next = 12;
               break;
             }
             headers = new Headers(input.headers);
@@ -7505,25 +7897,25 @@ function installAuthFetchInterceptor() {
             headers.set('Authorization', "Bearer ".concat(newToken));
             activeCompanyCode = getActiveCompanyCode();
             if (activeCompanyCode) headers.set(X_COMPANY_ID_HEADER, activeCompanyCode);
-            _context.next = 10;
+            _context.next = 11;
             return nativeFetch(new Request(input, {
               headers: headers
             }));
-          case 10:
-            retryResponse = _context.sent;
-            _context.next = 13;
-            break;
           case 11:
-            _context.next = 12;
-            return nativeFetch(input, buildRetryRequestInit(input, init, newToken));
-          case 12:
             retryResponse = _context.sent;
+            _context.next = 14;
+            break;
+          case 12:
+            _context.next = 13;
+            return nativeFetch(input, buildRetryRequestInit(input, init, newToken));
           case 13:
+            retryResponse = _context.sent;
+          case 14:
             if (retryResponse.status === 401) {
               redirectToLoginAfterAuthFailure();
             }
             return _context.abrupt("return", retryResponse);
-          case 14:
+          case 15:
           case "end":
             return _context.stop();
         }
@@ -7534,6 +7926,274 @@ function installAuthFetchInterceptor() {
     };
   }();
   armPreemptiveAuthRefresh();
+}
+;// ./src/libs/maintenance/maintenancePage.ts
+/**
+ * Full-page maintenance screen, drawn with plain DOM: the microfrontends may not load while the
+ * server is being moved. Offline-capable pages of a logged-in user keep working instead.
+ */
+
+
+
+
+// Constants like mfeErrorUi: the server cannot answer a label lookup now.
+var TITLE = 'Hệ thống đang bảo trì';
+var OVERDUE_TITLE = 'Bảo trì lâu hơn dự kiến';
+var COME_BACK = 'Vui lòng quay lại sau';
+var OVERDUE_BEFORE_TIME = 'Dự kiến ban đầu là ';
+var OVERDUE_AFTER_TIME = '. Hệ thống chưa mở lại, vui lòng quay lại sau.';
+var REOPENS_ITSELF = 'Trang tự mở lại khi bảo trì xong.';
+var RECHECK = 'Kiểm tra lại';
+var stillClosed = function stillClosed(time) {
+  return "V\u1EABn \u0111ang b\u1EA3o tr\xEC. Ki\u1EC3m tra l\xFAc ".concat(time, ".");
+};
+var LOGO_SIZE = 120;
+/** A page still here this long after asking to reload was not reloaded. */
+var RELOAD_WAIT_MS = 10000;
+var pad = function pad(n) {
+  return String(n).padStart(2, '0');
+};
+
+/** `22:30 ngày 28/12/2026`, in the machine's local time. */
+function formatReopenTime(iso) {
+  var d = new Date(iso);
+  return "".concat(pad(d.getHours()), ":").concat(pad(d.getMinutes()), " ng\xE0y ").concat(pad(d.getDate()), "/").concat(pad(d.getMonth() + 1), "/").concat(d.getFullYear());
+}
+function maintenancePage_element(tag, className, parent) {
+  var node = document.createElement(tag);
+  node.className = className;
+  parent.appendChild(node);
+  return node;
+}
+var clock = function clock(d) {
+  return "".concat(pad(d.getHours()), ":").concat(pad(d.getMinutes()), ":").concat(pad(d.getSeconds()));
+};
+
+/** The time still ahead is the headline; a past one only appears inside a sentence, so it cannot mislead. */
+function renderMessage(message, _ref) {
+  var endsAtUtc = _ref.endsAtUtc,
+    overdue = _ref.overdue;
+  message.textContent = '';
+  var title = maintenancePage_element('h1', 'linm-maintenance__title', message);
+  var sub = maintenancePage_element('p', 'linm-maintenance__sub', message);
+  if (endsAtUtc === null) {
+    title.textContent = TITLE;
+    sub.textContent = "".concat(COME_BACK, ".");
+    return;
+  }
+  var text = formatReopenTime(endsAtUtc);
+  if (overdue) {
+    title.textContent = OVERDUE_TITLE;
+    sub.append(OVERDUE_BEFORE_TIME);
+    var time = maintenancePage_element('span', 'linm-maintenance__past-time', sub);
+    time.dataset.testid = 'maintenance-ends-at';
+    time.textContent = text;
+    sub.append(OVERDUE_AFTER_TIME);
+    return;
+  }
+  title.textContent = TITLE;
+  sub.textContent = COME_BACK;
+  var endsAt = maintenancePage_element('div', 'linm-maintenance__ends-at', message);
+  endsAt.dataset.testid = 'maintenance-ends-at';
+  var space = text.indexOf(' ');
+  maintenancePage_element('span', 'linm-maintenance__time', endsAt).textContent = text.slice(0, space);
+  endsAt.append(' ');
+  maintenancePage_element('span', 'linm-maintenance__date', endsAt).textContent = text.slice(space + 1);
+}
+
+/** Keeps everything under `overlay` out of reach of keyboard and screen reader; returns the undo. */
+function blockPageBehind(overlay) {
+  var blocked = [];
+  var block = function block() {
+    for (var _i = 0, _Array$from = Array.from(document.body.children); _i < _Array$from.length; _i++) {
+      var child = _Array$from[_i];
+      if (child === overlay || child.hasAttribute('inert')) continue;
+      child.setAttribute('inert', '');
+      blocked.push(child);
+    }
+  };
+  block();
+  var observer = new MutationObserver(function () {
+    if (overlay.isConnected) block();else observer.disconnect();
+  });
+  observer.observe(document.body, {
+    childList: true
+  });
+  return function () {
+    observer.disconnect();
+    for (var _i2 = 0, _blocked = blocked; _i2 < _blocked.length; _i2++) {
+      var child = _blocked[_i2];
+      child.removeAttribute('inert');
+    }
+  };
+}
+function createScreen(onPress) {
+  var _branding$icon;
+  var root = document.createElement('div');
+  root.id = 'linm-maintenance';
+  root.dataset.testid = 'maintenance-page';
+  var card = maintenancePage_element('div', 'linm-maintenance__card', root);
+  var branding = window.__LINM_SHELL_BRANDING__;
+  var icon = (branding === null || branding === void 0 ? void 0 : branding.allowChangeLinmLoading) === true ? ((_branding$icon = branding.icon) !== null && _branding$icon !== void 0 ? _branding$icon : '').trim() : '';
+  if (icon) {
+    var logo = maintenancePage_element('img', 'linm-maintenance__logo', card);
+    logo.alt = '';
+    logo.width = LOGO_SIZE;
+    logo.height = LOGO_SIZE;
+    logo.addEventListener('error', function () {
+      return logo.remove();
+    });
+    logo.src = icon;
+  }
+  var message = maintenancePage_element('div', 'linm-maintenance__message', card);
+  message.setAttribute('role', 'alert');
+  maintenancePage_element('p', 'linm-maintenance__auto', card).textContent = REOPENS_ITSELF;
+  var button = maintenancePage_element('button', 'linm-maintenance__recheck', card);
+  button.type = 'button';
+  button.dataset.testid = 'maintenance-recheck';
+  button.textContent = RECHECK;
+  button.addEventListener('click', onPress);
+  var status = maintenancePage_element('p', 'linm-maintenance__status', card);
+  status.setAttribute('role', 'status');
+  status.dataset.testid = 'maintenance-check-result';
+  var shown = '';
+  /** Redrawn only on a real change: writing the same text again would make a screen reader repeat the alert. */
+  var update = function update(state) {
+    var next = "".concat(state.overdue, "|").concat(state.endsAtUtc);
+    if (next === shown) return;
+    shown = next;
+    renderMessage(message, state);
+  };
+  return {
+    root: root,
+    button: button,
+    status: status,
+    update: update
+  };
+}
+function setupMaintenancePage() {
+  var deps = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {
+    reload: function reload() {
+      return window.location.reload();
+    }
+  };
+  var screen = null;
+  var close = null;
+  /** Unknown until the screen is first shown. */
+  var loadedDuringMaintenance = null;
+  var reloaded = false;
+  var reloadWait = null;
+  var focusButton = function focusButton() {
+    var _screen;
+    return (_screen = screen) === null || _screen === void 0 ? void 0 : _screen.button.focus({
+      preventScroll: true
+    });
+  }; // a short screen stays at the top
+
+  var askReload = function askReload() {
+    if (screen) screen.button.disabled = true;
+    if (reloadWait !== null) clearTimeout(reloadWait);
+    reloadWait = setTimeout(function () {
+      reloadWait = null;
+      if (!screen) return;
+      screen.button.disabled = false;
+      if (document.activeElement === document.body) focusButton();
+    }, RELOAD_WAIT_MS);
+    deps.reload();
+  };
+  var press = function press() {
+    if (!screen || screen.button.disabled) return;
+    // Nothing left to check: the server is open and the reload did not happen.
+    if (!getMaintenance()) {
+      askReload();
+      return;
+    }
+    var _screen2 = screen,
+      button = _screen2.button,
+      status = _screen2.status,
+      root = _screen2.root;
+    var hadFocus = document.activeElement === button;
+    button.disabled = true;
+    status.textContent = '';
+    void recheckMaintenance().then(function (result) {
+      if (reloadWait !== null) return; // stays locked until the reload, or its time limit
+      button.disabled = false;
+      if (!root.isConnected) return;
+      if (hadFocus) button.focus({
+        preventScroll: true
+      });
+      if (result === 'closed') {
+        var _status$scrollIntoVie;
+        status.textContent = stillClosed(clock(new Date()));
+        (_status$scrollIntoVie = status.scrollIntoView) === null || _status$scrollIntoVie === void 0 || _status$scrollIntoVie.call(status, {
+          block: 'nearest'
+        }); // below the fold on a phone held sideways
+      }
+    });
+  };
+  var show = function show(state) {
+    if (screen) {
+      screen.update(state);
+      return;
+    }
+    loadedDuringMaintenance = loadedDuringMaintenance !== null && loadedDuringMaintenance !== void 0 ? loadedDuringMaintenance : !hadApiSuccess();
+    screen = createScreen(press);
+    screen.update(state);
+    var previousFocus = document.activeElement;
+    document.body.appendChild(screen.root);
+    var unblock = blockPageBehind(screen.root);
+    focusButton();
+    var _screen3 = screen,
+      root = _screen3.root;
+    close = function close() {
+      unblock(); // before focusing: an inert element cannot take focus
+      root.remove();
+      if (previousFocus !== null && previousFocus !== void 0 && previousFocus.isConnected) previousFocus.focus({
+        preventScroll: true
+      });
+    };
+  };
+  var hide = function hide() {
+    var _close;
+    (_close = close) === null || _close === void 0 || _close();
+    close = null;
+    screen = null;
+  };
+  var sync = function sync() {
+    var _window$__LINM_OFFLIN;
+    var state = getMaintenance();
+    if (!state) {
+      // A page that never worked has nothing to keep: load it again, with the screen left up meanwhile.
+      // Not when the screen is hidden: someone signed in and may be typing.
+      if (screen && loadedDuringMaintenance) {
+        screen.status.textContent = '';
+        if (!reloaded) {
+          reloaded = true;
+          askReload();
+        }
+        return;
+      }
+      loadedDuringMaintenance = null; // decided again the next time the screen is shown
+      hide();
+      return;
+    }
+    var worksOffline = loadedOfflineScope(window.__LINM_DOC_OFFLINE_SCOPE__, window.location.pathname, (_window$__LINM_OFFLIN = window.__LINM_OFFLINE_SCOPES__) !== null && _window$__LINM_OFFLIN !== void 0 ? _window$__LINM_OFFLIN : []) !== null && hasValidAuthToken();
+    if (worksOffline) hide();else show(state);
+  };
+
+  // Keys must not act on the page behind (Escape would close a dialog there). Registered on window in the
+  // capture phase at startup, so it runs before any app handler; default actions (Tab, Enter) still happen.
+  // A click on the card leaves focus on <body>, so that counts as the screen too.
+  window.addEventListener('keydown', function (event) {
+    if (!screen) return;
+    var target = event.target;
+    if (screen.root.contains(target) || target === document.body || target === document.documentElement) {
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  window.addEventListener(MAINTENANCE_EVENT, sync);
+  window.addEventListener('linm:auth:token-changed', sync);
+  sync();
 }
 ;// ./src/libs/auth/crossTabCompanySwitch.ts
 /**
@@ -7615,6 +8275,7 @@ var styles = __webpack_require__(721);
 
 
 
+
 // Expose before any MFE chunk evaluates topbar flags.
 window.__LINM_ENABLE_MESSAGE__ = AppSettings.ENABLE_MESSAGE;
 window.__LINM_ENABLE_NOTIFICATION__ = AppSettings.ENABLE_NOTIFICATION;
@@ -7641,6 +8302,7 @@ initializeCrossTabCompanySwitch();
 // JWT mode: patch fetch once before any MFE loads (Nav permissions, Home login, ERP API).
 if (!AppSettings.OIDC_ENABLED) {
   installAuthFetchInterceptor();
+  setupMaintenancePage();
   logInfo('[Auth] Global fetch interceptor installed (JWT refresh)');
 }
 var authenticator = Authenticator.getInstance(openIdSettings);
