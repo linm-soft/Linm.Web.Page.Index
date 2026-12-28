@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-28T17:19:51.489Z",
+  "timestamp": "2026-12-28T17:56:13.303Z",
   "publicUrl": "",
   "env": {},
   "microfrontends": {
     "@linm/root-config": {
       "url": "/linm-root-config.js",
       "filename": "linm-root-config.js",
-      "version": "1.21.0",
-      "timebuild": "2026-12-28T17:19:51.494Z",
+      "version": "1.22.0",
+      "timebuild": "2026-12-28T17:56:13.308Z",
       "env": {}
     },
     "@linm/web-home": {

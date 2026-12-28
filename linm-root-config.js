@@ -6709,6 +6709,23 @@ function rewriteForcedBffFetchUrl(requestUrl) {
   }
 }
 
+/**
+ * Keep the forced base: a released MFE may assign its own build-time URL to this shared variable, which would
+ * send every MFE to that server. The setter ignores it (a read-only property would throw inside the MFE).
+ */
+function lockForcedBffBase(rootApiUrl) {
+  Object.defineProperty(window, '__LINM_AUTH_BFF_BASE__', {
+    configurable: true,
+    enumerable: true,
+    get: function get() {
+      return rootApiUrl;
+    },
+    set: function set(value) {
+      if (value !== rootApiUrl) console.warn('[Root] FORCE_BFF_DOMAIN: ignored another API base', value);
+    }
+  });
+}
+
 /** Copy Root `VITE_API_URL` onto every MFE entry (in-memory manifest). */
 function applyForceBffDomainToManifest(manifest, rootApiUrl) {
   if (!manifest.env) manifest.env = {};
@@ -8306,7 +8323,7 @@ window.__LINM_ENABLE_NOTIFICATION__ = AppSettings.ENABLE_NOTIFICATION;
   if (!rootApi) return;
   applyForceBffDomainToManifest(manifest, rootApi);
   window.__LINM_FORCE_BFF_DOMAIN__ = true;
-  window.__LINM_AUTH_BFF_BASE__ = rootApi;
+  lockForcedBffBase(rootApi);
 })();
 
 // Webpack lazy chunks can fail after entry System.import succeeds (SPA HTML fallback).
