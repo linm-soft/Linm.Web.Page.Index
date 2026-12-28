@@ -63540,6 +63540,7 @@ function sectionRequiresLazyLoad(sectionTitle, meta) {
 
 
 
+
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function useUserPermissions_createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = useUserPermissions_unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
@@ -63614,7 +63615,7 @@ function applySectionMetaToLoadedSet(meta, target) {
 
 // ─── Cache helpers ─────────────────────────────────────────────────────────────
 
-var BUILD_HASH =  true ? "1.20.0" : 0;
+var BUILD_HASH =  true ? "1.22.0" : 0;
 var CACHE_ENABLED = "false" === 'true';
 function getTtlMs() {
   var ttl = window.__LINM_PERM_TTL_MIN__;
@@ -63823,15 +63824,17 @@ function useUserPermissions(currentPath) {
       preserveLazy,
       _permissionsRef$curre,
       _readCache,
-      _permissionsRef$curre2,
       cached,
       menuReady,
       coldBootstrap,
-      prevNavItems,
       prevSkip,
       prevLoaded,
       payload,
+      _permissionsRef$curre2,
       next,
+      prevNavItems,
+      loadedBefore,
+      skipBefore,
       _preserveLazySectionL,
       navItems,
       preservedSections,
@@ -63890,7 +63893,6 @@ function useUserPermissions(currentPath) {
             setLoading(true);
             dispatchPermissionLoading();
           }
-          prevNavItems = (_permissionsRef$curre2 = permissionsRef.current) === null || _permissionsRef$curre2 === void 0 ? void 0 : _permissionsRef$curre2.navItems;
           prevSkip = sectionSkipRef.current;
           prevLoaded = loadedSectionsRef.current;
           loadedSectionsRef.current = new Set();
@@ -63913,7 +63915,13 @@ function useUserPermissions(currentPath) {
             _context.next = 16;
             break;
           }
-          next = payload;
+          next = payload; // Section pages may land while this request is in flight — read the menu now, not before the
+          // await, and track "loaded" only for leaves that survive into the new payload.
+          prevNavItems = (_permissionsRef$curre2 = permissionsRef.current) === null || _permissionsRef$curre2 === void 0 ? void 0 : _permissionsRef$curre2.navItems;
+          loadedBefore = new Set([].concat(_toConsumableArray(prevLoaded), _toConsumableArray(loadedSectionsRef.current)));
+          skipBefore = new Map([].concat(_toConsumableArray(prevSkip), _toConsumableArray(sectionSkipRef.current)));
+          loadedSectionsRef.current = new Set();
+          sectionSkipRef.current = new Map();
           if (!preserveLazy) {
             _context.next = 15;
             break;
@@ -63931,14 +63939,14 @@ function useUserPermissions(currentPath) {
             break;
           }
           title = _step2.value;
-          if (prevLoaded.has(title)) {
+          if (loadedBefore.has(title)) {
             _context.next = 9;
             break;
           }
           return _context.abrupt("continue", 10);
         case 9:
           loadedSectionsRef.current.add(title);
-          skip = prevSkip.get(title);
+          skip = skipBefore.get(title);
           if (skip != null) sectionSkipRef.current.set(title, skip);
         case 10:
           _context.next = 8;
@@ -63998,7 +64006,7 @@ function useUserPermissions(currentPath) {
   var fetchSectionPage = (0,external_react_.useCallback)(/*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee2(sectionTitle, skip) {
       var _page$items;
-      var page, pageLeafCount;
+      var page, current, pageLeafCount;
       return regenerator_default().wrap(function (_context2) {
         while (1) switch (_context2.prev = _context2.next) {
           case 0:
@@ -64053,14 +64061,13 @@ function useUserPermissions(currentPath) {
             });
             return _context2.abrupt("return", true);
           case 8:
-            setPermissions(function (prev) {
-              if (!prev) return prev;
-              var merged = _objectSpread(_objectSpread({}, prev), {}, {
-                navItems: mergeNavItems(prev.navItems, page.items)
-              });
-              persistPermissions(merged);
-              return merged;
-            });
+            current = permissionsRef.current;
+            if (current) {
+              // applyPayload syncs permissionsRef — a path reload finishing next must see these leaves.
+              applyPayload(_objectSpread(_objectSpread({}, current), {}, {
+                navItems: mergeNavItems(current.navItems, page.items)
+              }));
+            }
             pageLeafCount = page.items.filter(function (i) {
               return !i.isGroup;
             }).length;
@@ -64080,7 +64087,7 @@ function useUserPermissions(currentPath) {
     return function (_x6, _x7) {
       return _ref2.apply(this, arguments);
     };
-  }(), [currentPath]);
+  }(), [applyPayload, currentPath]);
   var isSectionLazy = (0,external_react_.useCallback)(function (sectionTitle) {
     return sectionRequiresLazyLoad(sectionTitle, permissions === null || permissions === void 0 ? void 0 : permissions.sectionNavMeta);
   }, [permissions === null || permissions === void 0 ? void 0 : permissions.sectionNavMeta]);
@@ -64484,12 +64491,6 @@ function toNavItem(dto) {
     path: navPath
   };
 }
-function firstNavigablePath(items) {
-  var _items$find$path, _items$find;
-  return (_items$find$path = (_items$find = items.find(function (i) {
-    return isNavigableNavPath(i.path);
-  })) === null || _items$find === void 0 ? void 0 : _items$find.path) !== null && _items$find$path !== void 0 ? _items$find$path : '';
-}
 
 /**
  * Authen groups use path `#`. Sidebar treats a 1-item section with no children as a
@@ -64592,9 +64593,11 @@ function buildSectionsFromDB(navItems) {
           }));
           return 0; // continue
         }
-        var groupItem = toNavItem(group);
-        ensureSection(title, order).push(buildSectionsFromDB_objectSpread(buildSectionsFromDB_objectSpread({}, groupItem), {}, {
-          path: firstNavigablePath(children) || groupItem.path,
+
+        // No path on a group with children: click only expands/collapses. With a path, Sidebar also
+        // navigates — the page changes, the group re-opens as active, and the mobile drawer closes.
+        ensureSection(title, order).push(buildSectionsFromDB_objectSpread(buildSectionsFromDB_objectSpread({}, toNavItem(group)), {}, {
+          path: '',
           children: children
         }));
       },
@@ -65987,4 +65990,4 @@ var bootstrap = lifecycles.bootstrap,
 		}
 	};
 });
-//# sourceMappingURL=linm-nav.94540aa8.js.map
+//# sourceMappingURL=linm-nav.df893e0d.js.map
