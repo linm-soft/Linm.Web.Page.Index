@@ -7296,7 +7296,6 @@ function recheckMaintenance() {
 function check() {
   return _check.apply(this, arguments);
 }
-/** A stored state is only trusted while its reopen time is still ahead. */
 function _check() {
   _check = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee5() {
     var _state2, source, startedAt, abort, timeout, response, _t4;
@@ -7360,7 +7359,19 @@ function _check() {
   }));
   return _check.apply(this, arguments);
 }
-function restore() {
+function hostOf(source) {
+  try {
+    return new URL(source).hostname.toLowerCase();
+  } catch (_unused3) {
+    return '';
+  }
+}
+
+/**
+ * A stored state is only trusted while its reopen time is still ahead and this site still uses that server:
+ * after a move the old one stays closed for good. `apiHosts` empty = not known, so nothing is dropped for it.
+ */
+function restore(apiHosts) {
   try {
     var _JSON$parse;
     var raw = localStorage.getItem(MAINTENANCE_STORAGE_KEY);
@@ -7368,20 +7379,22 @@ function restore() {
     var _ref2 = (_JSON$parse = JSON.parse(raw)) !== null && _JSON$parse !== void 0 ? _JSON$parse : {},
       source = _ref2.source,
       endsAtUtc = _ref2.endsAtUtc;
-    if (typeof source === 'string' && typeof endsAtUtc === 'string' && Date.parse(endsAtUtc) > Date.now()) {
+    var inUse = typeof source === 'string' && (apiHosts.size === 0 || apiHosts.has(hostOf(source)));
+    if (inUse && typeof endsAtUtc === 'string' && Date.parse(endsAtUtc) > Date.now()) {
       report(source, endsAtUtc, 0);
     } else {
       localStorage.removeItem(MAINTENANCE_STORAGE_KEY);
     }
-  } catch (_unused3) {
+  } catch (_unused4) {
     // Unreadable storage or value: start as open.
   }
 }
 
-/** `native` is the unwrapped fetch, used for the status checks. */
+/** `native` is the unwrapped fetch, used for the status checks; `apiHosts` are the API hosts in use now. */
 function startMaintenanceWatch(native) {
+  var apiHosts = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : new Set();
   checkFetch = native;
-  if (!state) restore();
+  if (!state) restore(apiHosts);
   if (state) void recheckMaintenance();
 }
 ;// ./src/libs/auth/authTokenRefresh.ts
@@ -7733,7 +7746,7 @@ function resolveRequestUrl(input) {
   if (input instanceof URL) return input.href;
   return input.url;
 }
-function hostOf(raw) {
+function authFetchInterceptor_hostOf(raw) {
   if (typeof raw !== 'string' || !raw.trim()) return '';
   try {
     return new URL(raw.trim(), window.location.href).hostname.toLowerCase();
@@ -7742,16 +7755,15 @@ function hostOf(raw) {
   }
 }
 
-/** Hosts from the manifest / BFF base for this deployment. No product domain list. */
-function configuredApiHosts() {
+/** Hosts the site uses now: manifest, BFF base, runtime env. */
+function currentApiHosts() {
   var _window$__LINM_RUNTIM, _window$__LINM_MF_MAN, _window$__LINM_MF_MAN2;
   var hosts = new Set();
   var add = function add(raw) {
-    var host = hostOf(raw);
+    var host = authFetchInterceptor_hostOf(raw);
     if (host) hosts.add(host);
   };
   add(window.__LINM_AUTH_BFF_BASE__);
-  add(window.__LINM_AUTH_BFF_BUILD__);
   add((_window$__LINM_RUNTIM = window.__LINM_RUNTIME_ENV__) === null || _window$__LINM_RUNTIM === void 0 ? void 0 : _window$__LINM_RUNTIM.VITE_API_URL);
   add((_window$__LINM_MF_MAN = window.__LINM_MF_MANIFEST__) === null || _window$__LINM_MF_MAN === void 0 || (_window$__LINM_MF_MAN = _window$__LINM_MF_MAN.env) === null || _window$__LINM_MF_MAN === void 0 ? void 0 : _window$__LINM_MF_MAN.VITE_API_URL);
   var apps = (_window$__LINM_MF_MAN2 = window.__LINM_MF_MANIFEST__) === null || _window$__LINM_MF_MAN2 === void 0 ? void 0 : _window$__LINM_MF_MAN2.microfrontends;
@@ -7763,6 +7775,14 @@ function configuredApiHosts() {
       add(env === null || env === void 0 ? void 0 : env.VITE_MOBILE_API_URL);
     }
   }
+  return hosts;
+}
+
+/** Those plus the host baked in at build time. No product domain list. */
+function configuredApiHosts() {
+  var hosts = currentApiHosts();
+  var baked = authFetchInterceptor_hostOf(window.__LINM_AUTH_BFF_BUILD__);
+  if (baked) hosts.add(baked);
   return hosts;
 }
 
@@ -7788,7 +7808,7 @@ function installAuthFetchInterceptor() {
   // Every branch below, the token refresh included, reports maintenance answers.
   var nativeFetch = observeFetch(rawFetch);
   setAuthRefreshNativeFetch(nativeFetch);
-  startMaintenanceWatch(rawFetch);
+  startMaintenanceWatch(rawFetch, currentApiHosts());
   window.__LINM_AUTH_FETCH_PATCHED__ = true;
   window.fetch = /*#__PURE__*/function () {
     var _ref = _asyncToGenerator(/*#__PURE__*/regenerator_default().mark(function _callee(input, init) {
