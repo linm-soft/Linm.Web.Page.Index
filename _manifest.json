@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T18:18:49.573Z",
+  "timestamp": "2026-12-28T18:46:17.585Z",
   "publicUrl": "",
   "env": {},
   "microfrontends": {
@@ -37,10 +37,10 @@
       "default": true
     },
     "@linm/nav": {
-      "url": "/nav/1.22.0/linm-nav.df893e0d.js",
-      "filename": "linm-nav.df893e0d.js",
-      "version": "1.22.0",
-      "timebuild": "2026-12-28T18:18:49.576Z",
+      "url": "/nav/1.23.0/linm-nav.1daa8050.js",
+      "filename": "linm-nav.1daa8050.js",
+      "version": "1.23.0",
+      "timebuild": "2026-12-28T18:46:17.588Z",
       "env": {}
     },
     "@linm/m-inc": {
