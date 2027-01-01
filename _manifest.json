@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T06:28:58.826Z",
+  "timestamp": "2027-01-01T09:03:53.768Z",
   "publicUrl": "",
   "env": {},
   "microfrontends": {
@@ -50,10 +50,10 @@
       ]
     },
     "@linm/admin": {
-      "url": "/admin/1.19.0/linm-admin.684eec77.js",
-      "filename": "linm-admin.684eec77.js",
-      "version": "1.19.0",
-      "timebuild": "2026-12-31T06:28:58.832Z",
+      "url": "/admin/1.20.0/linm-admin.91b617e8.js",
+      "filename": "linm-admin.91b617e8.js",
+      "version": "1.20.0",
+      "timebuild": "2027-01-01T09:03:53.772Z",
       "routes": [
         "admin"
       ]
