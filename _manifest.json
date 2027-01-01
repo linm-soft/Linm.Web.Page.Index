@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T10:43:22.808Z",
+  "timestamp": "2027-01-01T16:07:14.950Z",
   "publicUrl": "",
   "env": {},
   "microfrontends": {
@@ -7,13 +7,15 @@
       "url": "/root-config/1.12.0/linm-root-config.js",
       "filename": "linm-root-config.js",
       "version": "1.12.0",
-      "timebuild": "2026-07-29T18:27:26.220Z"
+      "timebuild": "2026-07-29T18:27:26.220Z",
+      "env": {}
     },
     "@linm/web-home": {
       "url": "/web-home/1.12.0/linm-web-home.b47776d7.js",
       "filename": "linm-web-home.b47776d7.js",
       "version": "1.12.0",
       "timebuild": "2026-10-07T10:50:54.057Z",
+      "env": {},
       "routes": [
         "login",
         "logout",
@@ -35,16 +37,18 @@
       "default": true
     },
     "@linm/nav": {
-      "url": "/nav/1.23.0/linm-nav.1daa8050.js",
-      "filename": "linm-nav.1daa8050.js",
-      "version": "1.23.0",
-      "timebuild": "2026-12-28T18:46:17.585Z"
+      "url": "/nav/1.24.0/linm-nav.34ba05cd.js",
+      "filename": "linm-nav.34ba05cd.js",
+      "version": "1.24.0",
+      "timebuild": "2027-01-01T16:07:14.952Z",
+      "env": {}
     },
     "@linm/m-inc": {
       "url": "/m-inc/1.35.0/linm-m-inc.cbdb91fa.js",
       "filename": "linm-m-inc.cbdb91fa.js",
       "version": "1.35.0",
       "timebuild": "2026-11-04T19:12:18.728Z",
+      "env": {},
       "routes": [
         "scyk"
       ]
@@ -53,7 +57,8 @@
       "url": "/admin/1.21.0/linm-admin.b12f6692.js",
       "filename": "linm-admin.b12f6692.js",
       "version": "1.21.0",
-      "timebuild": "2027-01-01T10:43:22.812Z",
+      "timebuild": "2027-01-01T10:43:22.808Z",
+      "env": {},
       "routes": [
         "admin"
       ]
@@ -62,7 +67,8 @@
       "url": "/root-config/1.0.30-dev.94/linm-mf-verify.js",
       "filename": "linm-mf-verify.js",
       "version": "1.0.30-dev.94",
-      "timebuild": "2026-09-01T00:02:40.813Z"
+      "timebuild": "2026-09-01T00:02:40.813Z",
+      "env": {}
     }
   }
 }
